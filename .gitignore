@@ -6,6 +6,9 @@
 # dotenv files
 .env
 
+# web ui template
+archiark-main/
+
 # User-specific files
 *.rsuser
 *.suo
