@@ -6,7 +6,7 @@ namespace ArchiArk.DataAccess.Repositories
     {
         Task<List<TEntity>> GetAllAsync();
         IQueryable<TEntity> GetQueryable();
-        Task<TEntity> GetByIdAsync(int Id);
+        Task<TEntity> GetByIdAsync(Guid Id);
         Task CreateAsync(TEntity entity);
         void Update(TEntity entity);
         void Delete(TEntity entity);

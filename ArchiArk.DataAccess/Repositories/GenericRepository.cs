@@ -24,7 +24,7 @@ namespace ArchiArk.DataAccess.Repositories
             return await _table.AsNoTracking().ToListAsync();
         }
 
-        public async Task<TEntity> GetByIdAsync(int Id)
+        public async Task<TEntity> GetByIdAsync(Guid Id)
         {
             return await _table.FindAsync(Id);
         }
@@ -36,7 +36,7 @@ namespace ArchiArk.DataAccess.Repositories
 
         public void Update(TEntity entity)
         {
-            throw new NotImplementedException();
+            _table.Update(entity);
         }
     }
 }
