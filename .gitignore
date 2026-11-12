@@ -9,6 +9,12 @@
 # web ui template
 archiark-main/
 
+# Claude md file
+CLAUDE.md
+
+# Personal course steps reference
+COURSE_STEPS.md
+
 # User-specific files
 *.rsuser
 *.suo
