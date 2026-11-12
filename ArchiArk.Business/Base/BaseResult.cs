@@ -1,10 +1,14 @@
-﻿namespace ArchiArk.Business.Base
+﻿using System.Text.Json.Serialization;
+
+namespace ArchiArk.Business.Base
 {
     public class BaseResult<T>
     {
         public T? Data { get; set; }
         public IEnumerable<object> Errors { get; set; }
+        [JsonIgnore]
         public bool IsSuccessful => Errors == null || !Errors.Any();
+        [JsonIgnore]
         public bool IsFailure => !IsSuccessful;
 
 
