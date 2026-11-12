@@ -1,0 +1,6 @@
+@ArchiArk.API_HostAddress = http://localhost:5063
+
+GET {{ArchiArk.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

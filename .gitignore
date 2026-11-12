@@ -133,6 +133,8 @@ ipch/
 *.vspx
 *.sap
 
+ArchiArk.API/Properties/serviceDependencies.local.json
+
 # Visual Studio Trace Files
 *.e2e
 
