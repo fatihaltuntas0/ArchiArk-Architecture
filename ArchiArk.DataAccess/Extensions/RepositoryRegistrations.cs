@@ -9,7 +9,7 @@ namespace ArchiArk.DataAccess.Extensions
 {
     public static class RepositoryRegistrations
     {
-        public static void AddRepositoriesExt(this IServiceCollection services, IConfiguration configuration)
+        public static IServiceCollection AddRepositoriesExt(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddDbContext<AppDbContext>(options =>
             {
@@ -19,6 +19,7 @@ namespace ArchiArk.DataAccess.Extensions
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            return services;
         }
     }
 }
