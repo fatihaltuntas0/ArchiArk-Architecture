@@ -7,6 +7,8 @@ namespace ArchiArk.Business.Base
         public T? Data { get; set; }
         public IEnumerable<object> Errors { get; set; }
         [JsonIgnore]
+        public ErrorType ErrorType { get; set; }
+        [JsonIgnore]
         public bool IsSuccessful => Errors == null || !Errors.Any();
         [JsonIgnore]
         public bool IsFailure => !IsSuccessful;
@@ -22,9 +24,13 @@ namespace ArchiArk.Business.Base
             return new BaseResult<T> { Errors = null };
         }
 
-        public static BaseResult<T> Fail(string errorMessage)
+        public static BaseResult<T> Fail(string errorMessage, ErrorType errorType = ErrorType.Validation)
         {
-            return new BaseResult<T> { Errors = new[] { new { ErrorMessage = errorMessage } } };
+            return new BaseResult<T>
+            {
+                Errors = new[] { new { ErrorMessage = errorMessage } },
+                ErrorType = errorType
+            };
         }
     }
 }

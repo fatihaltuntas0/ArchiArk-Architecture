@@ -24,7 +24,7 @@ namespace ArchiArk.Business.Services.AboutUsServices
 
             if(aboutUs is null)
             {
-                return BaseResult<object>.Fail("User not found");
+                return BaseResult<object>.Fail("About not found", ErrorType.NotFound);
             }
 
             aboutUsRepository.Delete(aboutUs);
@@ -47,7 +47,7 @@ namespace ArchiArk.Business.Services.AboutUsServices
 
             if(aboutUs is null)
             {
-                return BaseResult<ResultAboutUsDto>.Fail("About not found");
+                return BaseResult<ResultAboutUsDto>.Fail("About not found", ErrorType.NotFound);
             }
 
             var mappedAboutUs = aboutUs.Adapt<ResultAboutUsDto>();
@@ -57,7 +57,14 @@ namespace ArchiArk.Business.Services.AboutUsServices
 
         public async Task<BaseResult<object>> UpdateAsync(UpdateAboutUsDto updateAboutUsDto)
         {
-            var aboutUs = updateAboutUsDto.Adapt<AboutUs>();
+            var aboutUs = await aboutUsRepository.GetByIdAsync(updateAboutUsDto.Id);
+
+            if(aboutUs is null)
+            {
+                return BaseResult<object>.Fail("About not found.", ErrorType.NotFound);
+            }
+
+            updateAboutUsDto.Adapt(aboutUs);
             aboutUsRepository.Update(aboutUs);
             var result = await unitOfWork.SaveChangesAsync();
 
