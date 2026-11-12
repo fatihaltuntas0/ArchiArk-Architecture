@@ -5,7 +5,7 @@ namespace ArchiArk.Business.Base
     public class BaseResult<T>
     {
         public T? Data { get; set; }
-        public IEnumerable<object> Errors { get; set; }
+        public IEnumerable<object>? Errors { get; set; }
         [JsonIgnore]
         public ErrorType ErrorType { get; set; }
         [JsonIgnore]

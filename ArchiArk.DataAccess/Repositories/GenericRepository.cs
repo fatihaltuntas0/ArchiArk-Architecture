@@ -24,7 +24,7 @@ namespace ArchiArk.DataAccess.Repositories
             return await _table.AsNoTracking().ToListAsync();
         }
 
-        public async Task<TEntity> GetByIdAsync(Guid Id)
+        public async Task<TEntity?> GetByIdAsync(Guid Id)
         {
             return await _table.FindAsync(Id);
         }
