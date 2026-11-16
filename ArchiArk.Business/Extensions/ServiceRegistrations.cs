@@ -1,6 +1,7 @@
 ﻿using ArchiArk.Business.Services.AboutUsServices;
 using ArchiArk.Business.Services.ContactMessageServices;
 using FluentValidation;
+using Mapster;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -27,6 +28,9 @@ namespace ArchiArk.Business.Extensions
             ValidatorOptions.Global.DefaultRuleLevelCascadeMode = CascadeMode.Stop;
 
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
+
+            // Register every Mapster IRegister (custom mappings) found in this assembly.
+            TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());
 
             return services;
         } 

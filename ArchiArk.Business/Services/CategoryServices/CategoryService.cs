@@ -11,6 +11,7 @@ namespace ArchiArk.Business.Services.CategoryServices
 {
     public class CategoryService(
             IGenericRepository<Category> categoryRepository,
+            IGenericRepository<News> newsRepository,
             IUnitOfWork unitOfWork,
             IValidator<Category> validator
         ) : ICategoryService
@@ -43,6 +44,12 @@ namespace ArchiArk.Business.Services.CategoryServices
             if (category is null)
             {
                 return BaseResult<object>.Fail("Category not found.", ErrorType.NotFound);
+            }
+
+            // A category that is still used can not be deleted (soft-deleted newss do not count).
+            if (await newsRepository.GetQueryable().AnyAsync(x => x.CategoryId == id))
+            {
+                return BaseResult<object>.Fail("Bu kategoriye bağlı haberler olduğu için silinemez.", ErrorType.Conflict);
             }
 
             categoryRepository.Delete(category);

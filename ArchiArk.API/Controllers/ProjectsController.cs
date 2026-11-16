@@ -1,0 +1,25 @@
+using ArchiArk.Business.Base;
+using ArchiArk.Business.DTOs.ProjectDTOs;
+using ArchiArk.Business.Services.ProjectServices;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ArchiArk.API.Controllers
+{
+    public class ProjectsController(IProjectService projectService) : BaseApiController
+    {
+        [HttpGet]
+        public async Task<ActionResult<BaseResult<List<ResultProjectDto>>>> GetAll() => ToActionResult(await projectService.GetAllAsync());
+
+        [HttpGet("{id:guid}")]
+        public async Task<ActionResult<BaseResult<ResultProjectDto>>> GetById(Guid id) => ToActionResult(await projectService.GetByIdAsync(id));
+
+        [HttpPost]
+        public async Task<ActionResult<BaseResult<object>>> Create(CreateProjectDto dto) => ToActionResult(await projectService.CreateAsync(dto));
+
+        [HttpPut]
+        public async Task<ActionResult<BaseResult<object>>> Update(UpdateProjectDto dto) => ToActionResult(await projectService.UpdateAsync(dto));
+
+        [HttpDelete("{id:guid}")]
+        public async Task<ActionResult<BaseResult<object>>> Delete(Guid id) => ToActionResult(await projectService.DeleteAsync(id));
+    }
+}

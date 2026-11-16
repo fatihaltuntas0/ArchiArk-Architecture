@@ -1,0 +1,14 @@
+using ArchiArk.Business.Base;
+using ArchiArk.Business.DTOs.NewsDTOs;
+
+namespace ArchiArk.Business.Services.NewsServices
+{
+    public interface INewsService
+    {
+        Task<BaseResult<List<ResultNewsDto>>> GetAllAsync();
+        Task<BaseResult<ResultNewsDto>> GetByIdAsync(Guid id);
+        Task<BaseResult<object>> CreateAsync(CreateNewsDto createNewsDto);
+        Task<BaseResult<object>> UpdateAsync(UpdateNewsDto updateNewsDto);
+        Task<BaseResult<object>> DeleteAsync(Guid id);
+    }
+}

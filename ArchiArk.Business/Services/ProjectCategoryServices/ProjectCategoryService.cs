@@ -11,6 +11,7 @@ namespace ArchiArk.Business.Services.ProjectCategoryServices
 {
     public class ProjectCategoryService(
             IGenericRepository<ProjectCategory> projectCategoryRepository,
+            IGenericRepository<Project> projectRepository,
             IUnitOfWork unitOfWork,
             IValidator<ProjectCategory> validator
         ) : IProjectCategoryService
@@ -43,6 +44,12 @@ namespace ArchiArk.Business.Services.ProjectCategoryServices
             if (projectCategory is null)
             {
                 return BaseResult<object>.Fail("Project category not found.", ErrorType.NotFound);
+            }
+
+            // A project category that is still used can not be deleted (soft-deleted projects do not count).
+            if (await projectRepository.GetQueryable().AnyAsync(x => x.ProjectCategoryId == id))
+            {
+                return BaseResult<object>.Fail("Bu proje kategorisine bağlı projeler olduğu için silinemez.", ErrorType.Conflict);
             }
 
             projectCategoryRepository.Delete(projectCategory);
