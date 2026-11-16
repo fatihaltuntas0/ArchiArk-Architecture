@@ -24,6 +24,10 @@ namespace ArchiArk.Business.Validators
 
             RuleFor(x => x.NewsId)
                 .NotEmpty().WithMessage("Haber seçilmelidir.");
+            RuleFor(x => x.Website)
+                .MaximumLength(300).WithMessage("Web sitesi en fazla 300 karakter olmalıdır.")
+                .MustBeAbsoluteUrl()
+                .When(x => !string.IsNullOrWhiteSpace(x.Website));
         }
     }
 }

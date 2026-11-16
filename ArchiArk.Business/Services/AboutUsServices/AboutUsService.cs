@@ -5,6 +5,7 @@ using ArchiArk.DataAccess.UOW;
 using ArchiArk.Entity.Entities;
 using FluentValidation;
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 
 namespace ArchiArk.Business.Services.AboutUsServices
 {
@@ -22,6 +23,11 @@ namespace ArchiArk.Business.Services.AboutUsServices
             if (!validationResult.IsValid)
             {
                 return BaseResult<object>.Fail(validationResult.Errors);
+            }
+
+            if (await aboutUsRepository.GetQueryable().AnyAsync(x => x.Section == aboutUs.Section))
+            {
+                return BaseResult<object>.Fail("Bu bölüm için zaten bir kayıt var.", ErrorType.Conflict);
             }
 
             await aboutUsRepository.CreateAsync(aboutUs);
@@ -83,6 +89,11 @@ namespace ArchiArk.Business.Services.AboutUsServices
             if (!validationResult.IsValid)
             {
                 return BaseResult<object>.Fail(validationResult.Errors);
+            }
+
+            if (await aboutUsRepository.GetQueryable().AnyAsync(x => x.Section == aboutUs.Section && x.Id != aboutUs.Id))
+            {
+                return BaseResult<object>.Fail("Bu bölüm için zaten bir kayıt var.", ErrorType.Conflict);
             }
 
             aboutUsRepository.Update(aboutUs);

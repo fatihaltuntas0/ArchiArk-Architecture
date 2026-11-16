@@ -7,6 +7,8 @@ namespace ArchiArk.Business.Validators
     {
         public AboutUsValidator()
         {
+            RuleFor(x => x.Section)
+                .IsInEnum().WithMessage("Geçerli bir bölüm seçin.");
             RuleFor(x => x.Title)
                 .NotEmpty().WithMessage("Başlık boş bırakılamaz.")
                 .MaximumLength(150).WithMessage("Başlık en fazla 150 karakter olmalıdır.");

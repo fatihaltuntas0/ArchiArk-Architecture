@@ -10,5 +10,6 @@ namespace ArchiArk.Business.DTOs.CommentDTOs
         public Guid NewsId { get; set; }
         public Guid? ParentCommentId { get; set; }
         public List<ResultCommentDto> Replies { get; set; } = new();
+        public string? Website { get; set; }
     }
 }

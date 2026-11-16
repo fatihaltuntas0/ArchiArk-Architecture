@@ -7,5 +7,6 @@ namespace ArchiArk.Business.DTOs.CommentDTOs
         public string Message { get; set; } = string.Empty;
         public Guid NewsId { get; set; }
         public Guid? ParentCommentId { get; set; }
+        public string? Website { get; set; }
     }
 }

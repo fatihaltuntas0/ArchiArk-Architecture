@@ -25,6 +25,8 @@ namespace ArchiArk.Business.Validators
 
             RuleFor(x => x.DisplayOrder)
                 .GreaterThanOrEqualTo(0).WithMessage("Sıra numarası negatif olamaz.");
+            RuleFor(x => x.Page)
+                .IsInEnum().WithMessage("Geçerli bir sayfa seçin.");
         }
     }
 }

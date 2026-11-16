@@ -14,5 +14,6 @@ namespace ArchiArk.Entity.Entities
         public Guid? ParentCommentId { get; set; }
         public Comment? ParentComment { get; set; }
         public ICollection<Comment> Replies { get; set; } = new List<Comment>();
+        public string? Website { get; set; }
     }
 }
