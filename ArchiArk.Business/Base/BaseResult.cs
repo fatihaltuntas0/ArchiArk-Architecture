@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using FluentValidation.Results;
+using System.Text.Json.Serialization;
 
 namespace ArchiArk.Business.Base
 {
@@ -24,13 +25,10 @@ namespace ArchiArk.Business.Base
             return new BaseResult<T> { Errors = null };
         }
 
-        public static BaseResult<T> Fail(string errorMessage, ErrorType errorType = ErrorType.Validation)
-        {
-            return new BaseResult<T>
-            {
-                Errors = new[] { new { ErrorMessage = errorMessage } },
-                ErrorType = errorType
-            };
-        }
+        public static BaseResult<T> Fail(string errorMessage, ErrorType errorType = ErrorType.Validation) => CreateFailure([new { ErrorMessage = errorMessage }], errorType);
+
+        public static BaseResult<T> Fail(IEnumerable<ValidationFailure> failures, ErrorType errorType = ErrorType.Validation) => CreateFailure(failures.Select(f => new { f.PropertyName, f.ErrorMessage }), errorType);
+
+        private static BaseResult<T> CreateFailure(IEnumerable<object> errors, ErrorType errorType) => new() { Errors = errors, ErrorType = errorType };
     }
 }
