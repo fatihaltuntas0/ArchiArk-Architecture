@@ -1,6 +1,6 @@
 ﻿using ArchiArk.Business.Base;
 
-namespace ArchiArk.Business.DTOs.AboutDTOs
+namespace ArchiArk.Business.DTOs.AboutUsDTOs
 {
     public class UpdateAboutUsDto 
     {

@@ -1,5 +1,5 @@
 ﻿using ArchiArk.Business.Base;
-using ArchiArk.Business.DTOs.AboutDTOs;
+using ArchiArk.Business.DTOs.AboutUsDTOs;
 using ArchiArk.Business.Services.AboutUsServices;
 using Microsoft.AspNetCore.Mvc;
 

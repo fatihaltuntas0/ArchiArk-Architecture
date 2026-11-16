@@ -36,7 +36,7 @@ namespace ArchiArk.Business.Services.ContactMessageServices
             var contactMessage = await contactMessageRepository.GetByIdAsync(id);
             if(contactMessage is null)
             {
-                return BaseResult<object>.Fail("Message not found.", ErrorType.NotFound);
+                return BaseResult<object>.Fail("Contact message not found.", ErrorType.NotFound);
             }
 
             contactMessageRepository.Delete(contactMessage);
@@ -59,7 +59,7 @@ namespace ArchiArk.Business.Services.ContactMessageServices
 
             if(contactMessage is null)
             {
-                return BaseResult<ResultContactMessageDto>.Fail("Message not found.", ErrorType.NotFound);
+                return BaseResult<ResultContactMessageDto>.Fail("Contact message not found.", ErrorType.NotFound);
             }
 
             var mappedMessage = contactMessage.Adapt<ResultContactMessageDto>();
@@ -74,7 +74,7 @@ namespace ArchiArk.Business.Services.ContactMessageServices
 
             if(contactMessage is null)
             {
-                return BaseResult<object>.Fail("Message not found.", ErrorType.NotFound);
+                return BaseResult<object>.Fail("Contact message not found.", ErrorType.NotFound);
             }
 
             updateContactMessageDto.Adapt(contactMessage);

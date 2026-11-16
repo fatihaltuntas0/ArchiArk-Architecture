@@ -1,21 +1,33 @@
 ﻿using ArchiArk.Business.Base;
-using ArchiArk.Business.DTOs.AboutDTOs;
+using ArchiArk.Business.DTOs.AboutUsDTOs;
 using ArchiArk.DataAccess.Repositories;
 using ArchiArk.DataAccess.UOW;
 using ArchiArk.Entity.Entities;
+using FluentValidation;
 using Mapster;
 
 namespace ArchiArk.Business.Services.AboutUsServices
 {
-    public class AboutUsService(IGenericRepository<AboutUs> aboutUsRepository, IUnitOfWork unitOfWork) : IAboutUsService
+    public class AboutUsService(
+            IGenericRepository<AboutUs> aboutUsRepository,
+            IUnitOfWork unitOfWork,
+            IValidator<AboutUs> validator
+        ) : IAboutUsService
     {
         public async Task<BaseResult<object>> CreateAsync(CreateAboutUsDto createAboutUsDto)
         {
             var aboutUs = createAboutUsDto.Adapt<AboutUs>();
+            var validationResult = await validator.ValidateAsync(aboutUs);
+
+            if (!validationResult.IsValid)
+            {
+                return BaseResult<object>.Fail(validationResult.Errors);
+            }
+
             await aboutUsRepository.CreateAsync(aboutUs);
             var result = await unitOfWork.SaveChangesAsync();
 
-            return result ? BaseResult<object>.Success(aboutUs) : BaseResult<object>.Fail("Create failed.");
+            return result ? BaseResult<object>.Success() : BaseResult<object>.Fail("Create failed.");
         }
 
         public async Task<BaseResult<object>> DeleteAsync(Guid id)
@@ -24,7 +36,7 @@ namespace ArchiArk.Business.Services.AboutUsServices
 
             if(aboutUs is null)
             {
-                return BaseResult<object>.Fail("About not found", ErrorType.NotFound);
+                return BaseResult<object>.Fail("About us not found.", ErrorType.NotFound);
             }
 
             aboutUsRepository.Delete(aboutUs);
@@ -47,7 +59,7 @@ namespace ArchiArk.Business.Services.AboutUsServices
 
             if(aboutUs is null)
             {
-                return BaseResult<ResultAboutUsDto>.Fail("About not found", ErrorType.NotFound);
+                return BaseResult<ResultAboutUsDto>.Fail("About us not found.", ErrorType.NotFound);
             }
 
             var mappedAboutUs = aboutUs.Adapt<ResultAboutUsDto>();
@@ -61,10 +73,18 @@ namespace ArchiArk.Business.Services.AboutUsServices
 
             if(aboutUs is null)
             {
-                return BaseResult<object>.Fail("About not found.", ErrorType.NotFound);
+                return BaseResult<object>.Fail("About us not found.", ErrorType.NotFound);
             }
 
             updateAboutUsDto.Adapt(aboutUs);
+
+            var validationResult = await validator.ValidateAsync(aboutUs);
+
+            if (!validationResult.IsValid)
+            {
+                return BaseResult<object>.Fail(validationResult.Errors);
+            }
+
             aboutUsRepository.Update(aboutUs);
             var result = await unitOfWork.SaveChangesAsync();
 

@@ -5,11 +5,13 @@ using ArchiArk.DataAccess.UOW;
 using ArchiArk.Entity.Entities;
 using FluentValidation;
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 
 namespace ArchiArk.Business.Services.ServiceServices
 {
     public class ServiceService(
             IGenericRepository<Service> serviceRepository,
+            IGenericRepository<Project> projectRepository,
             IUnitOfWork unitOfWork,
             IValidator<Service> validator
         ) : IServiceService
@@ -37,6 +39,12 @@ namespace ArchiArk.Business.Services.ServiceServices
             if (service is null)
             {
                 return BaseResult<object>.Fail("Service not found.", ErrorType.NotFound);
+            }
+
+            // A service that is still used by a project can not be deleted (soft-deleted projects do not count).
+            if (await projectRepository.GetQueryable().AnyAsync(x => x.Services.Any(s => s.Id == id)))
+            {
+                return BaseResult<object>.Fail("Bu hizmete bağlı projeler olduğu için silinemez.", ErrorType.Conflict);
             }
 
             serviceRepository.Delete(service);

@@ -11,6 +11,7 @@ namespace ArchiArk.Business.Services.TagServices
 {
     public class TagService(
             IGenericRepository<Tag> tagRepository,
+            IGenericRepository<News> newsRepository,
             IUnitOfWork unitOfWork,
             IValidator<Tag> validator
         ) : ITagService
@@ -43,6 +44,12 @@ namespace ArchiArk.Business.Services.TagServices
             if (tag is null)
             {
                 return BaseResult<object>.Fail("Tag not found.", ErrorType.NotFound);
+            }
+
+            // A tag that is still used by a news can not be deleted (soft-deleted news do not count).
+            if (await newsRepository.GetQueryable().AnyAsync(x => x.Tags.Any(t => t.Id == id)))
+            {
+                return BaseResult<object>.Fail("Bu etikete bağlı haberler olduğu için silinemez.", ErrorType.Conflict);
             }
 
             tagRepository.Delete(tag);

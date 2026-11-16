@@ -38,7 +38,7 @@ namespace ArchiArk.Business.Services.TeamMemberServices
             var teamMember = await teamMemberRepository.GetByIdAsync(id);
             if (teamMember is null)
             {
-                return BaseResult<object>.Fail("TeamMember not found.", ErrorType.NotFound);
+                return BaseResult<object>.Fail("Team member not found.", ErrorType.NotFound);
             }
 
             // Cascade the soft delete by hand: the DB never removes rows, so its cascade rules never fire.
@@ -74,7 +74,7 @@ namespace ArchiArk.Business.Services.TeamMemberServices
 
             if (teamMember is null)
             {
-                return BaseResult<ResultTeamMemberDto>.Fail("TeamMember not found.", ErrorType.NotFound);
+                return BaseResult<ResultTeamMemberDto>.Fail("Team member not found.", ErrorType.NotFound);
             }
 
             return BaseResult<ResultTeamMemberDto>.Success(teamMember.Adapt<ResultTeamMemberDto>());
@@ -86,7 +86,7 @@ namespace ArchiArk.Business.Services.TeamMemberServices
 
             if (teamMember is null)
             {
-                return BaseResult<object>.Fail("TeamMember not found.", ErrorType.NotFound);
+                return BaseResult<object>.Fail("Team member not found.", ErrorType.NotFound);
             }
 
             updateTeamMemberDto.Adapt(teamMember);
