@@ -93,6 +93,24 @@ namespace ArchiArk.Business.Services.CommentServices
             return BaseResult<List<ResultCommentDto>>.Success(entities.Adapt<List<ResultCommentDto>>());
         }
 
+        public async Task<BaseResult<List<ResultPublicCommentDto>>> GetByNewsIdAsync(Guid newsId)
+        {
+            if (await newsRepository.GetByIdAsync(newsId) is null)
+            {
+                return BaseResult<List<ResultPublicCommentDto>>.Fail("News not found.", ErrorType.NotFound);
+            }
+
+            // Top-level comments of this news; their replies come nested through Include.
+            var entities = await commentRepository.GetQueryable()
+                .Where(x => x.NewsId == newsId && x.ParentCommentId == null)
+                .OrderBy(x => x.CreatedAt)
+                .Include(x => x.Replies.OrderBy(r => r.CreatedAt))
+                .AsNoTracking()
+                .ToListAsync();
+
+            return BaseResult<List<ResultPublicCommentDto>>.Success(entities.Adapt<List<ResultPublicCommentDto>>());
+        }
+
         public async Task<BaseResult<ResultCommentDto>> GetByIdAsync(Guid id)
         {
             var comment = await commentRepository.GetQueryable()

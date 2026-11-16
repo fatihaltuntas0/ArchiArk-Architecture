@@ -13,6 +13,9 @@ namespace ArchiArk.API.Controllers
         [HttpGet("{id:guid}")]
         public async Task<ActionResult<BaseResult<ResultCommentDto>>> GetById(Guid id) => ToActionResult(await commentService.GetByIdAsync(id));
 
+        [HttpGet("by-news/{newsId:guid}")]
+        public async Task<ActionResult<BaseResult<List<ResultPublicCommentDto>>>> GetByNewsId(Guid newsId) => ToActionResult(await commentService.GetByNewsIdAsync(newsId));
+
         [HttpPost]
         public async Task<ActionResult<BaseResult<object>>> Create(CreateCommentDto dto) => ToActionResult(await commentService.CreateAsync(dto));
 

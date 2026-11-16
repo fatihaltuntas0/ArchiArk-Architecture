@@ -10,5 +10,6 @@ namespace ArchiArk.Business.Services.CommentServices
         Task<BaseResult<object>> CreateAsync(CreateCommentDto createCommentDto);
         Task<BaseResult<object>> UpdateAsync(UpdateCommentDto updateCommentDto);
         Task<BaseResult<object>> DeleteAsync(Guid id);
+        Task<BaseResult<List<ResultPublicCommentDto>>> GetByNewsIdAsync(Guid newsId);
     }
 }
