@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace ArchiArk.API.Controllers
 {
     
-    public class AboutsController(IAboutUsServices aboutUsServices) : BaseApiController
+    public class AboutsController(IAboutUsService aboutUsServices) : BaseApiController
     {
 
         [HttpGet]

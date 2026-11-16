@@ -7,7 +7,7 @@ using Mapster;
 
 namespace ArchiArk.Business.Services.AboutUsServices
 {
-    public class AboutUsServices(IGenericRepository<AboutUs> aboutUsRepository, IUnitOfWork unitOfWork) : IAboutUsServices
+    public class AboutUsService(IGenericRepository<AboutUs> aboutUsRepository, IUnitOfWork unitOfWork) : IAboutUsService
     {
         public async Task<BaseResult<object>> CreateAsync(CreateAboutUsDto createAboutUsDto)
         {

@@ -17,6 +17,14 @@ namespace ArchiArk.DataAccess.Extensions
                 options.AddInterceptors(new AuditDbContextInterceptor());
             });
 
+            services.Scan(options =>
+                options
+                .FromAssemblyOf<DataAccessAssembly>()
+                .AddClasses(x => x.Where(t => t.Name.EndsWith("Repository")))
+                .AsImplementedInterfaces()
+                .WithSingletonLifetime()
+            );
+
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             return services;

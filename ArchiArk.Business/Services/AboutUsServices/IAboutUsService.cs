@@ -3,7 +3,7 @@ using ArchiArk.Business.DTOs.AboutDTOs;
 
 namespace ArchiArk.Business.Services.AboutUsServices
 {
-    public interface IAboutUsServices
+    public interface IAboutUsService
     {
         Task<BaseResult<List<ResultAboutUsDto>>> GetAllAsync();
         Task<BaseResult<ResultAboutUsDto>> GetByIdAsync(Guid id);
