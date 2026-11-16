@@ -20,7 +20,7 @@ namespace ArchiArk.Business.Extensions
                 .FromAssemblyOf<BusinessAssembly>()
                 .AddClasses(x => x.Where(t => t.Name.EndsWith("Service")))
                 .AsImplementedInterfaces()
-                .WithSingletonLifetime()
+                .WithScopedLifetime()
             );
 
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());

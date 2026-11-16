@@ -22,7 +22,7 @@ namespace ArchiArk.DataAccess.Extensions
                 .FromAssemblyOf<DataAccessAssembly>()
                 .AddClasses(x => x.Where(t => t.Name.EndsWith("Repository")))
                 .AsImplementedInterfaces()
-                .WithSingletonLifetime()
+                .WithScopedLifetime()
             );
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
