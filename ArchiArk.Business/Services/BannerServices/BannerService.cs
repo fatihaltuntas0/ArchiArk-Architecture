@@ -3,8 +3,10 @@ using ArchiArk.Business.DTOs.BannerDTOs;
 using ArchiArk.DataAccess.Repositories;
 using ArchiArk.DataAccess.UOW;
 using ArchiArk.Entity.Entities;
+using ArchiArk.Entity.Entities.Enums;
 using FluentValidation;
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 
 namespace ArchiArk.Business.Services.BannerServices
 {
@@ -65,6 +67,18 @@ namespace ArchiArk.Business.Services.BannerServices
             var mapped = banner.Adapt<ResultBannerDto>();
 
             return BaseResult<ResultBannerDto>.Success(mapped);
+        }
+
+        public async Task<BaseResult<List<ResultBannerDto>>> GetActiveAsync(BannerPage? page)
+        {
+            var entities = await bannerRepository.GetQueryable()
+                .Where(x => x.IsActive && (page == null || x.Page == page))
+                .OrderBy(x => x.DisplayOrder)
+                .ThenBy(x => x.CreatedAt)
+                .AsNoTracking()
+                .ToListAsync();
+
+            return BaseResult<List<ResultBannerDto>>.Success(entities.Adapt<List<ResultBannerDto>>());
         }
 
         public async Task<BaseResult<object>> UpdateAsync(UpdateBannerDto updateBannerDto)

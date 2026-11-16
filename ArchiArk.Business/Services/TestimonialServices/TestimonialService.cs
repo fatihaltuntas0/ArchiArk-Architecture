@@ -5,6 +5,7 @@ using ArchiArk.DataAccess.UOW;
 using ArchiArk.Entity.Entities;
 using FluentValidation;
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 
 namespace ArchiArk.Business.Services.TestimonialServices
 {
@@ -67,6 +68,17 @@ namespace ArchiArk.Business.Services.TestimonialServices
             return BaseResult<ResultTestimonialDto>.Success(mapped);
         }
 
+        public async Task<BaseResult<List<ResultTestimonialDto>>> GetActiveAsync()
+        {
+            var entities = await testimonialRepository.GetQueryable()
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.DisplayOrder)
+                .ThenBy(x => x.CreatedAt)
+                .AsNoTracking()
+                .ToListAsync();
+
+            return BaseResult<List<ResultTestimonialDto>>.Success(entities.Adapt<List<ResultTestimonialDto>>());
+        }
         public async Task<BaseResult<object>> UpdateAsync(UpdateTestimonialDto updateTestimonialDto)
         {
             var testimonial = await testimonialRepository.GetByIdAsync(updateTestimonialDto.Id);

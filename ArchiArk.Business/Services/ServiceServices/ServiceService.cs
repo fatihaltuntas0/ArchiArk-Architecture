@@ -61,6 +61,18 @@ namespace ArchiArk.Business.Services.ServiceServices
             return BaseResult<List<ResultServiceDto>>.Success(mapped);
         }
 
+        public async Task<BaseResult<List<ResultServiceDto>>> GetActiveAsync()
+        {
+            var entities = await serviceRepository.GetQueryable()
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.DisplayOrder)
+                .ThenBy(x => x.CreatedAt)
+                .AsNoTracking()
+                .ToListAsync();
+
+            return BaseResult<List<ResultServiceDto>>.Success(entities.Adapt<List<ResultServiceDto>>());
+        }
+
         public async Task<BaseResult<ResultServiceDto>> GetByIdAsync(Guid id)
         {
             var service = await serviceRepository.GetByIdAsync(id);

@@ -80,6 +80,19 @@ namespace ArchiArk.Business.Services.TeamMemberServices
             return BaseResult<ResultTeamMemberDto>.Success(teamMember.Adapt<ResultTeamMemberDto>());
         }
 
+        public async Task<BaseResult<List<ResultTeamMemberDto>>> GetActiveAsync()
+        {
+            var entities = await teamMemberRepository.GetQueryable()
+                .Where(x => x.IsActive)
+                .OrderBy(x => x.DisplayOrder)
+                .ThenBy(x => x.CreatedAt)
+                .Include(x => x.SocialLinks)
+                .AsNoTracking()
+                .ToListAsync();
+
+            return BaseResult<List<ResultTeamMemberDto>>.Success(entities.Adapt<List<ResultTeamMemberDto>>());
+        }
+
         public async Task<BaseResult<object>> UpdateAsync(UpdateTeamMemberDto updateTeamMemberDto)
         {
             var teamMember = await teamMemberRepository.GetByIdAsync(updateTeamMemberDto.Id);

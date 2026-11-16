@@ -13,6 +13,9 @@ namespace ArchiArk.API.Controllers
         [HttpGet("{id:guid}")]
         public async Task<ActionResult<BaseResult<ResultTestimonialDto>>> GetById(Guid id) => ToActionResult(await testimonialService.GetByIdAsync(id));
 
+        [HttpGet("active")]
+        public async Task<ActionResult<BaseResult<List<ResultTestimonialDto>>>> GetActive() => ToActionResult(await testimonialService.GetActiveAsync());
+
         [HttpPost]
         public async Task<ActionResult<BaseResult<object>>> Create(CreateTestimonialDto dto) => ToActionResult(await testimonialService.CreateAsync(dto));
 

@@ -7,6 +7,7 @@ namespace ArchiArk.Business.Services.TeamMemberServices
     {
         Task<BaseResult<List<ResultTeamMemberDto>>> GetAllAsync();
         Task<BaseResult<ResultTeamMemberDto>> GetByIdAsync(Guid id);
+        Task<BaseResult<List<ResultTeamMemberDto>>> GetActiveAsync();
         Task<BaseResult<object>> CreateAsync(CreateTeamMemberDto createTeamMemberDto);
         Task<BaseResult<object>> UpdateAsync(UpdateTeamMemberDto updateTeamMemberDto);
         Task<BaseResult<object>> DeleteAsync(Guid id);
