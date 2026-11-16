@@ -23,6 +23,9 @@ namespace ArchiArk.Business.Extensions
                 .WithScopedLifetime()
             );
 
+            // Stop at the first failing rule of each property, so one field gives one message (not NotEmpty + format).
+            ValidatorOptions.Global.DefaultRuleLevelCascadeMode = CascadeMode.Stop;
+
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
             return services;
