@@ -10,5 +10,6 @@ namespace ArchiArk.Business.Services.NewsServices
         Task<BaseResult<object>> CreateAsync(CreateNewsDto createNewsDto);
         Task<BaseResult<object>> UpdateAsync(UpdateNewsDto updateNewsDto);
         Task<BaseResult<object>> DeleteAsync(Guid id);
+        Task<BaseResult<List<ResultNewsDto>>> GetPublishedAsync(NewsFilterDto filter);
     }
 }

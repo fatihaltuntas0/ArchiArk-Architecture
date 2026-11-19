@@ -79,6 +79,40 @@ namespace ArchiArk.Business.Services.NewsServices
             return BaseResult<List<ResultNewsDto>>.Success(entities.Adapt<List<ResultNewsDto>>());
         }
 
+        public async Task<BaseResult<List<ResultNewsDto>>> GetPublishedAsync(NewsFilterDto filter)
+        {
+            // Only news whose publish date has come (DateTime.Now, same clock as the audit interceptor).
+            var query = newsRepository.GetQueryable().Where(x => x.PublishDate <= DateTime.Now);
+
+            if (filter.CategoryId is { } categoryId)
+            {
+                query = query.Where(x => x.CategoryId == categoryId);
+            }
+
+            if (filter.TagId is { } tagId)
+            {
+                query = query.Where(x => x.Tags.Any(t => t.Id == tagId));
+            }
+
+            if (!string.IsNullOrWhiteSpace(filter.Search))
+            {
+                var term = filter.Search.Trim();
+                query = query.Where(x => x.Title.Contains(term) || x.ShortDescription.Contains(term));
+            }
+
+            var take = Math.Clamp(filter.Take ?? 10, 1, 50);
+
+            var entities = await query
+                .OrderByDescending(x => x.PublishDate)
+                .Take(take)
+                .Include(x => x.Category)
+                .Include(x => x.Tags)
+                .AsNoTracking()
+                .ToListAsync();
+
+            return BaseResult<List<ResultNewsDto>>.Success(entities.Adapt<List<ResultNewsDto>>());
+        }
+
         public async Task<BaseResult<ResultNewsDto>> GetByIdAsync(Guid id)
         {
             var news = await newsRepository.GetQueryable()

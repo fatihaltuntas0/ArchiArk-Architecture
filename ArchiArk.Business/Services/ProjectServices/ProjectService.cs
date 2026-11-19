@@ -71,6 +71,32 @@ namespace ArchiArk.Business.Services.ProjectServices
             return BaseResult<List<ResultProjectDto>>.Success(entities.Adapt<List<ResultProjectDto>>());
         }
 
+        public async Task<BaseResult<List<ResultProjectDto>>> GetFilteredAsync(ProjectFilterDto filter)
+        {
+            var query = projectRepository.GetQueryable();
+
+            if (filter.ProjectCategoryId is { } categoryId)
+            {
+                query = query.Where(x => x.ProjectCategoryId == categoryId);
+            }
+
+            if (filter.ExcludeId is { } excludeId)
+            {
+                query = query.Where(x => x.Id != excludeId);
+            }
+
+            var take = Math.Clamp(filter.Take ?? 12, 1, 50);
+
+            var entities = await query
+                .OrderByDescending(x => x.StartDate)
+                .Take(take)
+                .Include(x => x.ProjectCategory)
+                .Include(x => x.Services)
+                .AsNoTracking()
+                .ToListAsync();
+
+            return BaseResult<List<ResultProjectDto>>.Success(entities.Adapt<List<ResultProjectDto>>());
+        }
         public async Task<BaseResult<ResultProjectDto>> GetByIdAsync(Guid id)
         {
             var project = await projectRepository.GetQueryable()

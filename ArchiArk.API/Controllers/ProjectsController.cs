@@ -21,5 +21,8 @@ namespace ArchiArk.API.Controllers
 
         [HttpDelete("{id:guid}")]
         public async Task<ActionResult<BaseResult<object>>> Delete(Guid id) => ToActionResult(await projectService.DeleteAsync(id));
+
+        [HttpGet("filter")]
+        public async Task<ActionResult<BaseResult<List<ResultProjectDto>>>> GetFiltered([FromQuery] ProjectFilterDto filter) => ToActionResult(await projectService.GetFilteredAsync(filter));
     }
 }
