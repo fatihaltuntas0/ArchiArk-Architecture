@@ -1,11 +1,12 @@
 ﻿using ArchiArk.Entity.Entities;
 using ArchiArk.Entity.Entities.Common;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
 namespace ArchiArk.DataAccess
 {
-    public class AppDbContext(DbContextOptions _options) : DbContext(_options)
+    public class AppDbContext(DbContextOptions options) : IdentityDbContext<AppUser, AppRole, Guid>(options)
     {
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
