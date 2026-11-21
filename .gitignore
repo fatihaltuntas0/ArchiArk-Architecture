@@ -495,3 +495,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Tabler admin template (reference files, not applied yet)
+tabler-template/
