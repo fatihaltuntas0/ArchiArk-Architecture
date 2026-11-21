@@ -1,6 +1,7 @@
 using ArchiArk.Business.Base;
 using ArchiArk.Business.DTOs.CommentDTOs;
 using ArchiArk.Business.Services.CommentServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ArchiArk.API.Controllers
@@ -13,9 +14,11 @@ namespace ArchiArk.API.Controllers
         [HttpGet("{id:guid}")]
         public async Task<ActionResult<BaseResult<ResultCommentDto>>> GetById(Guid id) => ToActionResult(await commentService.GetByIdAsync(id));
 
+        [AllowAnonymous]
         [HttpGet("by-news/{newsId:guid}")]
         public async Task<ActionResult<BaseResult<List<ResultPublicCommentDto>>>> GetByNewsId(Guid newsId) => ToActionResult(await commentService.GetByNewsIdAsync(newsId));
 
+        [AllowAnonymous]
         [HttpPost]
         public async Task<ActionResult<BaseResult<object>>> Create(CreateCommentDto dto) => ToActionResult(await commentService.CreateAsync(dto));
 

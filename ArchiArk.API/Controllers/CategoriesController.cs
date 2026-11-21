@@ -1,12 +1,14 @@
 using ArchiArk.Business.Base;
 using ArchiArk.Business.DTOs.CategoryDTOs;
 using ArchiArk.Business.Services.CategoryServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ArchiArk.API.Controllers
 {
     public class CategoriesController(ICategoryService categoryService) : BaseApiController
     {
+        [AllowAnonymous]
         [HttpGet]
         public async Task<ActionResult<BaseResult<List<ResultCategoryDto>>>> GetAll() => ToActionResult(await categoryService.GetAllAsync());
 

@@ -1,6 +1,7 @@
 using ArchiArk.Business.Base;
 using ArchiArk.Business.DTOs.NewsDTOs;
 using ArchiArk.Business.Services.NewsServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ArchiArk.API.Controllers
@@ -13,6 +14,7 @@ namespace ArchiArk.API.Controllers
         [HttpGet("{id:guid}")]
         public async Task<ActionResult<BaseResult<ResultNewsDto>>> GetById(Guid id) => ToActionResult(await newsService.GetByIdAsync(id));
 
+        [AllowAnonymous]
         [HttpGet("published")]
         public async Task<ActionResult<BaseResult<List<ResultNewsDto>>>> GetPublished([FromQuery] NewsFilterDto filter) => ToActionResult(await newsService.GetPublishedAsync(filter));
 

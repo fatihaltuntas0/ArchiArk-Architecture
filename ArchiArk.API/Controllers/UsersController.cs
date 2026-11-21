@@ -2,8 +2,8 @@
 using ArchiArk.Business.DTOs.TokenDTOs;
 using ArchiArk.Business.DTOs.UserDTOs;
 using ArchiArk.Business.Services.UserServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
 
 namespace ArchiArk.API.Controllers
 {
@@ -11,9 +11,11 @@ namespace ArchiArk.API.Controllers
     [ApiController]
     public class UsersController(IUserService userService) : BaseApiController
     {
+        [Authorize(Roles = "Admin")]
         [HttpPost("register")]
         public async Task<ActionResult<BaseResult<object>>> CreateUser(CreateUserDto createUserDto) => ToActionResult(await userService.CreateUserAsync(createUserDto));
 
+        [AllowAnonymous]
         [HttpPost("login")]
         public async Task<ActionResult<BaseResult<TokenResponseDto>>> Login(LoginDto loginDto) => ToActionResult(await userService.LoginAsync(loginDto));
     }

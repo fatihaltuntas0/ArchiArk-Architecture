@@ -2,6 +2,7 @@ using ArchiArk.Business.Base;
 using ArchiArk.Business.DTOs.BannerDTOs;
 using ArchiArk.Business.Services.BannerServices;
 using ArchiArk.Entity.Entities.Enums;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ArchiArk.API.Controllers
@@ -14,6 +15,7 @@ namespace ArchiArk.API.Controllers
         [HttpGet("{id:guid}")]
         public async Task<ActionResult<BaseResult<ResultBannerDto>>> GetById(Guid id) => ToActionResult(await bannerService.GetByIdAsync(id));
 
+        [AllowAnonymous]
         [HttpGet("active")]
         public async Task<ActionResult<BaseResult<List<ResultBannerDto>>>> GetActive([FromQuery] BannerPage? page) => ToActionResult(await bannerService.GetActiveAsync(page));
 

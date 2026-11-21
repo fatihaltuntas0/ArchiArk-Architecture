@@ -1,6 +1,7 @@
 using ArchiArk.Business.Base;
 using ArchiArk.Business.DTOs.ServiceDTOs;
 using ArchiArk.Business.Services.ServiceServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ArchiArk.API.Controllers
@@ -13,6 +14,7 @@ namespace ArchiArk.API.Controllers
         [HttpGet("{id:guid}")]
         public async Task<ActionResult<BaseResult<ResultServiceDto>>> GetById(Guid id) => ToActionResult(await serviceService.GetByIdAsync(id));
 
+        [AllowAnonymous]
         [HttpGet("active")]
         public async Task<ActionResult<BaseResult<List<ResultServiceDto>>>> GetActive() => ToActionResult(await serviceService.GetActiveAsync());
 

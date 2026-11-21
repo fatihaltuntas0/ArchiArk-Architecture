@@ -1,6 +1,7 @@
 ﻿using ArchiArk.Business.Base;
 using ArchiArk.Business.DTOs.AboutUsDTOs;
 using ArchiArk.Business.Services.AboutUsServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ArchiArk.API.Controllers
@@ -9,6 +10,7 @@ namespace ArchiArk.API.Controllers
     public class AboutsController(IAboutUsService aboutUsServices) : BaseApiController
     {
 
+        [AllowAnonymous]
         [HttpGet]
         public async Task<ActionResult<BaseResult<List<ResultAboutUsDto>>>> GetAll() => ToActionResult(await aboutUsServices.GetAllAsync());
 

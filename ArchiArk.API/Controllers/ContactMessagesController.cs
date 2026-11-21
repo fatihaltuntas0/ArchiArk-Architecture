@@ -1,12 +1,14 @@
 ﻿using ArchiArk.Business.Base;
 using ArchiArk.Business.DTOs.ContactMessageDTOs;
 using ArchiArk.Business.Services.ContactMessageServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ArchiArk.API.Controllers
 {
     public class ContactMessagesController(IContactMessageService contactMessageService) : BaseApiController
     {
+        [AllowAnonymous]
         [HttpPost]
         public async Task<ActionResult<BaseResult<object>>> Create(CreateContactMessageDto dto) => ToActionResult(await contactMessageService.CreateAsync(dto));
 
