@@ -1,4 +1,5 @@
 ﻿using ArchiArk.Business.Services.FileServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
@@ -6,6 +7,7 @@ namespace ArchiArk.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin")]
     public class ImagesController(IFileService fileService) : ControllerBase
     {
 

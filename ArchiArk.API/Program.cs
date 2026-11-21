@@ -1,5 +1,6 @@
 using ArchiArk.Business.Extensions;
 using ArchiArk.DataAccess.Extensions;
+using Microsoft.AspNetCore.Mvc.Authorization;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,7 +9,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRepositoriesExt(builder.Configuration)
                 .AddServicesExt(builder.Configuration);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(option =>
+{
+    option.Filters.Add(new AuthorizeFilter());
+});
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
