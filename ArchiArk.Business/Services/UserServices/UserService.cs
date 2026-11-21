@@ -1,12 +1,14 @@
 ﻿using ArchiArk.Business.Base;
+using ArchiArk.Business.DTOs.TokenDTOs;
 using ArchiArk.Business.DTOs.UserDTOs;
+using ArchiArk.Business.Services.JwtServices;
 using ArchiArk.Entity.Entities;
 using Mapster;
 using Microsoft.AspNetCore.Identity;
 
 namespace ArchiArk.Business.Services.UserServices
 {
-    public class UserService(UserManager<AppUser> userManager) : IUserService
+    public class UserService(UserManager<AppUser> userManager, IJwtService jwtService) : IUserService
     {
         public async Task<BaseResult<object>> CreateUserAsync(CreateUserDto createUserDto)
         {
@@ -19,6 +21,20 @@ namespace ArchiArk.Business.Services.UserServices
             }
 
             return BaseResult<object>.Success(new { Message = "User Created." });
+        }
+
+        public async Task<BaseResult<TokenResponseDto>> LoginAsync(LoginDto loginDto)
+        {
+            var user = await userManager.FindByEmailAsync(loginDto.Email);
+
+            if(user is null || !(await userManager.CheckPasswordAsync(user, loginDto.Password)))
+            {
+                return BaseResult<TokenResponseDto>.Fail("Email or Password is incorrect", ErrorType.Unauthorized);
+            }
+
+            var tokenResponse = await jwtService.GenerateTokenAsync(user);
+
+            return BaseResult<TokenResponseDto>.Success(tokenResponse);
         }
     }
 }

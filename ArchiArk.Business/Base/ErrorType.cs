@@ -5,6 +5,7 @@
         None,
         NotFound,
         Validation,
-        Conflict
+        Conflict,
+        Unauthorized
     }
 }

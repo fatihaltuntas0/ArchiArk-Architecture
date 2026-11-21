@@ -1,4 +1,5 @@
 ﻿using ArchiArk.Business.Base;
+using ArchiArk.Business.DTOs.TokenDTOs;
 using ArchiArk.Business.DTOs.UserDTOs;
 using ArchiArk.Business.Services.UserServices;
 using Microsoft.AspNetCore.Mvc;
@@ -12,5 +13,8 @@ namespace ArchiArk.API.Controllers
     {
         [HttpPost("register")]
         public async Task<ActionResult<BaseResult<object>>> CreateUser(CreateUserDto createUserDto) => ToActionResult(await userService.CreateUserAsync(createUserDto));
+
+        [HttpPost("login")]
+        public async Task<ActionResult<BaseResult<TokenResponseDto>>> Login(LoginDto loginDto) => ToActionResult(await userService.LoginAsync(loginDto));
     }
 }

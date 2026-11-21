@@ -1,4 +1,5 @@
 ﻿using ArchiArk.Business.Base;
+using ArchiArk.Business.DTOs.TokenDTOs;
 using ArchiArk.Business.DTOs.UserDTOs;
 
 namespace ArchiArk.Business.Services.UserServices
@@ -6,5 +7,6 @@ namespace ArchiArk.Business.Services.UserServices
     public interface IUserService
     {
         Task<BaseResult<object>> CreateUserAsync(CreateUserDto createUserDto);
+        Task<BaseResult<TokenResponseDto>> LoginAsync(LoginDto loginDto);
     }
 }

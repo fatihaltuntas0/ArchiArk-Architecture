@@ -15,6 +15,7 @@ namespace ArchiArk.API.Controllers
             {
                 ErrorType.NotFound => NotFound(result),
                 ErrorType.Conflict => Conflict(result),
+                ErrorType.Unauthorized => Unauthorized(result),
                 _ => BadRequest(result)
             };
         }
