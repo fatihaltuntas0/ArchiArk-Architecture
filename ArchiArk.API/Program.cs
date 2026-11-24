@@ -13,6 +13,7 @@ builder.Services.AddRepositoriesExt(builder.Configuration)
 
 builder.Services.AddControllers(option =>
 {
+    option.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
     // option.Filters.Add(new AuthorizeFilter());
 });
 

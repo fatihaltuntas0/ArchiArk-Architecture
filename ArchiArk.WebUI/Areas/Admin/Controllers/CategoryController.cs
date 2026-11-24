@@ -37,11 +37,6 @@ namespace ArchiArk.WebUI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        public IActionResult EditCategory()
-        {
-            return View();
-        }
-
         [HttpGet]
         public async Task<IActionResult> EditCategory(Guid id)
         {
