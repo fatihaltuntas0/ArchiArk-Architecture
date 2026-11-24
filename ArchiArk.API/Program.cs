@@ -1,5 +1,7 @@
 using ArchiArk.Business.Extensions;
 using ArchiArk.DataAccess.Extensions;
+using ArchiArk.API.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using Scalar.AspNetCore;
 
@@ -11,8 +13,15 @@ builder.Services.AddRepositoriesExt(builder.Configuration)
 
 builder.Services.AddControllers(option =>
 {
-    option.Filters.Add(new AuthorizeFilter());
+    // option.Filters.Add(new AuthorizeFilter());
 });
+
+// TEMPORARY: disables authorization while the admin panel is being developed (Development only).
+// To turn it off, set "DisableAuthorization": false in appsettings.Development.json.
+if (builder.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("DisableAuthorization"))
+{
+    builder.Services.AddSingleton<IAuthorizationHandler, DevAllowAllAuthorizationHandler>();
+}
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
