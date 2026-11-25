@@ -66,5 +66,12 @@ namespace ArchiArk.WebUI.Areas.Admin.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        public async Task<IActionResult> DeleteCategory(Guid id)
+        {
+            await categoryService.DeleteAsync(id);
+            await Task.Delay(2000);
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
