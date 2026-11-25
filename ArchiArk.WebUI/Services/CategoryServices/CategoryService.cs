@@ -1,5 +1,6 @@
 ﻿using ArchiArk.WebUI.Base;
 using ArchiArk.WebUI.DTOs.CategoryDTOs;
+using ArchiArk.WebUI.Exceptions;
 
 namespace ArchiArk.WebUI.Services.CategoryServices
 {
@@ -8,9 +9,8 @@ namespace ArchiArk.WebUI.Services.CategoryServices
         public async Task<BaseResult<object>> CreateAsync(CreateCategoryDto createCategoryDto)
         {
             var response = await client.PostAsJsonAsync("categories", createCategoryDto);
-            var responseString = await response.Content.ReadAsStringAsync();
 
-            return await response.Content.ReadFromJsonAsync<BaseResult<object>>();
+            return await ReadResultAsync(response);
         }
 
         public async Task<BaseResult<object>> DeleteAsync(Guid id)
@@ -33,8 +33,18 @@ namespace ArchiArk.WebUI.Services.CategoryServices
         public async Task<BaseResult<object>> UpdateAsync(UpdateCategoryDto updateCategoryDto)
         {
             var response = await client.PutAsJsonAsync("categories", updateCategoryDto);
+            return await ReadResultAsync(response);
+        }
 
-            return await response.Content.ReadFromJsonAsync<BaseResult<object>>();
+        private static async Task<BaseResult<object>> ReadResultAsync(HttpResponseMessage response)
+        {
+            var result = await response.Content.ReadFromJsonAsync<BaseResult<object>>();
+
+            if(result is null) throw new InvalidOperationException($"API geçersiz yanıt döndü ({(int)response.StatusCode}.");
+
+            if (result.IsFailure) throw new ApiValidationException(result.Errors);
+
+            return result;
         }
     }
 }

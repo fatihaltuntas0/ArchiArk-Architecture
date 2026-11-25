@@ -1,6 +1,7 @@
 ﻿using ArchiArk.WebUI.DTOs.CategoryDTOs;
 using ArchiArk.WebUI.Services.CategoryServices;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
 
 namespace ArchiArk.WebUI.Areas.Admin.Controllers
@@ -23,16 +24,7 @@ namespace ArchiArk.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateCategory(CreateCategoryDto createCategoryDto)
         {
-            var response = await categoryService.CreateAsync(createCategoryDto);
-            
-            if(response.IsFailure)
-            {
-                foreach(var error in response.Errors)
-                {
-                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
-                }
-                return View(createCategoryDto);
-            }
+            await categoryService.CreateAsync(createCategoryDto);
 
             return RedirectToAction(nameof(Index));
         }
@@ -53,16 +45,7 @@ namespace ArchiArk.WebUI.Areas.Admin.Controllers
         [HttpPost]
         public async Task<IActionResult> EditCategory(UpdateCategoryDto updateCategoryDto)
         {
-            var response = await categoryService.UpdateAsync(updateCategoryDto);
-
-            if (response.IsFailure)
-            {
-                foreach (var error in response.Errors)
-                {
-                    ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
-                }
-                return View(updateCategoryDto);
-            }
+            await categoryService.UpdateAsync(updateCategoryDto);
 
             return RedirectToAction(nameof(Index));
         }
@@ -70,7 +53,7 @@ namespace ArchiArk.WebUI.Areas.Admin.Controllers
         public async Task<IActionResult> DeleteCategory(Guid id)
         {
             await categoryService.DeleteAsync(id);
-            await Task.Delay(2000);
+            await Task.Delay(1500);
             return RedirectToAction(nameof(Index));
         }
     }

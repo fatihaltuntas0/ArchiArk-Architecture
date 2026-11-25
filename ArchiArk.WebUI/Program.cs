@@ -1,4 +1,5 @@
 using ArchiArk.WebUI.Extensions;
+using ArchiArk.WebUI.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +10,7 @@ builder.Services.AddHttpClientServices(builder.Configuration);
 builder.Services.AddControllersWithViews(options =>
 {
     options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+    options.Filters.Add<ValidationExceptionFilter>();
 });
 
 var app = builder.Build();

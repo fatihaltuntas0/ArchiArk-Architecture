@@ -15,6 +15,11 @@ CLAUDE.md
 # Personal course steps reference
 COURSE_STEPS.md
 
+# AI agent skills (third-party, reinstallable)
+.agents/
+.claude/
+skills-lock.json
+
 /docs
 
 # User-specific files
