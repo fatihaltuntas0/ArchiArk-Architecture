@@ -9,6 +9,7 @@ namespace ArchiArk.WebUI.Filters
     public class ValidationExceptionFilter : IActionFilter, IExceptionFilter
     {
         private const string ModelKey = "PostedModel";
+        private const string ControllerViewDataKey = "ControllerViewData";
 
         public void OnActionExecuting(ActionExecutingContext context)
         {
@@ -16,6 +17,10 @@ namespace ArchiArk.WebUI.Filters
                 .FirstOrDefault(a => a is not null && a is not string && !a.GetType().IsValueType);
 
             context.HttpContext.Items[ModelKey] = model;
+
+            // ExceptionContext'te Controller yok; ViewData referansını burada saklıyoruz
+            if (context.Controller is Controller controller)
+                context.HttpContext.Items[ControllerViewDataKey] = controller.ViewData;
         }
 
         public void OnActionExecuted(ActionExecutedContext context) { }
@@ -39,6 +44,15 @@ namespace ArchiArk.WebUI.Filters
             {
                 Model = model
             };
+
+            // Controller'ın ViewBag/ViewData değerlerini (dropdown listeleri vb.) taşı
+            if (context.HttpContext.Items[ControllerViewDataKey] is ViewDataDictionary controllerViewData)
+            {
+                foreach (var item in controllerViewData)
+                {
+                    viewData[item.Key] = item.Value;
+                }
+            }
 
             context.Result = new ViewResult { ViewName = actionName, ViewData = viewData };
             context.ExceptionHandled = true;
