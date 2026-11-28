@@ -18,7 +18,7 @@ namespace ArchiArk.WebUI.Extensions
             return result;
         }
 
-        // Get/Delete: hata gövdesi de BaseResult olduğundan fırlatmaz, sadece null/geçersiz yanıtı yakalar.
+        // Get/Delete: the error body is also a BaseResult, so it does not throw; it only catches a null/invalid response.
         public static async Task<BaseResult<T>> ReadBodyAsync<T>(this HttpResponseMessage response)
         {
             BaseResult<T> result = null;

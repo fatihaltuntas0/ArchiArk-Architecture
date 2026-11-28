@@ -18,7 +18,7 @@ namespace ArchiArk.WebUI.Filters
 
             context.HttpContext.Items[ModelKey] = model;
 
-            // ExceptionContext'te Controller yok; ViewData referansını burada saklıyoruz
+            // ExceptionContext has no Controller, so the ViewData reference is stored here
             if (context.Controller is Controller controller)
                 context.HttpContext.Items[ControllerViewDataKey] = controller.ViewData;
         }
@@ -45,7 +45,7 @@ namespace ArchiArk.WebUI.Filters
                 Model = model
             };
 
-            // Controller'ın ViewBag/ViewData değerlerini (dropdown listeleri vb.) taşı
+            // Carry over the controller's ViewBag/ViewData values (dropdown lists, etc.)
             if (context.HttpContext.Items[ControllerViewDataKey] is ViewDataDictionary controllerViewData)
             {
                 foreach (var item in controllerViewData)

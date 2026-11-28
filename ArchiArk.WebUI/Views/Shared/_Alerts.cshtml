@@ -1,0 +1,20 @@
+@if (TempData["Success"] is string success)
+{
+  <div class="container-xl pt-3">
+    <div class="alert alert-success alert-dismissible mb-0" role="alert">
+      <div class="alert-icon">@Html.Icon("check", "icon")</div>
+      @success
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+  </div>
+}
+@if (TempData["Error"] is string error)
+{
+  <div class="container-xl pt-3">
+    <div class="alert alert-danger alert-dismissible mb-0" role="alert">
+      <div class="alert-icon">@Html.Icon("alert-circle", "icon")</div>
+      @error
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+  </div>
+}

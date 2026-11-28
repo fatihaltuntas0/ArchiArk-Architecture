@@ -1,4 +1,7 @@
-﻿<!doctype html>
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<!doctype html>
 <html lang="tr" data-bs-navbar-position="vertical">
   <head>
     <!-- BEGIN META -->
@@ -20,6 +23,9 @@
     <!-- BEGIN PLUGINS STYLES -->
     <link href="~/tabler-template/dist/css/tabler-vendors.min.css" rel="stylesheet" />
     <link href="~/tabler-template/dist/css/tabler-themes.min.css" rel="stylesheet" />
+    <link href="~/tabler-template/dist/libs/tom-select/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet" />
+    <!-- Public site icon font, used by the icon picker and the service list -->
+    <link href="~/archiark-main/fonts/flaticon/font/flaticon.css" rel="stylesheet" />
     <!-- END PLUGINS STYLES -->
 
     @RenderSection("Styles", required: false)
@@ -73,8 +79,8 @@
           <nav class="collapse navbar-collapse" id="sidebar-menu" aria-label="Sidebar">
             <ul class="navbar-nav pt-lg-3">
               <li class="nav-section-title">Genel</li>
-              <li class="nav-item active">
-                <a class="nav-link" href="#">
+              <li class="nav-item @(currentController == "Dashboard" ? "active" : "")">
+                <a class="nav-link" href="/Admin/Dashboard">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                       <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
@@ -86,8 +92,8 @@
                 </a>
               </li>
               <li class="nav-section-title">İçerik</li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">
+              <li class="nav-item @(currentController == "News" ? "active" : "")">
+                <a class="nav-link" href="/Admin/News">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                       <path d="M16 6h3a1 1 0 0 1 1 1v11a2 2 0 0 1 -4 0v-13a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1v12a3 3 0 0 0 3 3h11" />
@@ -99,7 +105,7 @@
                   <span class="nav-link-title">Haberler</span>
                 </a>
               </li>
-              <li class="nav-item">
+              <li class="nav-item @(currentController == "Category" ? "active" : "")">
                 <a class="nav-link" href="/Admin/Category">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
@@ -109,8 +115,8 @@
                   <span class="nav-link-title">Kategoriler</span>
                 </a>
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">
+              <li class="nav-item @(currentController == "Tag" ? "active" : "")">
+                <a class="nav-link" href="/Admin/Tag">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                       <path d="M3 8v4.172a2 2 0 0 0 .586 1.414l5.71 5.71a2.41 2.41 0 0 0 3.408 0l3.592 -3.592a2.41 2.41 0 0 0 0 -3.408l-5.71 -5.71a2 2 0 0 0 -1.414 -.586h-4.172a2 2 0 0 0 -2 2" />
@@ -121,7 +127,7 @@
                   <span class="nav-link-title">Etiketler</span>
                 </a>
               </li>
-              <li class="nav-item">
+              <li class="nav-item @(currentController == "Project" ? "active" : "")">
                 <a class="nav-link" href="/Admin/Project">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
@@ -134,8 +140,8 @@
                   <span class="nav-link-title">Projeler</span>
                 </a>
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">
+              <li class="nav-item @(currentController == "ProjectCategory" ? "active" : "")">
+                <a class="nav-link" href="/Admin/ProjectCategory">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                       <path d="M4 4h6v6h-6l0 -6" />
@@ -147,8 +153,8 @@
                   <span class="nav-link-title">Proje Kategorileri</span>
                 </a>
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">
+              <li class="nav-item @(currentController == "Service" ? "active" : "")">
+                <a class="nav-link" href="/Admin/Service">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                       <path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4" />
@@ -163,8 +169,8 @@
                 </a>
               </li>
               <li class="nav-section-title">Site</li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">
+              <li class="nav-item @(currentController == "Banner" ? "active" : "")">
+                <a class="nav-link" href="/Admin/Banner">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                       <path d="M15 8h.01" />
@@ -176,8 +182,8 @@
                   <span class="nav-link-title">Bannerlar</span>
                 </a>
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">
+              <li class="nav-item @(currentController == "AboutUs" ? "active" : "")">
+                <a class="nav-link" href="/Admin/AboutUs">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                       <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
@@ -188,8 +194,8 @@
                   <span class="nav-link-title">Hakkımızda</span>
                 </a>
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">
+              <li class="nav-item @(currentController == "TeamMember" ? "active" : "")">
+                <a class="nav-link" href="/Admin/TeamMember">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                       <path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
@@ -201,8 +207,8 @@
                   <span class="nav-link-title">Ekip</span>
                 </a>
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">
+              <li class="nav-item @(currentController == "Testimonial" ? "active" : "")">
+                <a class="nav-link" href="/Admin/Testimonial">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                       <path d="M10 11h-4a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1h3a1 1 0 0 1 1 1v6c0 2.667 -1.333 4.333 -4 5" />
@@ -212,8 +218,8 @@
                   <span class="nav-link-title">Referanslar</span>
                 </a>
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">
+              <li class="nav-item @(currentController == "ContactInfo" ? "active" : "")">
+                <a class="nav-link" href="/Admin/ContactInfo">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                       <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
@@ -223,8 +229,8 @@
                 </a>
               </li>
               <li class="nav-section-title">Etkileşim</li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">
+              <li class="nav-item @(currentController == "Comment" ? "active" : "")">
+                <a class="nav-link" href="/Admin/Comment">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                       <path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1" />
@@ -233,8 +239,8 @@
                   <span class="nav-link-title">Yorumlar</span>
                 </a>
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">
+              <li class="nav-item @(currentController == "ContactMessage" ? "active" : "")">
+                <a class="nav-link" href="/Admin/ContactMessage">
                   <span class="nav-link-icon">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-1">
                       <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" />
@@ -341,6 +347,7 @@
 
       <div class="page-wrapper">
         <main id="content" class="d-flex flex-column flex-fill">
+          <partial name="_Alerts" />
           @RenderBody()
         </main>
 
@@ -358,8 +365,110 @@
 
     <!-- BEGIN GLOBAL MANDATORY SCRIPTS -->
     <script src="~/tabler-template/dist/js/tabler.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/tabler-template/dist/libs/list.js/dist/list.min.js" defer></script>
+    <script src="~/tabler-template/dist/libs/tom-select/dist/js/tom-select.base.min.js" defer></script>
+    <script src="~/tabler-template/dist/libs/hugerte/hugerte.min.js" defer></script>
     <!-- END GLOBAL MANDATORY SCRIPTS -->
+
+    <!-- BEGIN DELETE CONFIRMATION MODAL (Tabler danger modal) -->
+    <div class="modal modal-blur fade" id="modal-delete" tabindex="-1" role="dialog" aria-labelledby="modal-delete-title" aria-hidden="true">
+      <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+          <div class="modal-status bg-danger"></div>
+          <div class="modal-body text-center py-4">
+            @Html.Icon("alert-triangle", "icon mb-2 text-danger icon-lg")
+            <h3 id="modal-delete-title">Silmek istediğinize emin misiniz?</h3>
+            <div class="text-secondary">Bu işlemi geri alamazsınız.</div>
+          </div>
+          <div class="modal-footer">
+            <div class="w-100">
+              <div class="row">
+                <div class="col"><button type="button" class="btn w-100" data-bs-dismiss="modal">İptal</button></div>
+                <div class="col"><button type="button" class="btn btn-danger w-100" id="modal-delete-confirm">Evet, sil</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END DELETE CONFIRMATION MODAL -->
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Delete forms: <form data-confirm-delete> -> POST after confirmation in the Tabler danger modal
+        const modalEl = document.getElementById("modal-delete");
+        let pendingForm = null;
+        document.addEventListener("submit", function (e) {
+          const form = e.target;
+          if (!form.matches("form[data-confirm-delete]")) return;
+          e.preventDefault();
+          pendingForm = form;
+          window.tabler.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        });
+        document.getElementById("modal-delete-confirm").addEventListener("click", function () {
+          if (pendingForm) pendingForm.submit();
+        });
+
+        // Sortable + paginated tables (list.js): th .table-sort[data-sort] and tbody.table-tbody inside <div data-list>
+        window.tabler_list = window.tabler_list || {};
+        document.querySelectorAll("[data-list]").forEach(function (el) {
+          const valueNames = Array.from(el.querySelectorAll(".table-sort")).map(function (b) { return b.dataset.sort; });
+          const options = { sortClass: "table-sort", listClass: "table-tbody", valueNames: valueNames };
+          const pager = el.querySelector("ul.pagination");
+          if (pager) {
+            options.page = 10;
+            options.pagination = [{ paginationClass: "pagination", item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" }];
+          }
+          window.tabler_list[el.id] = new List(el.id, options);
+        });
+
+        // List search: <input data-search> -> uses list.js if present, otherwise filters the [data-search-item] cards
+        document.addEventListener("input", function (e) {
+          if (!e.target.matches("input[data-search]")) return;
+          const q = e.target.value.trim();
+          const lists = Object.values(window.tabler_list);
+          if (lists.length) { lists.forEach(function (l) { l.search(q); }); return; }
+          const lower = q.toLocaleLowerCase("tr");
+          document.querySelectorAll("[data-search-item]").forEach(function (item) {
+            item.hidden = lower !== "" && !item.textContent.toLocaleLowerCase("tr").includes(lower);
+          });
+        });
+
+        // Image preview on selection: <input type="file" data-preview="#imgId">
+        document.addEventListener("change", function (e) {
+          const input = e.target;
+          if (!input.matches("input[type=file][data-preview]")) return;
+          const img = document.querySelector(input.dataset.preview);
+          const file = input.files[0];
+          if (!img || !file) return;
+          img.src = URL.createObjectURL(file);
+          img.classList.remove("d-none");
+        });
+
+        // Enhanced select (tom-select): <select data-tom-select>; remove button for multi-select
+        document.querySelectorAll("select[data-tom-select]").forEach(function (el) {
+          new TomSelect(el, { plugins: el.multiple ? ["remove_button"] : [], allowEmptyOption: true });
+        });
+
+        // Rich text editor (HugeRTE): <textarea data-wysiwyg>
+        if (document.querySelector("textarea[data-wysiwyg]") && window.hugeRTE) {
+          const options = {
+            selector: "textarea[data-wysiwyg]",
+            height: 320,
+            menubar: false,
+            statusbar: false,
+            plugins: ["advlist", "autolink", "lists", "link", "image", "charmap", "anchor", "searchreplace", "visualblocks", "code", "fullscreen", "insertdatetime", "media", "table"],
+            toolbar: "undo redo | blocks | bold italic backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | code"
+          };
+          if (document.documentElement.getAttribute("data-bs-theme") === "dark") {
+            options.skin = "oxide-dark";
+            options.content_css = "dark";
+          }
+          hugeRTE.init(options);
+        }
+      });
+    </script>
 
     @RenderSection("Scripts", required: false)
   </body>
