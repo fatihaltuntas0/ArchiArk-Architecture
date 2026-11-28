@@ -17,5 +17,12 @@ namespace ArchiArk.API.Controllers
             var response = await fileService.UploadImageToS3Async(file);
             return response.IsSuccessful ? Ok(response) : BadRequest(response);
         }
+
+        [HttpDelete]
+        public async Task<IActionResult> DeleteFile([FromQuery] string imageUrl)
+        {
+            var response = await fileService.DeleteFileAsync(imageUrl);
+            return response.IsSuccessful ? Ok(response) : BadRequest(response);
+        }
     }
 }

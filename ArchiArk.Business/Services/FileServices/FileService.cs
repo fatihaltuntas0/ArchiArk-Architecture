@@ -3,12 +3,38 @@ using Amazon.S3.Model;
 using ArchiArk.Business.Base;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
+using System.Net;
 
 namespace ArchiArk.Business.Services.FileServices
 {
     public class FileService(IAmazonS3 s3client, IConfiguration configuration) : IFileService
     {
         private readonly string bucketName = configuration["AWS:BucketName"];
+
+        public async Task<BaseResult<object>> DeleteFileAsync(string imageUrl)
+        {
+            if (string.IsNullOrWhiteSpace(imageUrl) || !Uri.TryCreate(imageUrl, UriKind.Absolute, out var uri))
+            {
+                return BaseResult<object>.Fail("A valid image URL is required.");
+            }
+
+            var fileKey = Uri.UnescapeDataString(uri.AbsolutePath).TrimStart('/');
+            var request = new DeleteObjectRequest
+            {
+                BucketName = bucketName,
+                Key = fileKey
+            };
+
+            var response = await s3client.DeleteObjectAsync(request);
+
+            if(response.HttpStatusCode == HttpStatusCode.NoContent)
+            {
+                return BaseResult<object>.Success();
+            }
+
+            return BaseResult<object>.Fail("Delete Failed.");
+        }
+
         public async Task<BaseResult<object>> UploadImageToS3Async(IFormFile? file)
         {
             if(file is null || file.Length is 0)
