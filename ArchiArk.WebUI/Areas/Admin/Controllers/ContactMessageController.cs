@@ -1,0 +1,26 @@
+using ArchiArk.WebUI.Areas.Admin.Controllers.Base;
+using ArchiArk.WebUI.DTOs.ContactMessageDTOs;
+using ArchiArk.WebUI.Services.ContactMessageServices;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ArchiArk.WebUI.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    public class ContactMessageController(IContactMessageService service) : CrudController<ResultContactMessageDto, CreateContactMessageDto, UpdateContactMessageDto>(service)
+    {
+        protected override bool AllowCreate => false;
+        protected override bool AllowEdit => false;
+
+        public async Task<IActionResult> Details(Guid id)
+        {
+            var response = await service.GetByIdAsync(id);
+            if (response.IsFailure)
+            {
+                TempData["Error"] = ErrorMessages(response.Errors);
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(response.Data);
+        }
+    }
+}

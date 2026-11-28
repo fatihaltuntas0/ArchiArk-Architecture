@@ -1,0 +1,103 @@
+@model List<ResultNewsDto>
+@{
+    ViewData["Title"] = "Haberler";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- BEGIN PAGE HEADER -->
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <h1 class="page-title">Haberler</h1>
+        <div class="text-secondary mt-1">@Model.Count kayıt</div>
+      </div>
+      <div class="col-auto ms-auto d-print-none">
+        <div class="d-flex">
+          <input type="search" class="form-control d-inline-block me-3" style="width: 14rem;" placeholder="Ara…" aria-label="Ara" data-search />
+          <a asp-area="Admin" asp-controller="News" asp-action="Create" class="btn btn-primary">
+            @Html.Icon("plus")Yeni Haber
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE HEADER -->
+
+<!-- BEGIN PAGE BODY -->
+<div class="page-body">
+  <div class="container-xl">
+    @if (Model.Count == 0)
+    {
+      <div class="empty">
+        <p class="empty-title">Henüz kayıt yok</p>
+        <p class="empty-subtitle text-secondary">Başlamak için ilk kaydı ekleyin.</p>
+        <div class="empty-action">
+          <a asp-action="Create" class="btn btn-primary">@Html.Icon("plus")Yeni Haber</a>
+        </div>
+      </div>
+    }
+    else
+    {
+    <div class="card" id="table-default" data-list>
+      <div class="table-responsive" tabindex="0">
+        <table class="table table-vcenter card-table">
+          <thead>
+            <tr>
+              <th><button class="table-sort" data-sort="sort-0">Görsel</button></th>
+              <th><button class="table-sort" data-sort="sort-1">Haber</button></th>
+              <th><button class="table-sort" data-sort="sort-2">Kategori</button></th>
+              <th><button class="table-sort" data-sort="sort-3">Etiketler</button></th>
+              <th><button class="table-sort" data-sort="sort-4">Yayın</button></th>
+              <th><button class="table-sort" data-sort="sort-5">Yazar</button></th>
+              <th class="w-1"><span class="visually-hidden">İşlemler</span></th>
+            </tr>
+          </thead>
+          <tbody class="table-tbody">
+            @foreach (var item in Model)
+            {
+                <tr data-search-item>
+                      <td class="sort-0">
+                        @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                        {
+                            <span class="avatar avatar-md" style="background-image: url('@item.ImageUrl')"></span>
+                        }
+                        else
+                        {
+                            <span class="avatar avatar-md">@Html.Icon("photo")</span>
+                        }
+                      </td>
+                      <td class="sort-1">
+                        <div>@item.Title</div>
+                        <div class="text-secondary text-truncate" style="max-width: 280px;">@item.ShortDescription</div>
+                      </td>
+                      <td class="sort-2"><span class="badge bg-azure-lt">@item.CategoryName</span></td>
+                      <td class="sort-3">
+                        @foreach (var label in item.TagNames)
+                        {
+                            <span class="badge bg-secondary-lt me-1 mb-1">@label</span>
+                        }
+                      </td>
+                      <td class="text-secondary text-nowrap sort-4">@item.PublishDate.ToString("dd.MM.yyyy")</td>
+                      <td class="text-secondary sort-5">@item.AuthorName</td>
+                      <td class="text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="ms-2">Düzenle</a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" data-confirm-delete>
+                          <button type="submit" class="btn btn-link text-danger p-0 ms-2 align-baseline">Sil</button>
+                        </form>
+                      </td>
+                </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer d-flex align-items-center">
+        <p class="m-0 text-secondary">Toplam <span>@Model.Count</span> kayıt</p>
+        <ul class="pagination m-0 ms-auto"></ul>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+<!-- END PAGE BODY -->

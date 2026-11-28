@@ -1,0 +1,68 @@
+@model List<ResultContactMessageDto>
+@{
+    ViewData["Title"] = "Mesajlar";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- BEGIN PAGE HEADER -->
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <h1 class="page-title">Mesajlar</h1>
+        <div class="text-secondary mt-1">@Model.Count mesaj</div>
+      </div>
+      <div class="col-auto ms-auto d-print-none">
+        <input type="search" class="form-control d-inline-block" style="width: 14rem;" placeholder="Ara…" aria-label="Ara" data-search />
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE HEADER -->
+
+<!-- BEGIN PAGE BODY -->
+<div class="page-body">
+  <div class="container-xl">
+    @if (Model.Count == 0)
+    {
+        <div class="empty">
+          <p class="empty-title">Henüz mesaj yok</p>
+          <p class="empty-subtitle text-secondary">İletişim formundan gelen mesajlar burada listelenir.</p>
+        </div>
+    }
+    else
+    {
+        <div class="card">
+          <div class="list-group list-group-flush list-group-hoverable">
+            @foreach (var item in Model)
+            {
+                <div class="list-group-item" data-search-item>
+                  <div class="row align-items-center g-2">
+                    <div class="col-auto">
+                      <span class="avatar avatar-sm">@(string.IsNullOrWhiteSpace(item.Name) ? "?" : item.Name.Trim()[0].ToString().ToUpper())</span>
+                    </div>
+                    <div class="col-3 col-lg-2 text-truncate">
+                      <a asp-action="Details" asp-route-id="@item.Id" class="text-body">@item.Name</a>
+                    </div>
+                    <div class="col text-truncate">
+                      <a asp-action="Details" asp-route-id="@item.Id" class="text-body">@item.Subject</a>
+                      <span class="text-secondary"> – @item.Message</span>
+                    </div>
+                    <div class="col-auto d-none d-md-block">
+                      <div class="list-group-item-actions d-flex gap-2">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="text-secondary" aria-label="Oku">@Html.Icon("eye", "icon")</a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" data-confirm-delete>
+                          <button type="submit" class="btn btn-link text-secondary p-0" aria-label="Sil">@Html.Icon("trash", "icon")</button>
+                        </form>
+                      </div>
+                    </div>
+                    <div class="col-auto text-secondary text-end">@item.CreatedAt.ToString("dd.MM.yyyy")</div>
+                  </div>
+                </div>
+            }
+          </div>
+        </div>
+    }
+  </div>
+</div>
+<!-- END PAGE BODY -->

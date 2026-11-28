@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = ViewBag.Title as string;
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- BEGIN PAGE BODY -->
+<div class="page-body">
+  <div class="container-xl d-flex flex-column justify-content-center">
+    <div class="empty">
+      <div class="empty-header">@ViewBag.Code</div>
+      <p class="empty-title">@ViewBag.Title</p>
+      <p class="empty-subtitle text-secondary">@ViewBag.Message</p>
+      <div class="empty-action">
+        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn btn-primary">
+          @Html.Icon("arrow-left")Dashboard'a dön
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE BODY -->

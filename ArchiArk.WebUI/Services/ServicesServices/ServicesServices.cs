@@ -1,15 +1,13 @@
-﻿using ArchiArk.WebUI.Base;
+using ArchiArk.WebUI.Base;
 using ArchiArk.WebUI.DTOs.ServiceDTOs;
 using ArchiArk.WebUI.Extensions;
+using ArchiArk.WebUI.Services.Base;
+using ArchiArk.WebUI.Services.FileServices;
 
 namespace ArchiArk.WebUI.Services.ServicesServices
 {
-    public class ServicesServices(HttpClient client) : IServicesServices
+    public class ServicesServices(HttpClient client, IFileService fileService)
+        : CrudService<ResultServiceDto, CreateServiceDto, UpdateServiceDto>(client, fileService, "services"), IServicesServices
     {
-        public async Task<BaseResult<List<ResultServiceDto>>> GetAllAsync()
-        {
-            var response = await client.GetAsync("services");
-            return await response.ReadBodyAsync<List<ResultServiceDto>>();
-        }
     }
 }

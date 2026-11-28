@@ -1,43 +1,51 @@
-﻿using ArchiArk.WebUI.Options;
+using ArchiArk.WebUI.Options;
+using ArchiArk.WebUI.Services.AboutUsServices;
+using ArchiArk.WebUI.Services.BannerServices;
 using ArchiArk.WebUI.Services.CategoryServices;
+using ArchiArk.WebUI.Services.CommentServices;
+using ArchiArk.WebUI.Services.ContactInfoServices;
+using ArchiArk.WebUI.Services.ContactMessageServices;
 using ArchiArk.WebUI.Services.FileServices;
+using ArchiArk.WebUI.Services.NewsServices;
 using ArchiArk.WebUI.Services.ProjectCategoryServices;
 using ArchiArk.WebUI.Services.ProjectServices;
 using ArchiArk.WebUI.Services.ServicesServices;
+using ArchiArk.WebUI.Services.SocialLinkServices;
+using ArchiArk.WebUI.Services.TagServices;
+using ArchiArk.WebUI.Services.TeamMemberServices;
+using ArchiArk.WebUI.Services.TestimonialServices;
 
 namespace ArchiArk.WebUI.Extensions
 {
     public static class HttpClientServices
     {
-        
         public static void AddHttpClientServices(this IServiceCollection services, IConfiguration configuration)
         {
-            var apiOptions = configuration.GetSection(nameof(ApiOptions)).Get<ApiOptions>();
+            var baseUrl = new Uri(configuration.GetSection(nameof(ApiOptions)).Get<ApiOptions>().BaseUrl);
 
-            services.AddHttpClient<ICategoryService, CategoryService>(options =>
-            {
-                options.BaseAddress = new Uri(apiOptions.BaseUrl);
-            });
+            AddApiClient<ICategoryService, CategoryService>(services, baseUrl);
+            AddApiClient<ITagService, TagService>(services, baseUrl);
+            AddApiClient<IProjectCategoryServices, ProjectCategoryServices>(services, baseUrl);
+            AddApiClient<IServicesServices, ServicesServices>(services, baseUrl);
+            AddApiClient<IBannerService, BannerService>(services, baseUrl);
+            AddApiClient<ITestimonialService, TestimonialService>(services, baseUrl);
+            AddApiClient<IAboutUsService, AboutUsService>(services, baseUrl);
+            AddApiClient<ITeamMemberService, TeamMemberService>(services, baseUrl);
+            AddApiClient<IContactInfoService, ContactInfoService>(services, baseUrl);
+            AddApiClient<IContactMessageService, ContactMessageService>(services, baseUrl);
+            AddApiClient<INewsService, NewsService>(services, baseUrl);
+            AddApiClient<ICommentService, CommentService>(services, baseUrl);
+            AddApiClient<ISocialLinkService, SocialLinkService>(services, baseUrl);
+            AddApiClient<IProjectService, ProjectService>(services, baseUrl);
+            AddApiClient<IFileService, FileService>(services, baseUrl);
+        }
 
-            services.AddHttpClient<IProjectService, ProjectService>(options =>
-            {
-                options.BaseAddress = new Uri(apiOptions.BaseUrl);
-            });
-
-            services.AddHttpClient<IFileService, FileService>(options =>
-            {
-                options.BaseAddress = new Uri(apiOptions.BaseUrl);
-            });
-
-            services.AddHttpClient<IProjectCategoryServices, ProjectCategoryServices>(options =>
-            {
-                options.BaseAddress = new Uri(apiOptions.BaseUrl);
-            });
-
-            services.AddHttpClient<IServicesServices, ServicesServices>(options =>
-            {
-                options.BaseAddress = new Uri(apiOptions.BaseUrl);
-            });
+        // Her servis kendi typed HttpClient'ını alır; BaseAddress tek yerden verilir.
+        private static void AddApiClient<TInterface, TImplementation>(IServiceCollection services, Uri baseUrl)
+            where TInterface : class
+            where TImplementation : class, TInterface
+        {
+            services.AddHttpClient<TInterface, TImplementation>(client => client.BaseAddress = baseUrl);
         }
     }
 }

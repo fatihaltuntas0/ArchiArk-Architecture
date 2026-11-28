@@ -1,0 +1,29 @@
+@using Microsoft.AspNetCore.Hosting
+@inject IWebHostEnvironment Env
+@model IconPickerViewModel
+@{
+    var icons = FlaticonCatalog.GetIcons(Env);
+}
+
+@if (icons.Count == 0)
+{
+    <div class="text-secondary">Simge listesi bulunamadı (wwwroot/archiark-main/fonts/flaticon).</div>
+}
+else
+{
+    <fieldset>
+      <legend class="visually-hidden">Simge seçimi</legend>
+      <div class="form-selectgroup">
+        @foreach (var icon in icons)
+        {
+            <label class="form-selectgroup-item">
+              <input type="radio" name="@Model.Name" value="@icon.Value" class="form-selectgroup-input" @(Model.Selected == icon.Value ? "checked" : null) />
+              <span class="form-selectgroup-label d-flex flex-column align-items-center gap-1" title="@icon.Label">
+                <i class="@icon.Value" style="font-size: 1.75rem; line-height: 1;"></i>
+                <span class="small">@icon.Label</span>
+              </span>
+            </label>
+        }
+      </div>
+    </fieldset>
+}

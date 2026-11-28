@@ -1,0 +1,64 @@
+@model SocialLinksViewModel
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Sosyal Medya Bağlantıları</h2>
+      <p class="card-subtitle">@Model.Links.Count bağlantı</p>
+    </div>
+  </div>
+
+  @if (Model.Links.Count == 0)
+  {
+      <div class="card-body text-secondary">Henüz bağlantı eklenmemiş.</div>
+  }
+  else
+  {
+      <div class="table-responsive" tabindex="0">
+        <table class="table table-vcenter card-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Bağlantı</th>
+              <th class="w-1"><span class="visually-hidden">İşlemler</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach (var link in Model.Links)
+            {
+                <tr>
+                  <td><span class="badge bg-azure-lt">@link.Platform.GetDisplayName()</span></td>
+                  <td class="text-secondary text-truncate" style="max-width: 360px;">@link.Url</td>
+                  <td>
+                    <form asp-controller="SocialLink" asp-action="Delete" asp-route-id="@link.Id" method="post" class="d-inline" data-confirm-delete>
+                      <input type="hidden" name="ownerId" value="@Model.OwnerId" />
+                      <input type="hidden" name="returnController" value="@Model.ReturnController" />
+                      <button type="submit" class="btn btn-link text-danger p-0 align-baseline">Sil</button>
+                    </form>
+                  </td>
+                </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+  }
+
+  <div class="card-footer">
+    <form asp-controller="SocialLink" asp-action="Create" method="post" class="row g-3 align-items-end">
+      <input type="hidden" name="@(Model.OwnerKind)Id" value="@Model.OwnerId" />
+      <input type="hidden" name="ownerId" value="@Model.OwnerId" />
+      <input type="hidden" name="returnController" value="@Model.ReturnController" />
+      <div class="col-md-3">
+        <label class="form-label">Platform</label>
+        <select name="Platform" asp-items="Html.GetEnumSelectList<SocialPlatform>()" class="form-select"></select>
+      </div>
+      <div class="col-md-7">
+        <label class="form-label">Bağlantı</label>
+        <input type="text" name="Url" class="form-control" placeholder="https://" />
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">@Html.Icon("plus")Ekle</button>
+      </div>
+    </form>
+  </div>
+</div>

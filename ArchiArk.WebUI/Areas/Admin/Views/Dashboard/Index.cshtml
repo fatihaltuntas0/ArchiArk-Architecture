@@ -1,0 +1,209 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- BEGIN PAGE HEADER -->
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <h1 class="page-title">Dashboard</h1>
+        <div class="text-secondary mt-1">Sitenin genel durumu</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE HEADER -->
+
+<!-- BEGIN PAGE BODY -->
+<div class="page-body">
+  <div class="container-xl">
+    <div class="row row-cards">
+      <div class="col-12 col-md-6 col-xxl-3">
+        <a asp-controller="Project" asp-action="Index" class="card card-link">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col">
+                <h2 class="subheader mb-1">Projeler</h2>
+                <div class="h3 m-0">@Model.ProjectCount</div>
+              </div>
+              <div class="col-auto">
+                <span class="avatar avatar-lg bg-primary-lt">@Html.Icon("briefcase", "icon")</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xxl-3">
+        <a asp-controller="News" asp-action="Index" class="card card-link">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col">
+                <h2 class="subheader mb-1">Haberler</h2>
+                <div class="h3 m-0">@Model.NewsCount</div>
+              </div>
+              <div class="col-auto">
+                <span class="avatar avatar-lg bg-primary-lt">@Html.Icon("news", "icon")</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xxl-3">
+        <a asp-controller="Service" asp-action="Index" class="card card-link">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col">
+                <h2 class="subheader mb-1">Hizmetler</h2>
+                <div class="h3 m-0">@Model.ServiceCount</div>
+              </div>
+              <div class="col-auto">
+                <span class="avatar avatar-lg bg-primary-lt">@Html.Icon("settings", "icon")</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xxl-3">
+        <a asp-controller="TeamMember" asp-action="Index" class="card card-link">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col">
+                <h2 class="subheader mb-1">Ekip</h2>
+                <div class="h3 m-0">@Model.TeamMemberCount</div>
+              </div>
+              <div class="col-auto">
+                <span class="avatar avatar-lg bg-primary-lt">@Html.Icon("users-group", "icon")</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xxl-3">
+        <a asp-controller="Testimonial" asp-action="Index" class="card card-link">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col">
+                <h2 class="subheader mb-1">Referanslar</h2>
+                <div class="h3 m-0">@Model.TestimonialCount</div>
+              </div>
+              <div class="col-auto">
+                <span class="avatar avatar-lg bg-primary-lt">@Html.Icon("star", "icon")</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xxl-3">
+        <a asp-controller="Banner" asp-action="Index" class="card card-link">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col">
+                <h2 class="subheader mb-1">Bannerlar</h2>
+                <div class="h3 m-0">@Model.BannerCount</div>
+              </div>
+              <div class="col-auto">
+                <span class="avatar avatar-lg bg-primary-lt">@Html.Icon("photo", "icon")</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xxl-3">
+        <a asp-controller="ContactMessage" asp-action="Index" class="card card-link">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col">
+                <h2 class="subheader mb-1">Mesajlar</h2>
+                <div class="h3 m-0">@Model.MessageCount</div>
+              </div>
+              <div class="col-auto">
+                <span class="avatar avatar-lg bg-primary-lt">@Html.Icon("mail", "icon")</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xxl-3">
+        <a asp-controller="Comment" asp-action="Index" class="card card-link">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col">
+                <h2 class="subheader mb-1">Yorumlar</h2>
+                <div class="h3 m-0">@Model.CommentCount</div>
+              </div>
+              <div class="col-auto">
+                <span class="avatar avatar-lg bg-primary-lt">@Html.Icon("message", "icon")</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Son Mesajlar</h2>
+            <div class="card-actions"><a asp-controller="ContactMessage" asp-action="Index">Tümü</a></div>
+          </div>
+          @if (Model.LatestMessages.Count == 0)
+          {
+              <div class="card-body text-secondary">Henüz mesaj yok.</div>
+          }
+          else
+          {
+              <div class="list-group list-group-flush list-group-hoverable">
+                @foreach (var item in Model.LatestMessages)
+                {
+                    <div class="list-group-item">
+                      <div class="row align-items-center g-2">
+                        <div class="col-auto"><span class="avatar avatar-sm">@(string.IsNullOrWhiteSpace(item.Name) ? "?" : item.Name.Trim()[0].ToString().ToUpper())</span></div>
+                        <div class="col text-truncate">
+                          <a asp-controller="ContactMessage" asp-action="Details" asp-route-id="@item.Id" class="text-body d-block">@item.Name</a>
+                          <div class="text-secondary text-truncate">@item.Subject</div>
+                        </div>
+                        <div class="col-auto text-secondary">@item.CreatedAt.ToString("dd.MM.yyyy")</div>
+                      </div>
+                    </div>
+                }
+              </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Son Yorumlar</h2>
+            <div class="card-actions"><a asp-controller="Comment" asp-action="Index">Tümü</a></div>
+          </div>
+          @if (Model.LatestComments.Count == 0)
+          {
+              <div class="card-body text-secondary">Henüz yorum yok.</div>
+          }
+          else
+          {
+              <div class="list-group list-group-flush list-group-hoverable">
+                @foreach (var item in Model.LatestComments)
+                {
+                    <div class="list-group-item">
+                      <div class="row align-items-center g-2">
+                        <div class="col-auto"><span class="avatar avatar-sm">@(string.IsNullOrWhiteSpace(item.Name) ? "?" : item.Name.Trim()[0].ToString().ToUpper())</span></div>
+                        <div class="col text-truncate">
+                          <a asp-controller="Comment" asp-action="Edit" asp-route-id="@item.Id" class="text-body d-block">@item.Name</a>
+                          <div class="text-secondary text-truncate">@item.Message</div>
+                        </div>
+                        <div class="col-auto text-secondary">@item.CreatedAt.ToString("dd.MM.yyyy")</div>
+                      </div>
+                    </div>
+                }
+              </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE BODY -->

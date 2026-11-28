@@ -1,0 +1,61 @@
+@model UpdateContactMessageDto
+@{
+    ViewData["Title"] = "Mesaj";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- BEGIN PAGE HEADER -->
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <h1 class="page-title">@Model.Subject</h1>
+        <div class="text-secondary mt-1">@Model.Name tarafından gönderildi</div>
+      </div>
+      <div class="col-auto ms-auto d-print-none">
+        <a asp-action="Index" class="btn">@Html.Icon("arrow-left")Listeye Dön</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE HEADER -->
+
+<!-- BEGIN PAGE BODY -->
+<div class="page-body">
+  <div class="container-xl">
+    <div class="card">
+      <div class="card-body">
+        <div class="datagrid">
+          <div class="datagrid-item">
+            <div class="datagrid-title">Ad Soyad</div>
+            <div class="datagrid-content">@Model.Name</div>
+          </div>
+          <div class="datagrid-item">
+            <div class="datagrid-title">E-posta</div>
+            <div class="datagrid-content"><a href="mailto:@Model.Email">@Model.Email</a></div>
+          </div>
+          <div class="datagrid-item">
+            <div class="datagrid-title">Telefon</div>
+            <div class="datagrid-content">@Model.Phone</div>
+          </div>
+          <div class="datagrid-item">
+            <div class="datagrid-title">Konu</div>
+            <div class="datagrid-content">@Model.Subject</div>
+          </div>
+          <div class="datagrid-item" style="grid-column: 1 / -1;">
+            <div class="datagrid-title">Mesaj</div>
+            <div class="datagrid-content" style="white-space: pre-line;">@Model.Message</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="text-end">
+          <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline" data-confirm-delete>
+            <button type="submit" class="btn btn-outline-danger">@Html.Icon("trash")Sil</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE BODY -->

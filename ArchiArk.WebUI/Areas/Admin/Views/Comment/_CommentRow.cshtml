@@ -1,0 +1,32 @@
+@model (ResultCommentDto Comment, Dictionary<Guid, string> NewsTitles, bool IsReply)
+
+<div class="list-group-item" data-search-item>
+  <div class="row align-items-center g-2 @(Model.IsReply ? "ps-5" : "")">
+    <div class="col-auto">
+      @if (Model.IsReply)
+      {
+          @Html.Icon("reply", "icon icon-inline text-secondary me-1")
+      }
+      <span class="avatar avatar-sm">@(string.IsNullOrWhiteSpace(Model.Comment.Name) ? "?" : Model.Comment.Name.Trim()[0].ToString().ToUpper())</span>
+    </div>
+    <div class="col-3 col-lg-2 text-truncate">
+      <div>@Model.Comment.Name</div>
+      <div class="text-secondary text-truncate">@Model.Comment.Email</div>
+    </div>
+    <div class="col text-truncate">
+      <span>@Model.Comment.Message</span>
+    </div>
+    <div class="col-auto d-none d-lg-block">
+      <span class="badge bg-azure-lt">@(Model.NewsTitles.TryGetValue(Model.Comment.NewsId, out var title) ? title : "-")</span>
+    </div>
+    <div class="col-auto d-none d-md-block">
+      <div class="list-group-item-actions d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Comment.Id" class="text-secondary" aria-label="Düzenle">@Html.Icon("pencil", "icon")</a>
+        <form asp-action="Delete" asp-route-id="@Model.Comment.Id" method="post" class="d-inline" data-confirm-delete>
+          <button type="submit" class="btn btn-link text-secondary p-0" aria-label="Sil">@Html.Icon("trash", "icon")</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-auto text-secondary text-end">@Model.Comment.CreatedAt.ToString("dd.MM.yyyy")</div>
+  </div>
+</div>
