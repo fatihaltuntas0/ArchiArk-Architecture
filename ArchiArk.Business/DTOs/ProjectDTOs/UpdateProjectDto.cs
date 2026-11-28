@@ -8,7 +8,7 @@ namespace ArchiArk.Business.DTOs.ProjectDTOs
         public string ShortDescription { get; set; } = string.Empty;
         public string ImageUrl { get; set; } = string.Empty;
         public string ClientName { get; set; } = string.Empty;
-        public DateTime StartDate { get; set; }
+        public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }
         public string? WebsiteUrl { get; set; }
         public Guid ProjectCategoryId { get; set; }
