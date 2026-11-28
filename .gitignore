@@ -141,6 +141,7 @@ ipch/
 *.sap
 
 ArchiArk.API/Properties/serviceDependencies.local.json
+ArchiArk.WebUI/Properties/serviceDependencies.local.json
 
 # Visual Studio Trace Files
 *.e2e
@@ -503,3 +504,6 @@ $RECYCLE.BIN/
 
 # Tabler admin template (reference files, not applied yet)
 tabler-template/
+
+# graphify
+graphify-out/
