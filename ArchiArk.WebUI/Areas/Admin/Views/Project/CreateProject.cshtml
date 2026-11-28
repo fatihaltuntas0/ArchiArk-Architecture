@@ -1,0 +1,153 @@
+﻿@model CreateProjectDto
+@{
+    ViewData["Title"] = "Yeni Proje Oluştur";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    // It should be passed from the Controller via ViewBag (SelectListItem list)
+    var projectCategories = ViewBag.categories as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+    var services = ViewBag.Services as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+}
+
+<!-- BEGIN PAGE HEADER -->
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <div class="page-pretitle">İçerik</div>
+        <h2 class="page-title">Yeni Proje Oluştur</h2>
+      </div>
+      <div class="col-auto ms-auto d-print-none">
+        <a asp-area="Admin" asp-controller="Project" asp-action="Index" class="btn btn-outline-secondary">
+          <i class="fa fa-arrow-left me-1" aria-hidden="true"></i>Listeye Dön
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE HEADER -->
+
+<!-- BEGIN PAGE BODY -->
+<div class="page-body">
+  <div class="container-xl">
+    <form method="post" enctype="multipart/form-data">
+      <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+      <div class="row row-cards">
+        <!-- Left: main content -->
+        <div class="col-lg-8">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Proje Bilgileri</h3>
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="form-label" asp-for="Title">Proje Başlığı</label>
+                <input type="text" asp-for="Title" class="form-control" />
+                <span class="text-danger" asp-validation-for="Title"></span>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" asp-for="ShortDescription">Kısa Açıklama</label>
+                <input type="text" asp-for="ShortDescription" class="form-control" />
+                <span class="text-danger" asp-validation-for="ShortDescription"></span>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label" asp-for="Description">Açıklama</label>
+                <textarea asp-for="Description" class="form-control" rows="8"></textarea>
+                <span class="text-danger" asp-validation-for="Description"></span>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label" asp-for="ClientName">Müşteri</label>
+                  <input type="text" asp-for="ClientName" class="form-control" />
+                  <span class="text-danger" asp-validation-for="ClientName"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label" asp-for="WebsiteUrl">Web Sitesi</label>
+                  <input type="text" asp-for="WebsiteUrl" class="form-control" placeholder="https://" />
+                  <span class="text-danger" asp-validation-for="WebsiteUrl"></span>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label" asp-for="StartDate">Başlangıç Tarihi</label>
+                  <input type="date" asp-for="StartDate" class="form-control" />
+                  <span class="text-danger" asp-validation-for="StartDate"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label" asp-for="EndDate">Bitiş Tarihi</label>
+                  <input type="date" asp-for="EndDate" class="form-control" />
+                  <span class="form-hint">Devam eden projeler için boş bırakın.</span>
+                  <span class="text-danger" asp-validation-for="EndDate"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: category, services, image -->
+        <div class="col-lg-4">
+          <div class="card mb-3">
+            <div class="card-header">
+              <h3 class="card-title">Sınıflandırma</h3>
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="form-label" asp-for="ProjectCategoryId">Proje Kategorisi</label>
+                <select asp-for="ProjectCategoryId" asp-items="projectCategories" class="form-select">
+                  <option value="">Kategori seçiniz</option>
+                </select>
+                <span class="text-danger" asp-validation-for="ProjectCategoryId"></span>
+              </div>
+
+              <div class="mb-0">
+                <label class="form-label" asp-for="ServiceIds">Hizmetler</label>
+                <select asp-for="ServiceIds" asp-items="services" class="form-select" multiple size="6"></select>
+                <span class="form-hint">Birden fazla seçmek için Ctrl tuşunu kullanın.</span>
+                <span class="text-danger" asp-validation-for="ServiceIds"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <div class="card-header">
+              <h3 class="card-title">Proje Görseli</h3>
+            </div>
+            <div class="card-body">
+              <div class="mb-3 text-center">
+                <img id="imagePreview" src="" alt="" class="img-fluid rounded d-none" />
+              </div>
+              <input type="file" asp-for="File" class="form-control" accept="image/*" />
+              <span class="text-danger" asp-validation-for="File"></span>
+              <span class="text-danger" asp-validation-for="ImageUrl"></span>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-fill">
+              <i class="fa fa-save me-1" aria-hidden="true"></i>Kaydet
+            </button>
+            <a asp-area="Admin" asp-controller="Project" asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- END PAGE BODY -->
+
+@section Scripts {
+  <script>
+    // Preview of the selected image
+    document.getElementById("File").addEventListener("change", function () {
+      const preview = document.getElementById("imagePreview");
+      const file = this.files[0];
+      if (!file) { preview.classList.add("d-none"); return; }
+      preview.src = URL.createObjectURL(file);
+      preview.classList.remove("d-none");
+    });
+  </script>
+}

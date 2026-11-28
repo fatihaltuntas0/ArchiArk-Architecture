@@ -1,0 +1,130 @@
+﻿@model List<ResultProjectDto>
+@{
+    ViewData["Title"] = "Projeler";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    int count = 0;
+}
+
+<!-- BEGIN PAGE HEADER -->
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <div class="page-pretitle">İçerik</div>
+        <h2 class="page-title">Projeler</h2>
+      </div>
+      <div class="col-auto ms-auto d-print-none">
+        <a asp-area="Admin" asp-controller="Project" asp-action="CreateProject" class="btn btn-primary">
+          <i class="fa fa-plus me-1" aria-hidden="true"></i>Yeni Proje Oluştur
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE HEADER -->
+
+<!-- BEGIN PAGE BODY -->
+<div class="page-body">
+  <div class="container-xl">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Proje Listesi</h3>
+        <div class="card-actions">
+          <span class="badge bg-blue-lt">@Model.Count kayıt</span>
+        </div>
+      </div>
+
+      @if (Model.Count == 0)
+      {
+          <div class="card-body text-center text-secondary py-5">
+            Henüz proje eklenmemiş.
+          </div>
+      }
+      else
+      {
+          <div class="table-responsive">
+            <table class="table table-vcenter table-hover card-table">
+              <thead>
+                <tr>
+                  <th class="w-1">#</th>
+                  <th>Görsel</th>
+                  <th>Proje</th>
+                  <th>Kategori</th>
+                  <th>Müşteri</th>
+                  <th>Tarih</th>
+                  <th>Hizmetler</th>
+                  <th class="w-1">İşlemler</th>
+                </tr>
+              </thead>
+              <tbody>
+                @foreach (var project in Model)
+                {
+                    count++;
+                    <tr>
+                      <td class="text-secondary">@count</td>
+                      <td>
+                        @if (!string.IsNullOrWhiteSpace(project.ImageUrl))
+                        {
+                            <span class="avatar avatar-lg" style="background-image: url('@project.ImageUrl')"></span>
+                        }
+                        else
+                        {
+                            <span class="avatar avatar-lg"><i class="fa fa-image" aria-hidden="true"></i></span>
+                        }
+                      </td>
+                      <td>
+                        <div class="fw-bold">@project.Title</div>
+                        <div class="text-secondary small text-truncate" style="max-width: 280px;">@project.ShortDescription</div>
+                      </td>
+                      <td><span class="badge bg-azure-lt">@project.ProjectCategoryName</span></td>
+                      <td>@project.ClientName</td>
+                      <td class="text-nowrap">
+                        @project.StartDate.ToString("dd.MM.yyyy")
+                        <span class="text-secondary">–</span>
+                        @(project.EndDate.HasValue ? project.EndDate.Value.ToString("dd.MM.yyyy") : "Devam ediyor")
+                      </td>
+                      <td>
+                        @foreach (var title in project.ServiceTitles)
+                        {
+                            <span class="badge bg-secondary-lt me-1 mb-1">@title</span>
+                        }
+                      </td>
+                      <td class="text-nowrap">
+                        <a asp-area="Admin" asp-controller="Project" asp-action="EditProject" asp-route-id="@project.Id" class="btn btn-outline-info btn-sm">
+                          <i class="fa fa-edit me-1" aria-hidden="true"></i>Düzenle
+                        </a>
+                        <button type="button" onclick="deleteProject('@project.Id')" class="btn btn-outline-danger btn-sm">
+                          <i class="fa fa-trash me-1" aria-hidden="true"></i>Sil
+                        </button>
+                      </td>
+                    </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+      }
+    </div>
+  </div>
+</div>
+<!-- END PAGE BODY -->
+
+@section Scripts {
+  <script>
+    function deleteProject(id) {
+      Swal.fire({
+        title: "Silmek istediğinize emin misiniz?",
+        text: "Bu işlemi geri alamazsınız!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Evet, sil!",
+        cancelButtonText: "İptal"
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.location.href = "/Admin/Project/DeleteProject/" + id;
+        }
+      });
+    }
+  </script>
+}
