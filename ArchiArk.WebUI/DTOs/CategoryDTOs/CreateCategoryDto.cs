@@ -1,4 +1,4 @@
-﻿namespace ArchiArk.WebUI.DTOs.CategoryDTOs
+namespace ArchiArk.WebUI.DTOs.CategoryDTOs
 {
     public class CreateCategoryDto
     {

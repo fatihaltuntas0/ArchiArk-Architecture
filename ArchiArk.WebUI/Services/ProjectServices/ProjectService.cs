@@ -36,7 +36,7 @@ namespace ArchiArk.WebUI.Services.ProjectServices
 
         public async Task<BaseResult<object>> UpdateAsync(UpdateProjectDto updateProjectDto)
         {
-            // Yeni görsel seçilmediyse formdan gelen mevcut ImageUrl korunur
+            // If no new image is chosen, the existing ImageUrl posted by the form is kept
             if (updateProjectDto.File is not null && updateProjectDto.File.Length > 0)
             {
                 var imageResponse = await fileService.UploadFileAsync(updateProjectDto.File);

@@ -1,4 +1,4 @@
-﻿using ArchiArk.WebUI.DTOs.ProjectDTOs;
+using ArchiArk.WebUI.DTOs.ProjectDTOs;
 using ArchiArk.WebUI.Services.CategoryServices;
 using ArchiArk.WebUI.Services.ProjectCategoryServices;
 using ArchiArk.WebUI.Services.ProjectServices;
@@ -72,9 +72,13 @@ namespace ArchiArk.WebUI.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpPost]
         public async Task<IActionResult> DeleteProject(Guid id)
         {
-            await projectService.DeleteAsync(id);
+            var response = await projectService.DeleteAsync(id);
+            TempData[response.IsFailure ? "Error" : "Success"] = response.IsFailure
+                ? string.Join(" ", response.Errors.Select(e => e.ErrorMessage))
+                : "Proje silindi.";
             return RedirectToAction(nameof(Index));
         }
     }

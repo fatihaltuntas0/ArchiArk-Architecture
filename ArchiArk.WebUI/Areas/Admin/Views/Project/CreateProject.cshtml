@@ -1,4 +1,4 @@
-﻿@model CreateProjectDto
+@model CreateProjectDto
 @{
     ViewData["Title"] = "Yeni Proje Oluştur";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
@@ -13,13 +13,11 @@
   <div class="container-xl">
     <div class="row g-2 align-items-center">
       <div class="col">
-        <div class="page-pretitle">İçerik</div>
-        <h2 class="page-title">Yeni Proje Oluştur</h2>
+        <h1 class="page-title">Yeni Proje Oluştur</h1>
+        <div class="text-secondary mt-1">Yeni proje için bilgileri doldurun.</div>
       </div>
       <div class="col-auto ms-auto d-print-none">
-        <a asp-area="Admin" asp-controller="Project" asp-action="Index" class="btn btn-outline-secondary">
-          <i class="fa fa-arrow-left me-1" aria-hidden="true"></i>Listeye Dön
-        </a>
+        <a asp-area="Admin" asp-controller="Project" asp-action="Index" class="btn">@Html.Icon("arrow-left")Listeye Dön</a>
       </div>
     </div>
   </div>
@@ -54,7 +52,7 @@
 
               <div class="mb-3">
                 <label class="form-label" asp-for="Description">Açıklama</label>
-                <textarea asp-for="Description" class="form-control" rows="8"></textarea>
+                <textarea asp-for="Description" class="form-control" rows="8" data-wysiwyg></textarea>
                 <span class="text-danger" asp-validation-for="Description"></span>
               </div>
 
@@ -97,7 +95,7 @@
             <div class="card-body">
               <div class="mb-3">
                 <label class="form-label" asp-for="ProjectCategoryId">Proje Kategorisi</label>
-                <select asp-for="ProjectCategoryId" asp-items="projectCategories" class="form-select">
+                <select asp-for="ProjectCategoryId" asp-items="projectCategories" class="form-select" data-tom-select>
                   <option value="">Kategori seçiniz</option>
                 </select>
                 <span class="text-danger" asp-validation-for="ProjectCategoryId"></span>
@@ -105,9 +103,8 @@
 
               <div class="mb-0">
                 <label class="form-label" asp-for="ServiceIds">Hizmetler</label>
-                <select asp-for="ServiceIds" asp-items="services" class="form-select" multiple size="6"></select>
-                <span class="form-hint">Birden fazla seçmek için Ctrl tuşunu kullanın.</span>
-                <span class="text-danger" asp-validation-for="ServiceIds"></span>
+                <select asp-for="ServiceIds" asp-items="services" class="form-select" multiple data-tom-select></select>
+                                <span class="text-danger" asp-validation-for="ServiceIds"></span>
               </div>
             </div>
           </div>
@@ -128,9 +125,9 @@
 
           <div class="d-flex gap-2">
             <button type="submit" class="btn btn-primary flex-fill">
-              <i class="fa fa-save me-1" aria-hidden="true"></i>Kaydet
+              Kaydet
             </button>
-            <a asp-area="Admin" asp-controller="Project" asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+            <a asp-area="Admin" asp-controller="Project" asp-action="Index" class="btn">İptal</a>
           </div>
         </div>
       </div>
