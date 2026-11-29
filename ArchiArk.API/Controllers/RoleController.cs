@@ -16,5 +16,14 @@ namespace ArchiArk.API.Controllers
 
         [HttpGet]
         public async Task<ActionResult<BaseResult<List<ResultRoleDto>>>> GetAll() => ToActionResult(await roleService.GetAllRoleAsync());
+
+        [HttpGet("{id:guid}")]
+        public async Task<ActionResult<BaseResult<ResultRoleDto>>> GetById(Guid id) => ToActionResult(await roleService.GetByIdAsync(id));
+
+        [HttpPut]
+        public async Task<ActionResult<BaseResult<object>>> Update(UpdateRoleDto updateRoleDto) => ToActionResult(await roleService.UpdateRoleAsync(updateRoleDto));
+
+        [HttpDelete("{id:guid}")]
+        public async Task<ActionResult<BaseResult<object>>> Delete(Guid id) => ToActionResult(await roleService.DeleteRoleAsync(id));
     }
 }

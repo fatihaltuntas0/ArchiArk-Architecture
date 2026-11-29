@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ArchiArk.Business.Services.RoleServices
 {
-    public class RoleService(RoleManager<AppRole> roleManager) : IRoleService
+    public class RoleService(RoleManager<AppRole> roleManager, UserManager<AppUser> userManager) : IRoleService
     {
         public async Task<BaseResult<object>> CreateRole(CreateRoleDto createRoleDto)
         {
@@ -16,7 +16,7 @@ namespace ArchiArk.Business.Services.RoleServices
 
             if(!result.Succeeded)
             {
-                return BaseResult<object>.Fail(result.Errors);
+                return IdentityFail(result);
             }
 
             return BaseResult<object>.Success(new { Message = "Role Created." });
@@ -28,6 +28,74 @@ namespace ArchiArk.Business.Services.RoleServices
             var mappedRoles = roles.Adapt<List<ResultRoleDto>>();
 
             return BaseResult<List<ResultRoleDto>>.Success(mappedRoles);
+        }
+
+        public async Task<BaseResult<ResultRoleDto>> GetByIdAsync(Guid id)
+        {
+            var role = await roleManager.FindByIdAsync(id.ToString());
+            if(role is null)
+            {
+                return BaseResult<ResultRoleDto>.Fail("Role not found.", ErrorType.NotFound);
+            }
+
+            return BaseResult<ResultRoleDto>.Success(role.Adapt<ResultRoleDto>());
+        }
+
+        public async Task<BaseResult<object>> UpdateRoleAsync(UpdateRoleDto updateRoleDto)
+        {
+            var role = await roleManager.FindByIdAsync(updateRoleDto.Id.ToString());
+            if(role is null)
+            {
+                return BaseResult<object>.Fail("Role not found.", ErrorType.NotFound);
+            }
+
+            // Users keep their role through the role id, so renaming is safe for existing assignments.
+            role.Name = updateRoleDto.Name;
+            var result = await roleManager.UpdateAsync(role);
+
+            if(!result.Succeeded)
+            {
+                return IdentityFail(result);
+            }
+
+            return BaseResult<object>.Success(new { Message = "Role Updated." });
+        }
+
+        public async Task<BaseResult<object>> DeleteRoleAsync(Guid id)
+        {
+            var role = await roleManager.FindByIdAsync(id.ToString());
+            if(role is null)
+            {
+                return BaseResult<object>.Fail("Role not found.", ErrorType.NotFound);
+            }
+
+            // Deleting a role would silently remove it from every user, so refuse while it is still assigned (same rule as categories in use).
+            var usersInRole = await userManager.GetUsersInRoleAsync(role.Name!);
+            if(usersInRole.Count > 0)
+            {
+                return BaseResult<object>.Fail("Bu role atanmış kullanıcılar olduğu için silinemez.", ErrorType.Conflict);
+            }
+
+            var result = await roleManager.DeleteAsync(role);
+
+            if(!result.Succeeded)
+            {
+                return IdentityFail(result);
+            }
+
+            return BaseResult<object>.Success(new { Message = "Role Deleted." });
+        }
+
+        // Identity errors have a { Code, Description } shape that the WebUI error reader does not know,
+        // so they are turned into plain messages (duplicate name gets a Turkish Conflict message).
+        private static BaseResult<object> IdentityFail(IdentityResult result)
+        {
+            if(result.Errors.Any(e => e.Code == nameof(IdentityErrorDescriber.DuplicateRoleName)))
+            {
+                return BaseResult<object>.Fail("Bu isimde bir rol zaten var.", ErrorType.Conflict);
+            }
+
+            return BaseResult<object>.Fail(string.Join(" ", result.Errors.Select(e => e.Description)));
         }
     }
 }

@@ -7,5 +7,8 @@ namespace ArchiArk.Business.Services.RoleServices
     {
         Task<BaseResult<object>> CreateRole(CreateRoleDto createRoleDto);
         Task<BaseResult<List<ResultRoleDto>>> GetAllRoleAsync();
+        Task<BaseResult<ResultRoleDto>> GetByIdAsync(Guid id);
+        Task<BaseResult<object>> UpdateRoleAsync(UpdateRoleDto updateRoleDto);
+        Task<BaseResult<object>> DeleteRoleAsync(Guid id);
     }
 }

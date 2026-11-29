@@ -9,6 +9,7 @@ using ArchiArk.WebUI.Services.FileServices;
 using ArchiArk.WebUI.Services.NewsServices;
 using ArchiArk.WebUI.Services.ProjectCategoryServices;
 using ArchiArk.WebUI.Services.ProjectServices;
+using ArchiArk.WebUI.Services.RoleServices;
 using ArchiArk.WebUI.Services.ServicesServices;
 using ArchiArk.WebUI.Services.SocialLinkServices;
 using ArchiArk.WebUI.Services.TagServices;
@@ -40,6 +41,7 @@ namespace ArchiArk.WebUI.Extensions
             AddApiClient<IProjectService, ProjectService>(services, baseUrl);
             AddApiClient<IFileService, FileService>(services, baseUrl);
             AddApiClient<IUserService, UserService>(services, baseUrl);
+            AddApiClient<IRoleService, RoleService>(services, baseUrl);
         }
 
         // Her servis kendi typed HttpClient'ını alır; BaseAddress tek yerden verilir.
