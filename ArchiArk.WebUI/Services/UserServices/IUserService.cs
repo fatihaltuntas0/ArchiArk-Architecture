@@ -6,5 +6,7 @@ namespace ArchiArk.WebUI.Services.UserServices
     public interface IUserService
     {
         Task<BaseResult<List<ResultUserDtos>>> GetAllUsersAsync();
+        Task<BaseResult<List<AssignRoleDto>>> GetUserForRoleAssign(Guid id);
+        Task<BaseResult<object>> AssignRoleAsync(List<AssignRoleDto> assignRoleDtos);
     }
 }

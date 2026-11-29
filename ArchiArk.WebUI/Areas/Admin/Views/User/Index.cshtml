@@ -55,7 +55,8 @@
                                     <span class="avatar avatar-xl mb-3">@initials</span>
                                 }
                                 <h2 class="m-0 mb-1">@item.FirstName @item.LastName</h2>
-                                <div class="text-secondary">@@@item.UserName</div>
+                                <div class="text-secondary">@Html.Icon("user", "icon icon-inline me-1")@item.UserName</div>
+                                <div class="text-secondary small text-truncate">@Html.Icon("mail", "icon icon-inline me-1")@item.Email</div>
                                 <div class="mt-3">
                                     @if (item.Roles != null && item.Roles.Count > 0)
                                     {
@@ -71,7 +72,8 @@
                                 </div>
                             </div>
                             <div class="d-flex">
-                                <a href="mailto:@item.Email" class="card-btn">@Html.Icon("mail", "icon me-2 text-muted")@item.Email</a>
+                                <a asp-action="AssignRole" asp-route-id="@item.Id" class="card-btn">@Html.Icon("settings", "icon me-2 text-muted")Rol Ata</a>
+                                <a href="mailto:@item.Email" class="card-btn" title="@item.Email">@Html.Icon("mail", "icon me-2 text-muted")E-posta</a>
                             </div>
                         </div>
                     </div>

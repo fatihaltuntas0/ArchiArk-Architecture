@@ -1,0 +1,61 @@
+﻿@model List<AssignRoleDto>
+@{
+    ViewData["Title"] = "Rol Atama";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- BEGIN PAGE HEADER -->
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <h1 class="page-title">Rol Atama</h1>
+        <div class="text-secondary mt-1">Kullanıcıya verilecek rolleri seçin</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE HEADER -->
+
+<!-- BEGIN PAGE BODY -->
+<div class="page-body">
+  <div class="container-xl">
+    @if (Model == null || Model.Count == 0)
+    {
+      <div class="empty">
+        <p class="empty-title">Rol bulunamadı</p>
+        <p class="empty-subtitle text-secondary">Kullanıcı bulunamadı ya da henüz tanımlı bir rol yok.</p>
+        <div class="empty-action">
+          <a asp-action="Index" class="btn btn-primary">Kullanıcılara dön</a>
+        </div>
+      </div>
+    }
+    else
+    {
+      <form asp-action="AssignRole" method="post" class="card">
+        <div class="card-body">
+          <h3 class="h4 mb-3">Roller</h3>
+          <div class="space-y">
+            @for (var i = 0; i < Model.Count; i++)
+            {
+              <input type="hidden" asp-for="@Model[i].UserId" />
+              <input type="hidden" asp-for="@Model[i].RoleId" />
+              <input type="hidden" asp-for="@Model[i].RoleName" />
+              <label class="form-check form-switch form-switch-3 m-0">
+                <input class="form-check-input" type="checkbox" asp-for="@Model[i].RoleExist" />
+                <span class="form-check-label">@Model[i].RoleName</span>
+              </label>
+            }
+          </div>
+        </div>
+        <div class="card-footer text-end">
+          <div class="d-flex">
+            <a asp-action="Index" class="btn btn-link">İptal</a>
+            <button type="submit" class="btn btn-primary ms-auto">Kaydet</button>
+          </div>
+        </div>
+      </form>
+    }
+  </div>
+</div>
+<!-- END PAGE BODY -->
