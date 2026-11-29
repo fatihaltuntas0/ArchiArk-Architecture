@@ -1,6 +1,6 @@
 ﻿namespace ArchiArk.Business.DTOs.RoleAssignDTOs
 {
-    public class AssingRoleDto
+    public class AssignRoleDto
     {
         public Guid UserId { get; set; }
         public Guid RoleId { get; set; }
