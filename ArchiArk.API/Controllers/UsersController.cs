@@ -11,7 +11,6 @@ namespace ArchiArk.API.Controllers
     [ApiController]
     public class UsersController(IUserService userService) : BaseApiController
     {
-        [Authorize(Roles = "Admin")]
         [HttpPost("register")]
         public async Task<ActionResult<BaseResult<object>>> CreateUser(CreateUserDto createUserDto) => ToActionResult(await userService.CreateUserAsync(createUserDto));
 

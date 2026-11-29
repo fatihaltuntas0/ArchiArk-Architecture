@@ -26,7 +26,7 @@ namespace ArchiArk.Business.Services.JwtServices
             {
                 new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
                 new Claim(JwtRegisteredClaimNames.Name, user.UserName),
-                new Claim("fullName", string.Join("", user.FirstName, user.LastName)),
+                new Claim("fullName", $"{user.FirstName} {user.LastName}"),
                 new Claim(JwtRegisteredClaimNames.Email, user.Email)
             };
 

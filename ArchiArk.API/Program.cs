@@ -1,7 +1,9 @@
 using ArchiArk.API.Security;
 using ArchiArk.Business.Extensions;
+using ArchiArk.Business.Seed;
 using ArchiArk.DataAccess.Extensions;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.Authorization;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,7 +15,7 @@ builder.Services.AddRepositoriesExt(builder.Configuration)
 builder.Services.AddControllers(option =>
 {
     option.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
-    // option.Filters.Add(new AuthorizeFilter());
+    option.Filters.Add(new AuthorizeFilter());
 });
 
 // TEMPORARY: disables authorization while the admin panel is being developed (Development only).
@@ -27,6 +29,7 @@ if (builder.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>(
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+await app.Services.SeedAdminAsync();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
