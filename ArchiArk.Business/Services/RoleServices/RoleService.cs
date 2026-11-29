@@ -49,6 +49,12 @@ namespace ArchiArk.Business.Services.RoleServices
                 return BaseResult<object>.Fail("Role not found.", ErrorType.NotFound);
             }
 
+            // Renaming Admin would break the permission bypass, which recognizes the role by its name.
+            if(role.Name == "Admin")
+            {
+                return BaseResult<object>.Fail("Admin rolü değiştirilemez.", ErrorType.Conflict);
+            }
+
             // Users keep their role through the role id, so renaming is safe for existing assignments.
             role.Name = updateRoleDto.Name;
             var result = await roleManager.UpdateAsync(role);
@@ -67,6 +73,11 @@ namespace ArchiArk.Business.Services.RoleServices
             if(role is null)
             {
                 return BaseResult<object>.Fail("Role not found.", ErrorType.NotFound);
+            }
+
+            if(role.Name == "Admin")
+            {
+                return BaseResult<object>.Fail("Admin rolü silinemez.", ErrorType.Conflict);
             }
 
             // Deleting a role would silently remove it from every user, so refuse while it is still assigned (same rule as categories in use).

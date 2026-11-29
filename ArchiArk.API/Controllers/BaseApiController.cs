@@ -1,4 +1,5 @@
-﻿using ArchiArk.Business.Base;
+﻿using ArchiArk.API.Security;
+using ArchiArk.Business.Base;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,7 +7,7 @@ namespace ArchiArk.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     public abstract class BaseApiController : ControllerBase
     {
         protected ActionResult<BaseResult<T>> ToActionResult<T>(BaseResult<T> result)

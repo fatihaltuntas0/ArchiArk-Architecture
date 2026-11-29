@@ -1,4 +1,5 @@
-﻿using ArchiArk.Business.Services.FileServices;
+﻿using ArchiArk.API.Security;
+using ArchiArk.Business.Services.FileServices;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
@@ -7,7 +8,7 @@ namespace ArchiArk.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     public class ImagesController(IFileService fileService) : ControllerBase
     {
 
@@ -18,6 +19,8 @@ namespace ArchiArk.API.Controllers
             return response.IsSuccessful ? Ok(response) : BadRequest(response);
         }
 
+        // Editors may upload images but not delete them
+        [Authorize(Roles = AppRoles.Admin)]
         [HttpDelete]
         public async Task<IActionResult> DeleteFile([FromQuery] string imageUrl)
         {

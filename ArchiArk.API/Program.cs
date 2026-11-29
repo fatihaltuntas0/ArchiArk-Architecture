@@ -16,6 +16,7 @@ builder.Services.AddControllers(option =>
 {
     option.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
     option.Filters.Add(new AuthorizeFilter());
+    option.Filters.Add<PermissionAuthorizationFilter>();
 });
 
 // TEMPORARY: disables authorization while the admin panel is being developed (Development only).

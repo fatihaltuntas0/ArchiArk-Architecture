@@ -1,4 +1,5 @@
 ﻿using ArchiArk.Business.Options;
+using ArchiArk.Business.Permissions;
 using ArchiArk.Entity.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
@@ -9,6 +10,7 @@ namespace ArchiArk.Business.Seed
     public static class AdminSeeder
     {
         private const string AdminRole = "Admin";
+        private const string EditorRole = "Editor";
 
         public static async Task SeedAdminAsync(this IServiceProvider services)
         {
@@ -26,11 +28,17 @@ namespace ArchiArk.Business.Seed
             var roleManager = provider.GetRequiredService<RoleManager<AppRole>>();
             var userManager = provider.GetRequiredService<UserManager<AppUser>>();
 
-            if (!await roleManager.RoleExistsAsync(AdminRole))
+            // Editor is seeded too so it can be assigned from the admin panel right away.
+            foreach (var roleName in new[] { AdminRole, EditorRole })
             {
-                var roleResult = await roleManager.CreateAsync(new AppRole { Name = AdminRole });
-                ThrowIfFailed(roleResult, "Admin role");
+                if (!await roleManager.RoleExistsAsync(roleName))
+                {
+                    var roleResult = await roleManager.CreateAsync(new AppRole { Name = roleName });
+                    ThrowIfFailed(roleResult, $"{roleName} role");
+                }
             }
+
+            await SeedEditorPermissionsAsync(roleManager);
 
             var user = await userManager.FindByEmailAsync(options.Email);
             if (user is null)
@@ -50,6 +58,22 @@ namespace ArchiArk.Business.Seed
             {
                 var addResult = await userManager.AddToRoleAsync(user, AdminRole);
                 ThrowIfFailed(addResult, "Admin role assignment");
+            }
+        }
+
+        // Editor starts with the default permissions only while it has none; once an admin edits them, they are never overwritten.
+        private static async Task SeedEditorPermissionsAsync(RoleManager<AppRole> roleManager)
+        {
+            var editor = await roleManager.FindByNameAsync(EditorRole);
+            if (editor is null) return;
+
+            var existing = await roleManager.GetClaimsAsync(editor);
+            if (existing.Any(c => c.Type == PermissionCatalog.RoleClaimType)) return;
+
+            foreach (var permission in PermissionCatalog.EditorDefaults)
+            {
+                var result = await roleManager.AddClaimAsync(editor, new System.Security.Claims.Claim(PermissionCatalog.RoleClaimType, permission));
+                ThrowIfFailed(result, $"Editor permission {permission}");
             }
         }
 

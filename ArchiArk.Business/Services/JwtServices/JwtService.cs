@@ -1,6 +1,7 @@
 ﻿using ArchiArk.Business.Base;
 using ArchiArk.Business.DTOs.TokenDTOs;
 using ArchiArk.Business.Options;
+using ArchiArk.Business.Permissions;
 using ArchiArk.Entity.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
@@ -11,7 +12,7 @@ using System.Text;
 
 namespace ArchiArk.Business.Services.JwtServices
 {
-    public class JwtService(IOptions<JwtTokenOptions> tokenOptions, UserManager<AppUser> userManager) : IJwtService
+    public class JwtService(IOptions<JwtTokenOptions> tokenOptions, UserManager<AppUser> userManager, RoleManager<AppRole> roleManager) : IJwtService
     {
 
         private readonly JwtTokenOptions _tokenOptions = tokenOptions.Value;
@@ -30,9 +31,26 @@ namespace ArchiArk.Business.Services.JwtServices
                 new Claim(JwtRegisteredClaimNames.Email, user.Email)
             };
 
+            var permissions = new HashSet<string>();
+
             foreach(var role in userRoles)
             {
                 claims.Add(new Claim(ClaimTypes.Role, role));
+
+                var roleEntity = await roleManager.FindByNameAsync(role);
+                if(roleEntity is null) continue;
+
+                foreach(var roleClaim in await roleManager.GetClaimsAsync(roleEntity))
+                {
+                    if(roleClaim.Type == PermissionCatalog.RoleClaimType)
+                        permissions.Add(roleClaim.Value);
+                }
+            }
+
+            // One claim for all permissions keeps the token and the WebUI cookie small. Admin needs none (bypass by role).
+            if(permissions.Count > 0)
+            {
+                claims.Add(new Claim(PermissionCatalog.ClaimType, string.Join(",", permissions)));
             }
 
             JwtSecurityToken jwtSecurityToken = new(
