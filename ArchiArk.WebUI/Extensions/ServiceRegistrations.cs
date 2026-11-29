@@ -1,4 +1,6 @@
-﻿using ArchiArk.WebUI.Options;
+﻿using ArchiArk.WebUI.Handlers;
+using ArchiArk.WebUI.Options;
+using ArchiArk.WebUI.Services.TokenServices;
 
 namespace ArchiArk.WebUI.Extensions
 {
@@ -7,6 +9,10 @@ namespace ArchiArk.WebUI.Extensions
         public static void AddServiceRegistrationsExt(this IServiceCollection services, IConfiguration configuration)
         {
             services.Configure<ApiOptions>(configuration.GetSection(nameof(ApiOptions)));
+
+            services.AddScoped<ITokenService, TokenService>();
+
+            services.AddTransient<TokenHandler>();
         }
     }
 }

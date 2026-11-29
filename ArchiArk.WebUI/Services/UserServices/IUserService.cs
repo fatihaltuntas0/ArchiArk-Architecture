@@ -1,4 +1,5 @@
 ﻿using ArchiArk.WebUI.Base;
+using ArchiArk.WebUI.DTOs.TokenDTOs;
 using ArchiArk.WebUI.DTOs.UserDTOs;
 
 namespace ArchiArk.WebUI.Services.UserServices
@@ -8,5 +9,6 @@ namespace ArchiArk.WebUI.Services.UserServices
         Task<BaseResult<List<ResultUserDtos>>> GetAllUsersAsync();
         Task<BaseResult<List<AssignRoleDto>>> GetUserForRoleAssign(Guid id);
         Task<BaseResult<object>> AssignRoleAsync(List<AssignRoleDto> assignRoleDtos);
+        Task<BaseResult<TokenResponseDto>> LoginAsync(LoginDto loginDto);
     }
 }

@@ -1,6 +1,9 @@
 using ArchiArk.WebUI.Extensions;
 using ArchiArk.WebUI.Filters;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,12 +13,30 @@ builder.Services.AddHttpClientServices(builder.Configuration);
 
 builder.Services.AddServiceRegistrationsExt(builder.Configuration);
 
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, options =>
+    {
+        options.LoginPath = "/Admin/Auth/Login";
+        options.LogoutPath = "/Admin/Auth/Logout";
+        options.AccessDeniedPath = "/Admin/Error/403";
+        // The cookie must not outlive the JWT it carries; an expired JWT gives a 401 from the API instead
+        options.SlidingExpiration = false;
+        options.Cookie.SameSite = SameSiteMode.Strict;
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+        options.Cookie.Name = "ArchiArkJwtCookie";
+    });
+
 builder.Services.AddControllersWithViews(options =>
 {
     options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
     options.Filters.Add<ValidationExceptionFilter>();
     // The antiforgery token is validated on every POST (the form tag helper generates the token automatically)
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+    // Secure by default: every action needs a logged-in Admin unless it is marked [AllowAnonymous]
+    options.Filters.Add(new AuthorizeFilter(new AuthorizationPolicyBuilder().RequireRole("Admin").Build()));
 });
 
 var app = builder.Build();
@@ -33,6 +54,7 @@ app.UseHttpsRedirection();
 app.UseStatusCodePagesWithReExecute("/Admin/Error/{0}");
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

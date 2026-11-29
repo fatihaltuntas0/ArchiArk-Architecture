@@ -1,0 +1,135 @@
+﻿@model LoginDto
+@{
+    Layout = null;
+    var error = TempData["Error"] as string;
+}
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Giriş - ArchiArk Admin</title>
+
+    <link rel="icon" href="~/favicon.ico" type="image/x-icon" />
+    <link href="~/tabler-template/dist/css/tabler.min.css" rel="stylesheet" />
+    <link href="~/tabler-template/dist/css/tabler-themes.min.css" rel="stylesheet" />
+
+    <style>
+        /* Show errors only after the user has left the field or tried to submit */
+        .login-error { display: none; }
+        .form-control:user-invalid { border-color: var(--tblr-danger); }
+        .form-control:user-invalid ~ .login-error,
+        .input-group:has(.form-control:user-invalid) + .login-error { display: block; }
+        .login-error { color: var(--tblr-danger); font-size: .875rem; margin-top: .25rem; }
+
+        .login-meta { font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body>
+    <script src="~/tabler-template/dist/js/tabler-theme.min.js"></script>
+
+    <main class="page page-center" id="content">
+        <div class="container container-tight py-4">
+            <div class="text-center mb-4">
+                <a href="~/" class="navbar-brand navbar-brand-autodark fw-bold fs-2 text-decoration-none">ArchiArk</a>
+                <div class="text-secondary">Yönetim paneli</div>
+            </div>
+
+            <div class="card card-md">
+                <div class="card-body">
+                    <h1 class="h2 text-center mb-4">Hesabınıza giriş yapın</h1>
+
+                    @if (!string.IsNullOrEmpty(error))
+                    {
+                        <div class="alert alert-danger" role="alert">@error</div>
+                    }
+
+                    <form asp-area="Admin" asp-controller="Auth" asp-action="Login" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="email">E-posta adresi</label>
+                            <input asp-for="Email" type="email" class="form-control" id="email" name="Email"
+                                   placeholder="ad@ornek.com" autocomplete="username" spellcheck="false"
+                                   enterkeyhint="next" required autofocus
+                                   data-error="email-error" />
+                            <div class="login-error" id="email-error">Geçerli bir e-posta adresi girin, örneğin ad@ornek.com.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="password">Şifre</label>
+                            <div class="input-group input-group-flat">
+                                <input asp-for="Password" type="password" class="form-control" id="password" name="Password"
+                                       placeholder="Şifreniz" autocomplete="current-password"
+                                       enterkeyhint="done" required data-error="password-error" />
+                                <span class="input-group-text">
+                                    <button type="button" class="link-secondary border-0 bg-transparent p-0"
+                                            id="toggle-password" aria-controls="password" aria-pressed="false"
+                                            aria-label="Şifreyi göster" title="Şifreyi göster">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon icon-show">
+                                            <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                            <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="icon icon-hide d-none">
+                                            <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
+                                            <path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87" />
+                                            <path d="M3 3l18 18" />
+                                        </svg>
+                                    </button>
+                                </span>
+                            </div>
+                            <div class="login-error" id="password-error">Şifrenizi girin.</div>
+                        </div>
+
+                        <div class="form-footer">
+                            <button type="submit" class="btn btn-primary w-100">Giriş yap</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-center text-secondary mt-3 login-meta">
+                &copy; @DateTime.Now.Year ArchiArk
+            </div>
+        </div>
+    </main>
+
+    <script src="~/tabler-template/dist/js/tabler.min.js" defer></script>
+    <script>
+        (() => {
+            const input = document.getElementById("password");
+            const button = document.getElementById("toggle-password");
+            const show = button.querySelector(".icon-show");
+            const hide = button.querySelector(".icon-hide");
+
+            button.addEventListener("click", () => {
+                const reveal = input.type === "password";
+                input.type = reveal ? "text" : "password";
+                show.classList.toggle("d-none", reveal);
+                hide.classList.toggle("d-none", !reveal);
+                button.setAttribute("aria-pressed", String(reveal));
+                const label = reveal ? "Şifreyi gizle" : "Şifreyi göster";
+                button.setAttribute("aria-label", label);
+                button.title = label;
+            });
+
+            // Keep the error message linked to the field only while it is invalid,
+            // so screen readers read it with the field and not from page load.
+            const link = (el) => {
+                const id = el.dataset.error;
+                if (!id) return;
+                const invalid = el.matches(":user-invalid");
+                el.setAttribute("aria-invalid", String(invalid));
+                const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(x => x && x !== id);
+                if (invalid) ids.push(id);
+                ids.length ? el.setAttribute("aria-describedby", ids.join(" ")) : el.removeAttribute("aria-describedby");
+            };
+            const fields = document.querySelectorAll("input[data-error]");
+            fields.forEach(f => f.setAttribute("aria-invalid", "false"));
+            document.addEventListener("blur", e => e.target.matches?.("input[data-error]") && link(e.target), true);
+            document.addEventListener("input", e => e.target.matches?.("input[data-error]") && link(e.target));
+            document.addEventListener("invalid", e => e.target.matches?.("input[data-error]") && link(e.target), true);
+        })();
+    </script>
+</body>
+</html>

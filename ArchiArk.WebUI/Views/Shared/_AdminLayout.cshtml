@@ -57,14 +57,16 @@
                             <a href="#" class="nav-link" data-bs-toggle="dropdown" aria-label="Open user menu">
                                 <span class="avatar avatar-sm">A</span>
                                 <div class="nav-link-title">
-                                    Admin
+                                    @(User.FindFirst("fullName")?.Value ?? "Admin")
                                     <div class="small text-secondary">Yönetici</div>
                                 </div>
                             </a>
                             <div class="dropdown-menu">
                                 <a class="dropdown-item" href="#">Profil</a>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#">Çıkış Yap</a>
+                                <form asp-area="Admin" asp-controller="Auth" asp-action="Logout" method="post">
+                                    <button type="submit" class="dropdown-item">Çıkış Yap</button>
+                                </form>
                             </div>
                         </li>
                     </ul>
@@ -320,14 +322,16 @@
                         <a href="#" class="nav-link d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown" aria-label="Open user menu">
                             <span class="avatar avatar-sm">A</span>
                             <div class="d-none d-xl-block ps-2">
-                                <div>Admin</div>
+                                <div>@(User.FindFirst("fullName")?.Value ?? "Admin")</div>
                                 <div class="mt-1 small text-secondary">Yönetici</div>
                             </div>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
                             <a class="dropdown-item" href="#">Profil</a>
                             <div class="dropdown-divider"></div>
-                            <a class="dropdown-item" href="#">Çıkış Yap</a>
+                            <form asp-area="Admin" asp-controller="Auth" asp-action="Logout" method="post">
+                                <button type="submit" class="dropdown-item">Çıkış Yap</button>
+                            </form>
                         </div>
                     </div>
                     <!-- END USER MENU -->

@@ -1,3 +1,4 @@
+using ArchiArk.WebUI.Handlers;
 using ArchiArk.WebUI.Options;
 using ArchiArk.WebUI.Services.AboutUsServices;
 using ArchiArk.WebUI.Services.BannerServices;
@@ -49,7 +50,8 @@ namespace ArchiArk.WebUI.Extensions
             where TInterface : class
             where TImplementation : class, TInterface
         {
-            services.AddHttpClient<TInterface, TImplementation>(client => client.BaseAddress = baseUrl);
+            services.AddHttpClient<TInterface, TImplementation>(client => client.BaseAddress = baseUrl)
+                .AddHttpMessageHandler<TokenHandler>();
         }
     }
 }
