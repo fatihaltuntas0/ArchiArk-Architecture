@@ -8,5 +8,7 @@ namespace ArchiArk.Business.Services.UserServices
     {
         Task<BaseResult<object>> CreateUserAsync(CreateUserDto createUserDto);
         Task<BaseResult<TokenResponseDto>> LoginAsync(LoginDto loginDto);
+
+        Task<BaseResult<List<ResultUserDto>>> GetAllUsersAsync();
     }
 }

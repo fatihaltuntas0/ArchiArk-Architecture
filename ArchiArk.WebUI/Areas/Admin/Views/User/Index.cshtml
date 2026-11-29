@@ -1,0 +1,70 @@
+﻿@model List<ResultUserDtos>
+@{
+    ViewData["Title"] = "Kullanıcılar";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- BEGIN PAGE HEADER -->
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row g-2 align-items-center">
+            <div class="col">
+                <h1 class="page-title">Kullanıcılar</h1>
+                <div class="text-secondary mt-1">@Model.Count kayıt</div>
+            </div>
+            <div class="col-auto ms-auto d-print-none">
+                <div class="d-flex">
+                    <input type="search" class="form-control d-inline-block" style="width: 14rem;" placeholder="Ara…" aria-label="Ara" data-search />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END PAGE HEADER -->
+<!-- BEGIN PAGE BODY -->
+<div class="page-body">
+    <div class="container-xl">
+        @if (Model == null || Model.Count == 0)
+        {
+            <div class="empty">
+                <p class="empty-title">Henüz kullanıcı yok</p>
+                <p class="empty-subtitle text-secondary">Kayıtlı bir kullanıcı bulunamadı.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row row-cards">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6 col-lg-3" data-search-item>
+                        <div class="card">
+                            <div class="card-body p-4 text-center">
+                                @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                                {
+                                    <span class="avatar avatar-xl mb-3" style="background-image: url('@item.ImageUrl')"></span>
+                                }
+                                else
+                                {
+                                    var first = item.FirstName?.Trim();
+                                    var last = item.LastName?.Trim();
+                                    var initials = (
+                                    (!string.IsNullOrEmpty(first) ? first[0].ToString() : "") +
+                                    (!string.IsNullOrEmpty(last) ? last[0].ToString() : "")
+                                    ).ToUpperInvariant();
+
+                                    <span class="avatar avatar-xl mb-3">@initials</span>
+                                }
+                                <h2 class="m-0 mb-1">@item.FirstName @item.LastName</h2>
+                                <div class="text-secondary">@@@item.UserName</div>
+                            </div>
+                            <div class="d-flex">
+                                <a href="mailto:@item.Email" class="card-btn">@Html.Icon("mail", "icon me-2 text-muted")@item.Email</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+<!-- END PAGE BODY -->

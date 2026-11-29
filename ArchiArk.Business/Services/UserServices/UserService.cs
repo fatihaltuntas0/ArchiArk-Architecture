@@ -5,6 +5,7 @@ using ArchiArk.Business.Services.JwtServices;
 using ArchiArk.Entity.Entities;
 using Mapster;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace ArchiArk.Business.Services.UserServices
 {
@@ -21,6 +22,14 @@ namespace ArchiArk.Business.Services.UserServices
             }
 
             return BaseResult<object>.Success(new { Message = "User Created." });
+        }
+
+        public async Task<BaseResult<List<ResultUserDto>>> GetAllUsersAsync()
+        {
+            var users = await userManager.Users.ToListAsync();
+            var mappedUsers = users.Adapt<List<ResultUserDto>>();
+
+            return BaseResult<List<ResultUserDto>>.Success(mappedUsers);
         }
 
         public async Task<BaseResult<TokenResponseDto>> LoginAsync(LoginDto loginDto)

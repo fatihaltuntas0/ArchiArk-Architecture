@@ -18,5 +18,8 @@ namespace ArchiArk.API.Controllers
         [AllowAnonymous]
         [HttpPost("login")]
         public async Task<ActionResult<BaseResult<TokenResponseDto>>> Login(LoginDto loginDto) => ToActionResult(await userService.LoginAsync(loginDto));
+
+        [HttpGet]
+        public async Task<ActionResult<BaseResult<List<ResultUserDto>>>> GetAllUsers() => ToActionResult(await userService.GetAllUsersAsync());
     }
 }

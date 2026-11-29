@@ -1,8 +1,7 @@
+using ArchiArk.API.Security;
 using ArchiArk.Business.Extensions;
 using ArchiArk.DataAccess.Extensions;
-using ArchiArk.API.Security;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc.Authorization;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);

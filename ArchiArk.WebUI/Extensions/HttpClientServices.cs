@@ -14,6 +14,7 @@ using ArchiArk.WebUI.Services.SocialLinkServices;
 using ArchiArk.WebUI.Services.TagServices;
 using ArchiArk.WebUI.Services.TeamMemberServices;
 using ArchiArk.WebUI.Services.TestimonialServices;
+using ArchiArk.WebUI.Services.UserServices;
 
 namespace ArchiArk.WebUI.Extensions
 {
@@ -38,6 +39,7 @@ namespace ArchiArk.WebUI.Extensions
             AddApiClient<ISocialLinkService, SocialLinkService>(services, baseUrl);
             AddApiClient<IProjectService, ProjectService>(services, baseUrl);
             AddApiClient<IFileService, FileService>(services, baseUrl);
+            AddApiClient<IUserService, UserService>(services, baseUrl);
         }
 
         // Her servis kendi typed HttpClient'ını alır; BaseAddress tek yerden verilir.
