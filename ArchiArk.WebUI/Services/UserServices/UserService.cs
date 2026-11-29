@@ -4,7 +4,7 @@ using ArchiArk.WebUI.DTOs.UserDTOs;
 using ArchiArk.WebUI.Exceptions;
 using ArchiArk.WebUI.Extensions;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
+using ArchiArk.WebUI.Security;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 
@@ -31,7 +31,7 @@ namespace ArchiArk.WebUI.Services.UserServices
             return await response.ReadBodyAsync<List<AssignRoleDto>>();
         }
 
-        public async Task<BaseResult<TokenResponseDto>> LoginAsync(LoginDto loginDto)
+        public async Task<BaseResult<TokenResponseDto>> LoginAsync(LoginDto loginDto, LoginTarget target)
         {
             var response = await client.PostAsJsonAsync("users/login", loginDto);
             // ReadBodyAsync fails clearly on an empty/invalid body instead of a NullReferenceException
@@ -49,7 +49,15 @@ namespace ArchiArk.WebUI.Services.UserServices
 
             claims.Add(new Claim("Token", result.Data.Token));
 
-            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme, "name", ClaimTypes.Role);
+            // The admin login only accepts accounts that can use the panel. Anyone else gets the same message as a wrong
+            // password (and no session), so a site visitor cannot even tell the account is valid here.
+            if(target == LoginTarget.Admin && !HasPanelAccess(claims))
+            {
+                throw new ApiValidationException([new Error { ErrorMessage = "E-posta veya şifre hatalı." }]);
+            }
+
+            var scheme = target == LoginTarget.Admin ? AuthSchemes.Admin : AuthSchemes.Site;
+            var claimsIdentity = new ClaimsIdentity(claims, scheme, "name", ClaimTypes.Role);
 
             var authProperties = new AuthenticationProperties
             {
@@ -57,9 +65,14 @@ namespace ArchiArk.WebUI.Services.UserServices
                 IsPersistent = true
             };
 
-            await httpContextAccessor.HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
+            await httpContextAccessor.HttpContext.SignInAsync(scheme, new ClaimsPrincipal(claimsIdentity), authProperties);
 
             return result;
         }
+
+        // Panel access = the Admin role or at least one permission (same rule as ClaimsPrincipalExtensions.CanAnything).
+        private static bool HasPanelAccess(IEnumerable<Claim> claims)
+            => claims.Any(c => c.Type == ClaimTypes.Role && c.Value == ClaimsPrincipalExtensions.AdminRole)
+               || claims.Any(c => c.Type == PermissionCatalog.ClaimType && !string.IsNullOrWhiteSpace(c.Value));
     }
 }

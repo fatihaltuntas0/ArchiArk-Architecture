@@ -11,10 +11,19 @@ namespace ArchiArk.WebUI.Filters
     {
         public Task OnAuthorizationAsync(AuthorizationFilterContext context)
         {
-            if (context.ActionDescriptor.EndpointMetadata.OfType<IAllowAnonymous>().Any())
-                return Task.CompletedTask;
-
+            var metadata = context.ActionDescriptor.EndpointMetadata;
             var user = context.HttpContext.User;
+
+            // Any logged-in user may use it; checked before [AllowAnonymous] so a class-level AllowAnonymous cannot open it to everyone.
+            if (metadata.OfType<AuthenticatedOnlyAttribute>().Any())
+            {
+                if (user.Identity?.IsAuthenticated != true)
+                    context.Result = new ChallengeResult();
+                return Task.CompletedTask;
+            }
+
+            if (metadata.OfType<IAllowAnonymous>().Any())
+                return Task.CompletedTask;
             if (user.Identity?.IsAuthenticated != true)
             {
                 context.Result = new ChallengeResult();

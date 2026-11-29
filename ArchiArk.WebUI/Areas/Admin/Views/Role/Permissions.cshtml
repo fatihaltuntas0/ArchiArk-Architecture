@@ -28,6 +28,10 @@
     {
         <div class="alert alert-info" role="alert">Admin rolü her bölümde tam yetkilidir, bu izinler değiştirilemez.</div>
     }
+    else if (Model.IsLocked)
+    {
+        <div class="alert alert-info" role="alert">User rolü site üyeleri içindir ve panel izni alamaz.</div>
+    }
     <form method="post">
       <input type="hidden" name="RoleId" value="@Model.RoleId" />
       <div class="card">
@@ -54,7 +58,7 @@
                           <input type="checkbox" class="form-check-input" name="Permissions" value="@name"
                                  aria-label="@module.Label: @label"
                                  checked="@(Model.IsAdmin || Model.Permissions.Contains(name))"
-                                 disabled="@Model.IsAdmin" />
+                                 disabled="@Model.IsLocked" />
                         </td>
                     }
                   </tr>
@@ -62,7 +66,7 @@
             </tbody>
           </table>
         </div>
-        @if (!Model.IsAdmin)
+        @if (!Model.IsLocked)
         {
             <div class="card-footer">
               <div class="text-end">

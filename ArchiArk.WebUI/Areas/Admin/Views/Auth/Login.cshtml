@@ -2,6 +2,9 @@
 @{
     Layout = null;
     var error = TempData["Error"] as string;
+    // On a failed login the form is re-rendered from the POST, so the value is also read from the form.
+    var returnUrl = Context.Request.Query["returnUrl"].FirstOrDefault()
+        ?? (Context.Request.HasFormContentType ? Context.Request.Form["returnUrl"].FirstOrDefault() : null);
 }
 <!doctype html>
 <html lang="tr">
@@ -45,7 +48,8 @@
                     }
 
                     <form asp-area="Admin" asp-controller="Auth" asp-action="Login" method="post">
-                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        <input type="hidden" name="returnUrl" value="@returnUrl" />
+                        <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
 
                         <div class="mb-3">
                             <label class="form-label" for="email">E-posta adresi</label>
