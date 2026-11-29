@@ -21,10 +21,16 @@
     </div>
     <div class="col-auto d-none d-md-block">
       <div class="list-group-item-actions d-flex gap-2">
+        @if (User.Can("Comments.Edit"))
+        {
         <a asp-action="Edit" asp-route-id="@Model.Comment.Id" class="text-secondary" aria-label="Düzenle">@Html.Icon("pencil", "icon")</a>
+        }
+        @if (User.Can("Comments.Delete"))
+        {
         <form asp-action="Delete" asp-route-id="@Model.Comment.Id" method="post" class="d-inline" data-confirm-delete>
           <button type="submit" class="btn btn-link text-secondary p-0" aria-label="Sil">@Html.Icon("trash", "icon")</button>
         </form>
+        }
       </div>
     </div>
     <div class="col-auto text-secondary text-end">@Model.Comment.CreatedAt.ToString("dd.MM.yyyy")</div>

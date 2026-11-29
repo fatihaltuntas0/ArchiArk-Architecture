@@ -15,9 +15,12 @@
       <div class="col-auto ms-auto d-print-none">
         <div class="d-flex">
           <input type="search" class="form-control d-inline-block me-3" style="width: 14rem;" placeholder="Ara…" aria-label="Ara" data-search />
+          @if (User.Can("Abouts.Create"))
+          {
           <a asp-area="Admin" asp-controller="AboutUs" asp-action="Create" class="btn btn-primary">
             @Html.Icon("plus")Yeni Hakkımızda Bölümü
           </a>
+          }
         </div>
       </div>
     </div>
@@ -34,7 +37,10 @@
         <p class="empty-title">Henüz kayıt yok</p>
         <p class="empty-subtitle text-secondary">Başlamak için ilk kaydı ekleyin.</p>
         <div class="empty-action">
+          @if (User.Can("Abouts.Create"))
+          {
           <a asp-action="Create" class="btn btn-primary">@Html.Icon("plus")Yeni Hakkımızda Bölümü</a>
+          }
         </div>
       </div>
     }
@@ -71,10 +77,16 @@
                         <div class="text-secondary text-truncate" style="max-width: 280px;">@item.Description</div>
                       </td>
                       <td class="text-nowrap">
+                        @if (User.Can("Abouts.Edit"))
+                        {
                         <a asp-action="Edit" asp-route-id="@item.Id" class="ms-2">Düzenle</a>
+                        }
+                        @if (User.Can("Abouts.Delete"))
+                        {
                         <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" data-confirm-delete>
                           <button type="submit" class="btn btn-link text-danger p-0 ms-2 align-baseline">Sil</button>
                         </form>
+                        }
                       </td>
                 </tr>
             }

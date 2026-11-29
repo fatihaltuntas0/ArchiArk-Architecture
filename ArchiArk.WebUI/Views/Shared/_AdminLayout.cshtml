@@ -88,7 +88,12 @@
                                 <span class="nav-link-title">Dashboard</span>
                             </a>
                         </li>
+                        @if (User.Can("News.View") || User.Can("Categories.View") || User.Can("Tags.View") || User.Can("Projects.View") || User.Can("ProjectCategories.View") || User.Can("Services.View"))
+                        {
                         <li class="nav-section-title">İçerik</li>
+                        }
+                        @if (User.Can("News.View"))
+                        {
                         <li class="nav-item @(currentController == "News" ? "active" : "")">
                             <a class="nav-link" href="/Admin/News">
                                 <span class="nav-link-icon">
@@ -102,6 +107,9 @@
                                 <span class="nav-link-title">Haberler</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("Categories.View"))
+                        {
                         <li class="nav-item @(currentController == "Category" ? "active" : "")">
                             <a class="nav-link" href="/Admin/Category">
                                 <span class="nav-link-icon">
@@ -112,6 +120,9 @@
                                 <span class="nav-link-title">Kategoriler</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("Tags.View"))
+                        {
                         <li class="nav-item @(currentController == "Tag" ? "active" : "")">
                             <a class="nav-link" href="/Admin/Tag">
                                 <span class="nav-link-icon">
@@ -124,6 +135,9 @@
                                 <span class="nav-link-title">Etiketler</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("Projects.View"))
+                        {
                         <li class="nav-item @(currentController == "Project" ? "active" : "")">
                             <a class="nav-link" href="/Admin/Project">
                                 <span class="nav-link-icon">
@@ -137,6 +151,9 @@
                                 <span class="nav-link-title">Projeler</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("ProjectCategories.View"))
+                        {
                         <li class="nav-item @(currentController == "ProjectCategory" ? "active" : "")">
                             <a class="nav-link" href="/Admin/ProjectCategory">
                                 <span class="nav-link-icon">
@@ -150,6 +167,9 @@
                                 <span class="nav-link-title">Proje Kategorileri</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("Services.View"))
+                        {
                         <li class="nav-item @(currentController == "Service" ? "active" : "")">
                             <a class="nav-link" href="/Admin/Service">
                                 <span class="nav-link-icon">
@@ -165,7 +185,13 @@
                                 <span class="nav-link-title">Hizmetler</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("Banners.View") || User.Can("Abouts.View") || User.Can("TeamMembers.View") || User.Can("Testimonials.View") || User.Can("ContactInfos.View"))
+                        {
                         <li class="nav-section-title">Site</li>
+                        }
+                        @if (User.Can("Banners.View"))
+                        {
                         <li class="nav-item @(currentController == "Banner" ? "active" : "")">
                             <a class="nav-link" href="/Admin/Banner">
                                 <span class="nav-link-icon">
@@ -179,6 +205,9 @@
                                 <span class="nav-link-title">Bannerlar</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("Abouts.View"))
+                        {
                         <li class="nav-item @(currentController == "AboutUs" ? "active" : "")">
                             <a class="nav-link" href="/Admin/AboutUs">
                                 <span class="nav-link-icon">
@@ -191,6 +220,9 @@
                                 <span class="nav-link-title">Hakkımızda</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("TeamMembers.View"))
+                        {
                         <li class="nav-item @(currentController == "TeamMember" ? "active" : "")">
                             <a class="nav-link" href="/Admin/TeamMember">
                                 <span class="nav-link-icon">
@@ -204,6 +236,9 @@
                                 <span class="nav-link-title">Ekip</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("Testimonials.View"))
+                        {
                         <li class="nav-item @(currentController == "Testimonial" ? "active" : "")">
                             <a class="nav-link" href="/Admin/Testimonial">
                                 <span class="nav-link-icon">
@@ -215,6 +250,9 @@
                                 <span class="nav-link-title">Referanslar</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("ContactInfos.View"))
+                        {
                         <li class="nav-item @(currentController == "ContactInfo" ? "active" : "")">
                             <a class="nav-link" href="/Admin/ContactInfo">
                                 <span class="nav-link-icon">
@@ -225,7 +263,13 @@
                                 <span class="nav-link-title">İletişim Bilgileri</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("Comments.View") || User.Can("ContactMessages.View"))
+                        {
                         <li class="nav-section-title">Etkileşim</li>
+                        }
+                        @if (User.Can("Comments.View"))
+                        {
                         <li class="nav-item @(currentController == "Comment" ? "active" : "")">
                             <a class="nav-link" href="/Admin/Comment">
                                 <span class="nav-link-icon">
@@ -236,6 +280,9 @@
                                 <span class="nav-link-title">Yorumlar</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("ContactMessages.View"))
+                        {
                         <li class="nav-item @(currentController == "ContactMessage" ? "active" : "")">
                             <a class="nav-link" href="/Admin/ContactMessage">
                                 <span class="nav-link-icon">
@@ -247,7 +294,13 @@
                                 <span class="nav-link-title">Mesajlar</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("Users.View") || User.Can("Roles.View"))
+                        {
                         <li class="nav-section-title">Yönetim</li>
+                        }
+                        @if (User.Can("Users.View"))
+                        {
                         <li class="nav-item">
                             <a class="nav-link" asp-area="Admin" asp-controller="User" asp-action="Index">
                                 <span class="nav-link-icon">
@@ -266,6 +319,9 @@
                                 <span class="nav-link-title">Kullanıcılar</span>
                             </a>
                         </li>
+                        }
+                        @if (User.Can("Roles.View"))
+                        {
                         <li class="nav-item">
                             <a class="nav-link" asp-area="Admin" asp-controller="Role" asp-action="Index">
                                 <span class="nav-link-icon">
@@ -278,6 +334,7 @@
                                 <span class="nav-link-title">Roller</span>
                             </a>
                         </li>
+                        }
                     </ul>
                 </nav>
             </div>

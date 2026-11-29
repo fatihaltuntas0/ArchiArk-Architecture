@@ -15,9 +15,12 @@
             <div class="col-auto ms-auto d-print-none">
                 <div class="d-flex">
                     <input type="search" class="form-control d-inline-block me-3" style="width: 14rem;" placeholder="Ara…" aria-label="Ara" data-search />
+                    @if (User.Can("Roles.Create"))
+                    {
                     <a asp-area="Admin" asp-controller="Role" asp-action="Create" class="btn btn-primary">
                         @Html.Icon("plus")Yeni Rol
                     </a>
+                    }
                 </div>
             </div>
         </div>
@@ -33,7 +36,10 @@
                 <p class="empty-title">Henüz kayıt yok</p>
                 <p class="empty-subtitle text-secondary">Başlamak için ilk kaydı ekleyin.</p>
                 <div class="empty-action">
+                    @if (User.Can("Roles.Create"))
+                    {
                     <a asp-action="Create" class="btn btn-primary">@Html.Icon("plus")Yeni Rol</a>
+                    }
                 </div>
             </div>
         }
@@ -54,10 +60,17 @@
                                 <tr data-search-item>
                                     <td class="text-secondary sort-0">@item.Name</td>
                                     <td class="text-nowrap">
+                                        <a asp-action="Permissions" asp-route-id="@item.Id" class="ms-2">İzinler</a>
+                                        @if (User.Can("Roles.Edit"))
+                                        {
                                         <a asp-action="Edit" asp-route-id="@item.Id" class="ms-2">Düzenle</a>
+                                        }
+                                        @if (User.Can("Roles.Delete"))
+                                        {
                                         <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" data-confirm-delete>
                                             <button type="submit" class="btn btn-link text-danger p-0 ms-2 align-baseline">Sil</button>
                                         </form>
+                                        }
                                     </td>
                                 </tr>
                             }

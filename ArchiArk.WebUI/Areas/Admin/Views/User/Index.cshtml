@@ -72,7 +72,10 @@
                                 </div>
                             </div>
                             <div class="d-flex">
+                                @if (User.Can("Users.Edit"))
+                                {
                                 <a asp-action="AssignRole" asp-route-id="@item.Id" class="card-btn">@Html.Icon("settings", "icon me-2 text-muted")Rol Ata</a>
+                                }
                                 <a href="mailto:@item.Email" class="card-btn" title="@item.Email">@Html.Icon("mail", "icon me-2 text-muted")E-posta</a>
                             </div>
                         </div>

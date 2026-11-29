@@ -1,5 +1,6 @@
 using ArchiArk.WebUI.Extensions;
 using ArchiArk.WebUI.Filters;
+using ArchiArk.WebUI.Security;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -35,8 +36,10 @@ builder.Services.AddControllersWithViews(options =>
     options.Filters.Add<ValidationExceptionFilter>();
     // The antiforgery token is validated on every POST (the form tag helper generates the token automatically)
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
-    // Secure by default: every action needs a logged-in Admin unless it is marked [AllowAnonymous]
-    options.Filters.Add(new AuthorizeFilter(new AuthorizationPolicyBuilder().RequireRole("Admin").Build()));
+    // Secure by default: every action needs a logged-in user (AuthorizeFilter) with the permission its controller/action maps to
+    // (PermissionAuthorizationFilter) unless it is marked [AllowAnonymous]
+    options.Filters.Add(new AuthorizeFilter(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build()));
+    options.Filters.Add<PermissionAuthorizationFilter>();
 });
 
 var app = builder.Build();

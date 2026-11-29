@@ -1,0 +1,78 @@
+@model RolePermissionsDto
+@{
+    ViewData["Title"] = "Rol İzinleri";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var actions = new[] { (PermissionAction.View, "Görüntüle"), (PermissionAction.Create, "Ekle"), (PermissionAction.Edit, "Düzenle"), (PermissionAction.Delete, "Sil") };
+}
+
+<!-- BEGIN PAGE HEADER -->
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <h1 class="page-title">@Model.RoleName rolü izinleri</h1>
+        <div class="text-secondary mt-1">Bu rolün hangi bölümlerde neler yapabileceğini seçin.</div>
+      </div>
+      <div class="col-auto ms-auto d-print-none">
+        <a asp-action="Index" class="btn">@Html.Icon("arrow-left")Listeye Dön</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE HEADER -->
+
+<!-- BEGIN PAGE BODY -->
+<div class="page-body">
+  <div class="container-xl">
+    @if (Model.IsAdmin)
+    {
+        <div class="alert alert-info" role="alert">Admin rolü her bölümde tam yetkilidir, bu izinler değiştirilemez.</div>
+    }
+    <form method="post">
+      <input type="hidden" name="RoleId" value="@Model.RoleId" />
+      <div class="card">
+        <div class="table-responsive">
+          <table class="table table-vcenter card-table">
+            <thead>
+              <tr>
+                <th>Bölüm</th>
+                @foreach (var (_, label) in actions)
+                {
+                    <th class="text-center w-1">@label</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @foreach (var module in PermissionCatalog.Modules)
+              {
+                  <tr>
+                    <td>@module.Label</td>
+                    @foreach (var (action, label) in actions)
+                    {
+                        var name = PermissionCatalog.Name(module.Key, action);
+                        <td class="text-center">
+                          <input type="checkbox" class="form-check-input" name="Permissions" value="@name"
+                                 aria-label="@module.Label: @label"
+                                 checked="@(Model.IsAdmin || Model.Permissions.Contains(name))"
+                                 disabled="@Model.IsAdmin" />
+                        </td>
+                    }
+                  </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (!Model.IsAdmin)
+        {
+            <div class="card-footer">
+              <div class="text-end">
+                <a asp-action="Index" class="btn me-2">İptal</a>
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+              </div>
+            </div>
+        }
+      </div>
+    </form>
+  </div>
+</div>
+<!-- END PAGE BODY -->

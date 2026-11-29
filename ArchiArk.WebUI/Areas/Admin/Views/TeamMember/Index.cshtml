@@ -15,9 +15,12 @@
       <div class="col-auto ms-auto d-print-none">
         <div class="d-flex">
           <input type="search" class="form-control d-inline-block me-3" style="width: 14rem;" placeholder="Ara…" aria-label="Ara" data-search />
+          @if (User.Can("TeamMembers.Create"))
+          {
           <a asp-area="Admin" asp-controller="TeamMember" asp-action="Create" class="btn btn-primary">
             @Html.Icon("plus")Yeni Ekip Üyesi
           </a>
+          }
         </div>
       </div>
     </div>
@@ -34,7 +37,10 @@
         <p class="empty-title">Henüz kayıt yok</p>
         <p class="empty-subtitle text-secondary">Başlamak için ilk kaydı ekleyin.</p>
         <div class="empty-action">
+          @if (User.Can("TeamMembers.Create"))
+          {
           <a asp-action="Create" class="btn btn-primary">@Html.Icon("plus")Yeni Ekip Üyesi</a>
+          }
         </div>
       </div>
     }
@@ -71,10 +77,16 @@
                 </div>
               </div>
               <div class="d-flex">
+                @if (User.Can("TeamMembers.Edit"))
+                {
                 <a asp-action="Edit" asp-route-id="@item.Id" class="card-btn">@Html.Icon("pencil", "icon me-2 text-muted")Düzenle</a>
+                }
+                @if (User.Can("TeamMembers.Delete"))
+                {
                 <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-flex flex-fill" data-confirm-delete>
                   <button type="submit" class="card-btn w-100 bg-transparent text-danger" style="border: 0; border-top: var(--tblr-border-width) var(--tblr-border-style) var(--tblr-border-color);">@Html.Icon("trash", "icon me-2")Sil</button>
                 </form>
+                }
               </div>
             </div>
           </div>

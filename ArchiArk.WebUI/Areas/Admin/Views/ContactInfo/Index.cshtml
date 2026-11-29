@@ -15,9 +15,12 @@
       <div class="col-auto ms-auto d-print-none">
         <div class="d-flex">
           <input type="search" class="form-control d-inline-block me-3" style="width: 14rem;" placeholder="Ara…" aria-label="Ara" data-search />
+          @if (User.Can("ContactInfos.Create"))
+          {
           <a asp-area="Admin" asp-controller="ContactInfo" asp-action="Create" class="btn btn-primary">
             @Html.Icon("plus")Yeni İletişim Bilgisi
           </a>
+          }
         </div>
       </div>
     </div>
@@ -34,7 +37,10 @@
         <p class="empty-title">Henüz kayıt yok</p>
         <p class="empty-subtitle text-secondary">Başlamak için ilk kaydı ekleyin.</p>
         <div class="empty-action">
+          @if (User.Can("ContactInfos.Create"))
+          {
           <a asp-action="Create" class="btn btn-primary">@Html.Icon("plus")Yeni İletişim Bilgisi</a>
+          }
         </div>
       </div>
     }
@@ -61,10 +67,16 @@
                       <td class="text-secondary sort-2"><div class="text-truncate" style="max-width: 280px;" title="@item.Address">@item.Address</div></td>
                       <td class="sort-3"><span class="badge bg-blue-lt">@item.SocialLinks.Count</span></td>
                       <td class="text-nowrap">
+                        @if (User.Can("ContactInfos.Edit"))
+                        {
                         <a asp-action="Edit" asp-route-id="@item.Id" class="ms-2">Düzenle</a>
+                        }
+                        @if (User.Can("ContactInfos.Delete"))
+                        {
                         <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" data-confirm-delete>
                           <button type="submit" class="btn btn-link text-danger p-0 ms-2 align-baseline">Sil</button>
                         </form>
+                        }
                       </td>
                 </tr>
             }

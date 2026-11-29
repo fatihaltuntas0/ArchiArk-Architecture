@@ -51,9 +51,12 @@
                     <div class="col-auto d-none d-md-block">
                       <div class="list-group-item-actions d-flex gap-2">
                         <a asp-action="Details" asp-route-id="@item.Id" class="text-secondary" aria-label="Oku">@Html.Icon("eye", "icon")</a>
+                        @if (User.Can("ContactMessages.Delete"))
+                        {
                         <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" data-confirm-delete>
                           <button type="submit" class="btn btn-link text-secondary p-0" aria-label="Sil">@Html.Icon("trash", "icon")</button>
                         </form>
+                        }
                       </div>
                     </div>
                     <div class="col-auto text-secondary text-end">@item.CreatedAt.ToString("dd.MM.yyyy")</div>

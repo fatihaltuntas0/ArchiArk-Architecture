@@ -1,6 +1,8 @@
 ﻿using ArchiArk.WebUI.Base;
 using ArchiArk.WebUI.DTOs.UserDTOs;
 using ArchiArk.WebUI.Services.UserServices;
+using ArchiArk.WebUI.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 

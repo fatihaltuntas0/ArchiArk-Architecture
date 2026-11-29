@@ -50,9 +50,12 @@
       </div>
       <div class="card-footer">
         <div class="text-end">
+          @if (User.Can("ContactMessages.Delete"))
+          {
           <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-inline" data-confirm-delete>
             <button type="submit" class="btn btn-outline-danger">@Html.Icon("trash")Sil</button>
           </form>
+          }
         </div>
       </div>
     </div>
