@@ -29,6 +29,12 @@ namespace ArchiArk.Business.Services.UserServices
             var users = await userManager.Users.ToListAsync();
             var mappedUsers = users.Adapt<List<ResultUserDto>>();
 
+            foreach (var user in users)
+            {
+                var userRoles = await userManager.GetRolesAsync(user);
+                mappedUsers.Find(x => x.Id == user.Id).Roles = userRoles;
+            }
+
             return BaseResult<List<ResultUserDto>>.Success(mappedUsers);
         }
 
