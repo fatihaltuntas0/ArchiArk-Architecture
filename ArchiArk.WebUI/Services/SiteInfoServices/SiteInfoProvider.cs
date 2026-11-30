@@ -21,16 +21,23 @@ namespace ArchiArk.WebUI.Services.SiteInfoServices
 
             try
             {
-                var contact = await contactInfoService.GetPublicAsync();
+                var contactTask = contactInfoService.GetPublicAsync();
+                var categoriesTask = projectCategoryServices.GetAllAsync();
+                await Task.WhenAll(contactTask, categoriesTask);
+
+                var contact = contactTask.Result;
                 if (contact.IsSuccessful) model.Contact = contact.Data ?? model.Contact;
                 else ok = false;
 
-                var categories = await projectCategoryServices.GetAllAsync();
+                var categories = categoriesTask.Result;
                 if (categories.IsSuccessful) model.ProjectCategories = categories.Data ?? model.ProjectCategories;
                 else ok = false;
             }
-            catch (HttpRequestException)
+            catch (Exception)
             {
+                // Network errors, timeouts (TaskCanceledException) and bad bodies (JsonException):
+                // the layout must still render, so fall back to empty members.
+                model = new SiteInfoViewModel();
                 ok = false;
             }
 
