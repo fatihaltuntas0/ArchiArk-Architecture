@@ -1,4 +1,4 @@
-﻿using ArchiArk.WebUI.Base;
+using ArchiArk.WebUI.Base;
 using ArchiArk.WebUI.DTOs.ProjectDTOs;
 using ArchiArk.WebUI.Extensions;
 using ArchiArk.WebUI.Services.FileServices;
@@ -33,6 +33,13 @@ namespace ArchiArk.WebUI.Services.ProjectServices
             var url = "projects/filter" + (query.Count > 0 ? "?" + string.Join("&", query) : "");
             var response = await client.GetAsync(url);
             return await response.ReadBodyAsync<List<ResultProjectDto>>();
+        }
+
+        // Public detail (Result DTO); GetByIdAsync returns the Update DTO for the edit form
+        public async Task<BaseResult<ResultProjectDto>> GetDetailAsync(Guid id)
+        {
+            var response = await client.GetAsync("projects/" + id);
+            return await response.ReadBodyAsync<ResultProjectDto>();
         }
 
         public async Task<BaseResult<List<ResultProjectDto>>> GetAllAsync()

@@ -16,5 +16,16 @@ namespace ArchiArk.WebUI.Services.ContactInfoServices
             var response = await client.GetAsync($"contactinfos/{id}");
             return await response.ReadBodyAsync<ResultContactInfoDto>();
         }
+
+        // Public: the site has one contact record, so take the first one (Data = null when none)
+        public async Task<BaseResult<ResultContactInfoDto>> GetPublicAsync()
+        {
+            var all = await GetAllAsync();
+            return new BaseResult<ResultContactInfoDto>
+            {
+                Data = all.Data?.FirstOrDefault(),
+                Errors = all.Errors
+            };
+        }
     }
 }

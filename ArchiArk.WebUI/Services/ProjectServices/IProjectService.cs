@@ -1,4 +1,4 @@
-﻿using ArchiArk.WebUI.Base;
+using ArchiArk.WebUI.Base;
 using ArchiArk.WebUI.DTOs.ProjectDTOs;
 
 namespace ArchiArk.WebUI.Services.ProjectServices
@@ -11,6 +11,7 @@ namespace ArchiArk.WebUI.Services.ProjectServices
         Task<BaseResult<object>> UpdateAsync(UpdateProjectDto updateProjectDto);
         Task<BaseResult<object>> DeleteAsync(Guid id);
         Task<BaseResult<List<ResultProjectDto>>> GetFilteredAsync(ProjectFilterDto filter);
+        Task<BaseResult<ResultProjectDto>> GetDetailAsync(Guid id);
 
     }
 }

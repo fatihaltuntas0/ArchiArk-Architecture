@@ -1,4 +1,4 @@
-﻿using ArchiArk.WebUI.Base;
+using ArchiArk.WebUI.Base;
 using ArchiArk.WebUI.DTOs.NewsDTOs;
 using ArchiArk.WebUI.Extensions;
 using ArchiArk.WebUI.Services.Base;
@@ -21,6 +21,13 @@ namespace ArchiArk.WebUI.Services.NewsServices
             var url = "news/published" + (query.Count > 0 ? "?" + string.Join("&", query) : "");
             var response = await client.GetAsync(url);
             return await response.ReadBodyAsync<List<ResultNewsDto>>();
+        }
+
+        // Public detail: 404 (failure result) when the news is missing or not published yet
+        public async Task<BaseResult<ResultNewsDto>> GetPublishedDetailAsync(Guid id)
+        {
+            var response = await client.GetAsync($"news/published/{id}");
+            return await response.ReadBodyAsync<ResultNewsDto>();
         }
     }
 }
