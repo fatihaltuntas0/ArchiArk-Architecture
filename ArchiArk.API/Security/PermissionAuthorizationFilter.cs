@@ -12,12 +12,21 @@ namespace ArchiArk.API.Security
     {
         public Task OnAuthorizationAsync(AuthorizationFilterContext context)
         {
-            if (context.ActionDescriptor.EndpointMetadata.OfType<IAllowAnonymous>().Any())
-                return Task.CompletedTask;
-
+            var metadata = context.ActionDescriptor.EndpointMetadata;
             var user = context.HttpContext.User;
 
-            // Not logged in: the global AuthorizeFilter challenges first; never let such a request through here.
+            // Any logged-in user may call it; checked before [AllowAnonymous] so a class-level AllowAnonymous cannot open it to everyone.
+            if (metadata.OfType<AuthenticatedOnlyAttribute>().Any())
+            {
+                if (user.Identity?.IsAuthenticated != true)
+                    context.Result = new ChallengeResult();
+                return Task.CompletedTask;
+            }
+
+            if (metadata.OfType<IAllowAnonymous>().Any())
+                return Task.CompletedTask;
+
+            // Not logged in: never let such a request through here.
             if (user.Identity?.IsAuthenticated != true)
             {
                 context.Result = new ChallengeResult();
