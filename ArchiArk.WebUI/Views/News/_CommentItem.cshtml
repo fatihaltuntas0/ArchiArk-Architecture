@@ -26,7 +26,7 @@
         <p>@Model.Message</p>
         @if (isTop)
         {
-            <p><a href="?yanitla=@Model.Id#yorum-formu" class="reply">Yanıtla</a></p>
+            <p><a href="/haber/@ViewData["NewsId"]?yanitla=@Model.Id#yorum-formu" class="reply">Yanıtla</a></p>
         }
     </div>
     @if (Model.Replies.Count > 0)

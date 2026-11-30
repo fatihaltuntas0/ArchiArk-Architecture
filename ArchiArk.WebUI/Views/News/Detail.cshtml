@@ -6,6 +6,7 @@
     ViewData["Title"] = news.Title;
     Layout = "~/Views/Shared/_UILayout.cshtml";
     var heroImage = string.IsNullOrWhiteSpace(news.ImageUrl) ? "/archiark-main/images/img_7.jpg" : news.ImageUrl;
+    ViewData["NewsId"] = news.Id; // used by the comment partial for absolute reply links
     var commentCount = Model.Comments.Sum(c => 1 + c.Replies.Count);
 }
 
