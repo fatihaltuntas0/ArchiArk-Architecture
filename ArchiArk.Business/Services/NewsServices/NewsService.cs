@@ -129,6 +129,23 @@ namespace ArchiArk.Business.Services.NewsServices
             return BaseResult<ResultNewsDto>.Success(news.Adapt<ResultNewsDto>());
         }
 
+        public async Task<BaseResult<ResultNewsDto>> GetPublishedByIdAsync(Guid id)
+        {
+            // Same "published" rule as GetPublishedAsync; drafts and scheduled news look like missing records.
+            var news = await newsRepository.GetQueryable()
+                .Include(x => x.Category)
+                .Include(x => x.Tags)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.Id == id && x.PublishDate <= DateTime.Now);
+
+            if (news is null)
+            {
+                return BaseResult<ResultNewsDto>.Fail("News not found.", ErrorType.NotFound);
+            }
+
+            return BaseResult<ResultNewsDto>.Success(news.Adapt<ResultNewsDto>());
+        }
+
         public async Task<BaseResult<object>> UpdateAsync(UpdateNewsDto updateNewsDto)
         {
             // Load with the Tags collection: the tracked instance is what we edit below.

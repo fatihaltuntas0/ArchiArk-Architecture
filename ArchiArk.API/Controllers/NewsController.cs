@@ -18,6 +18,10 @@ namespace ArchiArk.API.Controllers
         [HttpGet("published")]
         public async Task<ActionResult<BaseResult<List<ResultNewsDto>>>> GetPublished([FromQuery] NewsFilterDto filter) => ToActionResult(await newsService.GetPublishedAsync(filter));
 
+        [AllowAnonymous]
+        [HttpGet("published/{id:guid}")]
+        public async Task<ActionResult<BaseResult<ResultNewsDto>>> GetPublishedById(Guid id) => ToActionResult(await newsService.GetPublishedByIdAsync(id));
+
         [HttpPost]
         public async Task<ActionResult<BaseResult<object>>> Create(CreateNewsDto dto) => ToActionResult(await newsService.CreateAsync(dto));
 
