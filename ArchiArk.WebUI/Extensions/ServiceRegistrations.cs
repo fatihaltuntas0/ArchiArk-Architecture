@@ -1,5 +1,6 @@
 ﻿using ArchiArk.WebUI.Handlers;
 using ArchiArk.WebUI.Options;
+using ArchiArk.WebUI.Services.SiteInfoServices;
 using ArchiArk.WebUI.Services.TokenServices;
 
 namespace ArchiArk.WebUI.Extensions
@@ -13,6 +14,9 @@ namespace ArchiArk.WebUI.Extensions
             services.AddScoped<ITokenService, TokenService>();
 
             services.AddTransient<TokenHandler>();
+
+            services.AddMemoryCache();
+            services.AddScoped<ISiteInfoProvider, SiteInfoProvider>();
         }
     }
 }

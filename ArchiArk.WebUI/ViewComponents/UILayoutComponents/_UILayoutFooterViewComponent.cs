@@ -1,12 +1,13 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using ArchiArk.WebUI.Services.SiteInfoServices;
+using Microsoft.AspNetCore.Mvc;
 
 namespace ArchiArk.WebUI.ViewComponents.UILayoutComponents
 {
-    public class _UILayoutFooterViewComponent : ViewComponent
+    public class _UILayoutFooterViewComponent(ISiteInfoProvider siteInfoProvider) : ViewComponent
     {
-        public IViewComponentResult Invoke()
+        public async Task<IViewComponentResult> InvokeAsync()
         {
-            return View();
+            return View(await siteInfoProvider.GetAsync());
         }
     }
 }
