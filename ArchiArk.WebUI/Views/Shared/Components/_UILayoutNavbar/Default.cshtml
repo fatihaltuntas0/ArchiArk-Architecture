@@ -18,7 +18,7 @@
                 <li class="@(path == "/" ? "active" : "")"><a href="/">Ana Sayfa</a></li>
                 @if (Model.ProjectCategories.Count > 0)
                 {
-                    <li class="has-children @(Active("/projeler") ? "active" : "")">
+                    <li class="has-children @(Active("/proje") ? "active" : "")">
                         <a href="/projeler">Projeler</a>
                         <ul class="dropdown">
                             @foreach (var category in Model.ProjectCategories)
@@ -30,10 +30,10 @@
                 }
                 else
                 {
-                    <li class="@(Active("/projeler") ? "active" : "")"><a href="/projeler">Projeler</a></li>
+                    <li class="@(Active("/proje") ? "active" : "")"><a href="/projeler">Projeler</a></li>
                 }
                 <li class="@(Active("/hizmetler") ? "active" : "")"><a href="/hizmetler">Hizmetler</a></li>
-                <li class="@(Active("/haberler") ? "active" : "")"><a href="/haberler">Haberler</a></li>
+                <li class="@(Active("/haber") ? "active" : "")"><a href="/haberler">Haberler</a></li>
                 <li class="@(Active("/hakkimizda") ? "active" : "")"><a href="/hakkimizda">Hakkımızda</a></li>
                 <li class="@(Active("/iletisim") ? "active" : "")"><a href="/iletisim">İletişim</a></li>
             </ul>

@@ -44,11 +44,15 @@ namespace ArchiArk.WebUI.Controllers
             dto ??= new CreateCommentDto();
             dto.NewsId = id;
 
+            // A crafted POST must not comment on a draft or scheduled news
+            var model = await BuildDetailModelAsync(id, dto, dto.ParentCommentId);
+            if (model is null) return NotFound();
+
             try
             {
                 await commentService.CreateAsync(dto);
                 TempData["CommentSuccess"] = "Yorumunuz alındı.";
-                return RedirectToAction(nameof(Detail), new { id });
+                return RedirectToAction(nameof(Detail), null, new { id }, "yorum-formu");
             }
             catch (ApiValidationException ex)
             {
@@ -61,8 +65,6 @@ namespace ArchiArk.WebUI.Controllers
                 }
             }
 
-            var model = await BuildDetailModelAsync(id, dto, dto.ParentCommentId);
-            if (model is null) return NotFound();
             return View("Detail", model);
         }
 
