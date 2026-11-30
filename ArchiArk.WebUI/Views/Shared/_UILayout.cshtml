@@ -1,0 +1,40 @@
+﻿
+<!doctype html>
+<html lang="tr">
+@await Component.InvokeAsync("_UILayoutHead")
+<body>
+
+	<div class="site-mobile-menu site-navbar-target">
+		<div class="site-mobile-menu-header">
+			<div class="site-mobile-menu-close">
+				<span class="icofont-close js-menu-toggle"></span>
+			</div>
+		</div>
+		<div class="site-mobile-menu-body"></div>
+	</div>
+
+	@await Component.InvokeAsync("_UILayoutNavbar")
+
+	@RenderBody()
+
+	@await Component.InvokeAsync("_UILayoutFooter")
+
+	<!-- Preloader -->
+	<div id="overlayer"></div>
+	<div class="loader">
+		<div class="spinner-border" role="status">
+			<span class="visually-hidden">Loading...</span>
+		</div>
+	</div>
+
+	<script src="~/archiark-main/js/bootstrap.bundle.min.js"></script>
+	<script src="~/archiark-main/js/tiny-slider.js"></script>
+	<script src="~/archiark-main/js/aos.js"></script>
+	<script src="~/archiark-main/js/glightbox.min.js"></script>
+	<script src="~/archiark-main/js/navbar.js"></script>
+	<script src="~/archiark-main/js/counter.js"></script>
+	<script src="~/archiark-main/js/custom.js"></script>
+
+	@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
