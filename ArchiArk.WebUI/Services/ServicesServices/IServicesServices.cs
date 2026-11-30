@@ -6,5 +6,6 @@ namespace ArchiArk.WebUI.Services.ServicesServices
 {
     public interface IServicesServices : ICrudService<ResultServiceDto, CreateServiceDto, UpdateServiceDto>
     {
+        Task<BaseResult<List<ResultServiceDto>>> GetActiveAsync();
     }
 }

@@ -1,0 +1,10 @@
+namespace ArchiArk.WebUI.DTOs.ProjectDTOs
+{
+    // Mirrors the API's ProjectFilterDto (query string of GET api/Projects/filter)
+    public class ProjectFilterDto
+    {
+        public Guid? ProjectCategoryId { get; set; }
+        public Guid? ExcludeId { get; set; }
+        public int? Take { get; set; }
+    }
+}

@@ -9,5 +9,10 @@ namespace ArchiArk.WebUI.Services.ServicesServices
     public class ServicesServices(HttpClient client, IFileService fileService)
         : CrudService<ResultServiceDto, CreateServiceDto, UpdateServiceDto>(client, fileService, "services"), IServicesServices
     {
+        public async Task<BaseResult<List<ResultServiceDto>>> GetActiveAsync()
+        {
+            var response = await client.GetAsync("services/active");
+            return await response.ReadBodyAsync<List<ResultServiceDto>>();
+        }
     }
 }

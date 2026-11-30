@@ -22,6 +22,19 @@ namespace ArchiArk.WebUI.Services.ProjectServices
             return await response.ReadBodyAsync<object>();
         }
 
+        // Public list: optional category / exclude-id / take filters, newest start date first
+        public async Task<BaseResult<List<ResultProjectDto>>> GetFilteredAsync(ProjectFilterDto filter)
+        {
+            var query = new List<string>();
+            if (filter.ProjectCategoryId.HasValue) query.Add($"projectCategoryId={filter.ProjectCategoryId}");
+            if (filter.ExcludeId.HasValue) query.Add($"excludeId={filter.ExcludeId}");
+            if (filter.Take.HasValue) query.Add($"take={filter.Take}");
+
+            var url = "projects/filter" + (query.Count > 0 ? "?" + string.Join("&", query) : "");
+            var response = await client.GetAsync(url);
+            return await response.ReadBodyAsync<List<ResultProjectDto>>();
+        }
+
         public async Task<BaseResult<List<ResultProjectDto>>> GetAllAsync()
         {
             var response = await client.GetAsync("projects");
