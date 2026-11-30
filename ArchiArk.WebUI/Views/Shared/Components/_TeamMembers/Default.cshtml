@@ -1,0 +1,39 @@
+@model List<ResultTeamMemberDto>
+@*
+    Team section (about.html sec-team)
+*@
+
+@if (Model.Count > 0)
+{
+    <div class="section sec-team sec-4 pb-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="heading">Ekibimiz</h2>
+                </div>
+            </div>
+            <div class="row g-5">
+                @foreach (var member in Model)
+                {
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-3">
+                        <div class="person">
+                            <img src="@member.ImageUrl" alt="@member.FullName" class="img-fluid rounded-circle mx-auto w-50 mb-3">
+                            <h3 class="mb-1">@member.FullName</h3>
+                            <span class="d-block text-black-50 mb-3">@member.JobTitle</span>
+                            <p class="text-black-50">@member.Bio</p>
+                            @if (member.SocialLinks.Count > 0)
+                            {
+                                <ul class="social-2 list-unstyled mb-5">
+                                    @foreach (var link in member.SocialLinks)
+                                    {
+                                        <li><a href="@link.Url" target="_blank" rel="noopener"><span class="@link.Platform.IconClass()"></span></a></li>
+                                    }
+                                </ul>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,19 @@
+@model ResultAboutUsDto
+@*
+    About block (about.html), image without play icon/lightbox
+*@
+
+@if (Model != null)
+{
+    <div class="row border-bottom mb-5 pb-5 justify-content-between">
+        <div class="col-lg-4 align-self-center mb-5">
+            <h2 class="heading mb-4">@Model.Title</h2>
+            <p>@Model.Description</p>
+        </div>
+        <div class="col-lg-7">
+            <div class="video-wrap">
+                <img src="@Model.ImageUrl" alt="@Model.Title" class="img-fluid">
+            </div>
+        </div>
+    </div>
+}
