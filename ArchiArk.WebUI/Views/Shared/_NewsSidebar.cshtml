@@ -1,0 +1,21 @@
+@model NewsSidebarViewModel
+@*
+    News sidebar: search + categories (template: single.html / index.html sidebar)
+*@
+<div class="sidebar-box">
+    <form action="/haberler" method="get" class="search-form">
+        <div class="form-group">
+            <span class="icon fa fa-search"></span>
+            <input type="text" name="ara" value="@Model.Search" class="form-control" placeholder="Aramak için yazın ve Enter'a basın">
+        </div>
+    </form>
+</div>
+<div class="sidebar-box">
+    <div class="categories">
+        <h3>Kategoriler</h3>
+        @foreach (var category in Model.Categories)
+        {
+            <li><a href="/haberler?kategori=@category.Id">@category.Name <span>(@category.PublishedNewsCount)</span></a></li>
+        }
+    </div>
+</div>

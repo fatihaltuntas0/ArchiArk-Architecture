@@ -1,0 +1,58 @@
+@using System.Globalization
+@model NewsListViewModel
+@{
+    ViewData["Title"] = "Haberler";
+    Layout = "~/Views/Shared/_UILayout.cshtml";
+    var tr = new CultureInfo("tr-TR");
+}
+
+@* No banner page exists for news, so a plain hero is used *@
+<div class="hero-2 overlay" style="background-image: url('@Url.Content("~/archiark-main/images/img_7.jpg")')">
+    <div class="container">
+        <div class="row align-items-center justify-content-center">
+            <div class="col-lg-10 text-center mx-auto">
+                <h1 class="heading text-white">Haberler</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                @if (Model.News.Count == 0)
+                {
+                    <p>Aradığınız kriterlere uygun haber bulunamadı.</p>
+                }
+                <div class="row">
+                    @foreach (var news in Model.News)
+                    {
+                        <div class="col-lg-6 mb-4">
+                            <div class="post-entry-1 h-100">
+                                <a href="/haber/@news.Id">
+                                    <img src="@news.ImageUrl" alt="@news.Title" class="img-fluid">
+                                </a>
+                                <div class="post-entry-1-contents">
+                                    <span class="meta d-inline-block mb-0">
+                                        @news.PublishDate.ToString("d MMMM yyyy", tr)
+                                        @if (!string.IsNullOrWhiteSpace(news.AuthorName))
+                                        {
+                                            <span class="mx-2">&middot;</span> @news.AuthorName
+                                        }
+                                    </span>
+                                    <h2 class="mb-3"><a href="/haber/@news.Id">@news.Title</a></h2>
+                                    <p>@news.ShortDescription</p>
+                                    <p><a href="/haber/@news.Id">Devamını oku</a></p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-md-4 sidebar">
+                <partial name="_NewsSidebar" model="new NewsSidebarViewModel { Categories = Model.Categories, Search = Model.Search }" />
+            </div>
+        </div>
+    </div>
+</div>
