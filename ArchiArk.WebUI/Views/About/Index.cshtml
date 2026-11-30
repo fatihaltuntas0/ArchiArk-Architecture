@@ -1,0 +1,16 @@
+@using ArchiArk.WebUI.DTOs.Enums
+@{
+    ViewData["Title"] = "Hakkımızda";
+    Layout = "~/Views/Shared/_UILayout.cshtml";
+}
+
+@await Component.InvokeAsync("_PageHero", new { page = BannerPage.About, fallbackTitle = "Hakkımızda", fallbackImage = "/archiark-main/images/img_3.jpg" })
+
+<div class="section sec-4">
+    <div class="container">
+        @await Component.InvokeAsync("_AboutBlock", new { section = AboutSection.AboutIntro })
+        @await Component.InvokeAsync("_ServiceCards", new { take = (int?)3 })
+    </div>
+</div>
+
+@await Component.InvokeAsync("_TeamMembers")
