@@ -16,5 +16,12 @@ namespace ArchiArk.WebUI.Services.TeamMemberServices
             var response = await client.GetAsync($"teammembers/{id}");
             return await response.ReadBodyAsync<ResultTeamMemberDto>();
         }
+
+        // Public list: active members (with social links), ordered by the API
+        public async Task<BaseResult<List<ResultTeamMemberDto>>> GetActiveAsync()
+        {
+            var response = await client.GetAsync("teammembers/active");
+            return await response.ReadBodyAsync<List<ResultTeamMemberDto>>();
+        }
     }
 }

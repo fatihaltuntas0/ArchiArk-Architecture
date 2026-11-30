@@ -1,4 +1,5 @@
-﻿using ArchiArk.WebUI.Base;
+using ArchiArk.WebUI.Base;
+using ArchiArk.WebUI.DTOs.Base;
 using ArchiArk.WebUI.DTOs.ProjectDTOs;
 using ArchiArk.WebUI.Extensions;
 using ArchiArk.WebUI.Services.FileServices;
@@ -33,6 +34,26 @@ namespace ArchiArk.WebUI.Services.ProjectServices
             var url = "projects/filter" + (query.Count > 0 ? "?" + string.Join("&", query) : "");
             var response = await client.GetAsync(url);
             return await response.ReadBodyAsync<List<ResultProjectDto>>();
+        }
+
+        public async Task<BaseResult<PagedResultDto<ResultProjectDto>>> GetFilteredPagedAsync(ProjectFilterDto filter)
+        {
+            var query = new List<string>();
+            if (filter.ProjectCategoryId.HasValue) query.Add($"projectCategoryId={filter.ProjectCategoryId}");
+            if (filter.ExcludeId.HasValue) query.Add($"excludeId={filter.ExcludeId}");
+            if (filter.Page.HasValue) query.Add($"page={filter.Page}");
+            if (filter.PageSize.HasValue) query.Add($"pageSize={filter.PageSize}");
+
+            var url = "projects/filter/paged" + (query.Count > 0 ? "?" + string.Join("&", query) : "");
+            var response = await client.GetAsync(url);
+            return await response.ReadBodyAsync<PagedResultDto<ResultProjectDto>>();
+        }
+
+        // Public detail (Result DTO); GetByIdAsync returns the Update DTO for the edit form
+        public async Task<BaseResult<ResultProjectDto>> GetDetailAsync(Guid id)
+        {
+            var response = await client.GetAsync("projects/" + id);
+            return await response.ReadBodyAsync<ResultProjectDto>();
         }
 
         public async Task<BaseResult<List<ResultProjectDto>>> GetAllAsync()

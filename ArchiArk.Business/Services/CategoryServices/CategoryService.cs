@@ -63,6 +63,18 @@ namespace ArchiArk.Business.Services.CategoryServices
             var entities = await categoryRepository.GetAllAsync();
             var mapped = entities.Adapt<List<ResultCategoryDto>>();
 
+            // One grouped query for all counts (no N+1); categories without published news stay 0.
+            var counts = await newsRepository.GetQueryable()
+                .Where(x => x.PublishDate <= DateTime.Now)
+                .GroupBy(x => x.CategoryId)
+                .Select(g => new { CategoryId = g.Key, Count = g.Count() })
+                .ToDictionaryAsync(x => x.CategoryId, x => x.Count);
+
+            foreach (var item in mapped)
+            {
+                item.PublishedNewsCount = counts.GetValueOrDefault(item.Id);
+            }
+
             return BaseResult<List<ResultCategoryDto>>.Success(mapped);
         }
 

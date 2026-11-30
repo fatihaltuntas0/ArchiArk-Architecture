@@ -8,5 +8,6 @@ namespace ArchiArk.WebUI.Services.TeamMemberServices
     public interface ITeamMemberService : ICrudService<ResultTeamMemberDto, CreateTeamMemberDto, UpdateTeamMemberDto>
     {
         Task<BaseResult<ResultTeamMemberDto>> GetDetailAsync(Guid id);
+        Task<BaseResult<List<ResultTeamMemberDto>>> GetActiveAsync();
     }
 }

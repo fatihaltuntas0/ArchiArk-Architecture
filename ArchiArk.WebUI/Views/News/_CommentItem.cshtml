@@ -1,0 +1,41 @@
+@using System.Globalization
+@model ResultPublicCommentDto
+@{
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+    // Only absolute http(s) URLs become links
+    var hasSite = Uri.TryCreate(Model.Website, UriKind.Absolute, out var siteUri)
+        && (siteUri.Scheme == Uri.UriSchemeHttp || siteUri.Scheme == Uri.UriSchemeHttps);
+    var isTop = Model.ParentCommentId is null;
+}
+<li class="comment">
+    <div class="vcard bio">
+        <img src="~/archiark-main/images/person_1.jpg" alt="@Model.Name">
+    </div>
+    <div class="comment-body">
+        <h3>
+            @if (hasSite)
+            {
+                <a href="@siteUri.AbsoluteUri" rel="nofollow noopener" target="_blank">@Model.Name</a>
+            }
+            else
+            {
+                @Model.Name
+            }
+        </h3>
+        <div class="meta">@Model.CreatedAt.ToString("d MMMM yyyy HH:mm", tr)</div>
+        <p>@Model.Message</p>
+        @if (isTop)
+        {
+            <p><a href="/haber/@ViewData["NewsId"]?yanitla=@Model.Id#yorum-formu" class="reply">Yanıtla</a></p>
+        }
+    </div>
+    @if (Model.Replies.Count > 0)
+    {
+        <ul class="children">
+            @foreach (var reply in Model.Replies)
+            {
+                <partial name="_CommentItem" model="reply" />
+            }
+        </ul>
+    }
+</li>

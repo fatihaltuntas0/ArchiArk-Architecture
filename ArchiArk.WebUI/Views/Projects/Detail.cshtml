@@ -1,0 +1,86 @@
+@using System.Globalization
+@model ProjectDetailViewModel
+@{
+    var project = Model.Project;
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+    ViewData["Title"] = project.Title;
+    Layout = "~/Views/Shared/_UILayout.cshtml";
+
+    // Only absolute http(s) URLs get a button
+    var showWebsite = Uri.TryCreate(project.WebsiteUrl, UriKind.Absolute, out var websiteUri)
+        && (websiteUri.Scheme == Uri.UriSchemeHttp || websiteUri.Scheme == Uri.UriSchemeHttps);
+    var heroImage = string.IsNullOrWhiteSpace(project.ImageUrl) ? "/archiark-main/images/img_3.jpg" : project.ImageUrl;
+}
+
+@* Hero shows the project itself (not a banner), so the markup is written here *@
+<div class="hero-2 overlay" style="background-image: url('@Url.Content(heroImage)');">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mx-auto ">
+                <h1 class="mb-5 text-center"><span>@project.Title</span></h1>
+
+                @if (!string.IsNullOrWhiteSpace(project.ShortDescription))
+                {
+                    <div class="intro-desc text-left">
+                        <div class="line"></div>
+                        <p>@project.ShortDescription</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section sec-3">
+    <div class="container">
+        <div class="row mb-5 justify-content-between">
+            <div class="col-lg-6 mb-lg-0 mb-4">
+                <img src="@project.ImageUrl" alt="@project.Title" class="img-fluid">
+            </div>
+            <div class="col-lg-5">
+                <div class="heading">Açıklama</div>
+                @* Description is admin-authored HTML (HugeRTE), rendered raw on purpose *@
+                @Html.Raw(project.Description)
+                @if (showWebsite)
+                {
+                    <p><a href="@websiteUri.AbsoluteUri" class="btn btn-primary" target="_blank" rel="noopener">Web Sitesini Ziyaret Et</a></p>
+                }
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3 border-left">
+                <span class="text-black-50 d-block">Yıl:</span> @project.StartDate.Year
+            </div>
+            <div class="col-sm-3 border-left">
+                <span class="text-black-50 d-block">Müşteri:</span> @project.ClientName
+            </div>
+            <div class="col-sm-3 border-left">
+                <span class="text-black-50 d-block">Başlangıç:</span> @project.StartDate.ToString("d MMM yyyy", culture)
+            </div>
+            <div class="col-sm-3 border-left">
+                <span class="text-black-50 d-block">Bitiş:</span> @(project.EndDate.HasValue ? project.EndDate.Value.ToString("d MMM yyyy", culture) : "Devam ediyor")
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.Related.Count > 0)
+{
+    <div class="section sec-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6">
+                    <h2 class="heading">İlgili Projeler</h2>
+                </div>
+            </div>
+            <div class="row g-4">
+                @foreach (var related in Model.Related)
+                {
+                    <partial name="_ProjectCard" model="related" />
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@await Component.InvokeAsync("_HomeTestimonials")

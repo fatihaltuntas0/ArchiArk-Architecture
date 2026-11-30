@@ -1,0 +1,53 @@
+@model PagerViewModel
+@functions {
+    // Absolute link to a page; empty query values are skipped, "sayfa" is omitted for page 1
+    string PageUrl(int page) => PagerViewModel.BuildUrl(Model.BasePath, Model.Query, page);
+}
+@if (Model.TotalPages > 1)
+{
+    // First, last and a window of +-2 around the current page; gaps become an ellipsis
+    var pages = Enumerable.Range(1, Model.TotalPages)
+        .Where(p => p == 1 || p == Model.TotalPages || Math.Abs(p - Model.Page) <= 2)
+        .ToList();
+
+    <nav aria-label="Sayfalar" class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                @if (Model.Page <= 1)
+                {
+                    <span class="page-link">Önceki</span>
+                }
+                else
+                {
+                    <a class="page-link" href="@PageUrl(Model.Page - 1)" rel="prev">Önceki</a>
+                }
+            </li>
+            @for (var i = 0; i < pages.Count; i++)
+            {
+                var p = pages[i];
+                if (i > 0 && p - pages[i - 1] > 1)
+                {
+                    <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+                }
+                if (p == Model.Page)
+                {
+                    <li class="page-item active" aria-current="page"><span class="page-link">@p</span></li>
+                }
+                else
+                {
+                    <li class="page-item"><a class="page-link" href="@PageUrl(p)">@p</a></li>
+                }
+            }
+            <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                @if (Model.Page >= Model.TotalPages)
+                {
+                    <span class="page-link">Sonraki</span>
+                }
+                else
+                {
+                    <a class="page-link" href="@PageUrl(Model.Page + 1)" rel="next">Sonraki</a>
+                }
+            </li>
+        </ul>
+    </nav>
+}

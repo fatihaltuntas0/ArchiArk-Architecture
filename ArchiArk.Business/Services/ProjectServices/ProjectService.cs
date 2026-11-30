@@ -1,3 +1,4 @@
+using ArchiArk.Business.DTOs.Common;
 using ArchiArk.Business.Base;
 using ArchiArk.Business.DTOs.ProjectDTOs;
 using ArchiArk.DataAccess.Repositories;
@@ -73,6 +74,46 @@ namespace ArchiArk.Business.Services.ProjectServices
 
         public async Task<BaseResult<List<ResultProjectDto>>> GetFilteredAsync(ProjectFilterDto filter)
         {
+            var take = Math.Clamp(filter.Take ?? 12, 1, 50);
+
+            var entities = await BuildFilteredQuery(filter)
+                .Take(take)
+                .Include(x => x.ProjectCategory)
+                .Include(x => x.Services)
+                .AsNoTracking()
+                .ToListAsync();
+
+            return BaseResult<List<ResultProjectDto>>.Success(entities.Adapt<List<ResultProjectDto>>());
+        }
+
+        public async Task<BaseResult<PagedResultDto<ResultProjectDto>>> GetFilteredPagedAsync(ProjectFilterDto filter)
+        {
+            var page = Math.Max(filter.Page ?? 1, 1);
+            var pageSize = Math.Clamp(filter.PageSize ?? 9, 1, 50);
+
+            var query = BuildFilteredQuery(filter);
+            var totalCount = await query.CountAsync();
+
+            var entities = await query
+                .Skip((int)Math.Min((long)(page - 1) * pageSize, int.MaxValue))
+                .Take(pageSize)
+                .Include(x => x.ProjectCategory)
+                .Include(x => x.Services)
+                .AsNoTracking()
+                .ToListAsync();
+
+            return BaseResult<PagedResultDto<ResultProjectDto>>.Success(new PagedResultDto<ResultProjectDto>
+            {
+                Items = entities.Adapt<List<ResultProjectDto>>(),
+                TotalCount = totalCount,
+                Page = page,
+                PageSize = pageSize
+            });
+        }
+
+        // Shared filter + ordering of the filtered lists (plain and paged)
+        private IQueryable<Project> BuildFilteredQuery(ProjectFilterDto filter)
+        {
             var query = projectRepository.GetQueryable();
 
             if (filter.ProjectCategoryId is { } categoryId)
@@ -85,18 +126,9 @@ namespace ArchiArk.Business.Services.ProjectServices
                 query = query.Where(x => x.Id != excludeId);
             }
 
-            var take = Math.Clamp(filter.Take ?? 12, 1, 50);
-
-            var entities = await query
-                .OrderByDescending(x => x.StartDate)
-                .Take(take)
-                .Include(x => x.ProjectCategory)
-                .Include(x => x.Services)
-                .AsNoTracking()
-                .ToListAsync();
-
-            return BaseResult<List<ResultProjectDto>>.Success(entities.Adapt<List<ResultProjectDto>>());
+            return query.OrderByDescending(x => x.StartDate).ThenBy(x => x.Id);
         }
+
         public async Task<BaseResult<ResultProjectDto>> GetByIdAsync(Guid id)
         {
             var project = await projectRepository.GetQueryable()

@@ -1,4 +1,4 @@
-﻿using ArchiArk.WebUI.Base;
+using ArchiArk.WebUI.Base;
 using ArchiArk.WebUI.Exceptions;
 
 namespace ArchiArk.WebUI.Extensions
@@ -10,10 +10,12 @@ namespace ArchiArk.WebUI.Extensions
             if (response.StatusCode == System.Net.HttpStatusCode.Forbidden)
                 throw new ApiValidationException([new Error { ErrorMessage = "Bu işlem için yetkiniz yok." }]);
 
+            ThrowIfServerError(response);
+
             var result = await response.Content.ReadFromJsonAsync<BaseResult<object>>();
 
             if (result is null)
-                throw new InvalidOperationException($"API geçersiz yanıt döndü ({(int)response.StatusCode}).");
+                throw new ApiUnavailableException($"API geçersiz yanıt döndü ({(int)response.StatusCode}).");
 
             if (result.IsFailure)
                 throw new ApiValidationException(result.Errors);
@@ -34,6 +36,8 @@ namespace ArchiArk.WebUI.Extensions
                 };
             }
 
+            ThrowIfServerError(response);
+
             BaseResult<T> result = null;
             try
             {
@@ -41,7 +45,14 @@ namespace ArchiArk.WebUI.Extensions
             }
             catch (System.Text.Json.JsonException) { }
 
-            return result ?? throw new InvalidOperationException($"API geçersiz yanıt döndü ({(int)response.StatusCode}).");
+            return result ?? throw new ApiUnavailableException($"API geçersiz yanıt döndü ({(int)response.StatusCode}).");
+        }
+
+        // A 5xx means the API itself is broken or down; 4xx (401/403/404, failure bodies) are handled by the callers.
+        private static void ThrowIfServerError(HttpResponseMessage response)
+        {
+            if ((int)response.StatusCode >= 500)
+                throw new ApiUnavailableException($"API şu anda kullanılamıyor ({(int)response.StatusCode}).");
         }
     }
 }

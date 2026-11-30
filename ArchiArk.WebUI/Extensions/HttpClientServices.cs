@@ -24,33 +24,40 @@ namespace ArchiArk.WebUI.Extensions
     {
         public static void AddHttpClientServices(this IServiceCollection services, IConfiguration configuration)
         {
-            var baseUrl = new Uri(configuration.GetSection(nameof(ApiOptions)).Get<ApiOptions>().BaseUrl);
+            var options = configuration.GetSection(nameof(ApiOptions)).Get<ApiOptions>();
+            var baseUrl = new Uri(options.BaseUrl);
+            var timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : ApiOptions.DefaultTimeoutSeconds);
+            var uploadTimeout = TimeSpan.FromSeconds(options.UploadTimeoutSeconds > 0 ? options.UploadTimeoutSeconds : ApiOptions.DefaultUploadTimeoutSeconds);
 
-            AddApiClient<ICategoryService, CategoryService>(services, baseUrl);
-            AddApiClient<ITagService, TagService>(services, baseUrl);
-            AddApiClient<IProjectCategoryServices, ProjectCategoryServices>(services, baseUrl);
-            AddApiClient<IServicesServices, ServicesServices>(services, baseUrl);
-            AddApiClient<IBannerService, BannerService>(services, baseUrl);
-            AddApiClient<ITestimonialService, TestimonialService>(services, baseUrl);
-            AddApiClient<IAboutUsService, AboutUsService>(services, baseUrl);
-            AddApiClient<ITeamMemberService, TeamMemberService>(services, baseUrl);
-            AddApiClient<IContactInfoService, ContactInfoService>(services, baseUrl);
-            AddApiClient<IContactMessageService, ContactMessageService>(services, baseUrl);
-            AddApiClient<INewsService, NewsService>(services, baseUrl);
-            AddApiClient<ICommentService, CommentService>(services, baseUrl);
-            AddApiClient<ISocialLinkService, SocialLinkService>(services, baseUrl);
-            AddApiClient<IProjectService, ProjectService>(services, baseUrl);
-            AddApiClient<IFileService, FileService>(services, baseUrl);
-            AddApiClient<IUserService, UserService>(services, baseUrl);
-            AddApiClient<IRoleService, RoleService>(services, baseUrl);
+            AddApiClient<ICategoryService, CategoryService>(services, baseUrl, timeout);
+            AddApiClient<ITagService, TagService>(services, baseUrl, timeout);
+            AddApiClient<IProjectCategoryServices, ProjectCategoryServices>(services, baseUrl, timeout);
+            AddApiClient<IServicesServices, ServicesServices>(services, baseUrl, timeout);
+            AddApiClient<IBannerService, BannerService>(services, baseUrl, timeout);
+            AddApiClient<ITestimonialService, TestimonialService>(services, baseUrl, timeout);
+            AddApiClient<IAboutUsService, AboutUsService>(services, baseUrl, timeout);
+            AddApiClient<ITeamMemberService, TeamMemberService>(services, baseUrl, timeout);
+            AddApiClient<IContactInfoService, ContactInfoService>(services, baseUrl, timeout);
+            AddApiClient<IContactMessageService, ContactMessageService>(services, baseUrl, timeout);
+            AddApiClient<INewsService, NewsService>(services, baseUrl, timeout);
+            AddApiClient<ICommentService, CommentService>(services, baseUrl, timeout);
+            AddApiClient<ISocialLinkService, SocialLinkService>(services, baseUrl, timeout);
+            AddApiClient<IProjectService, ProjectService>(services, baseUrl, timeout);
+            AddApiClient<IFileService, FileService>(services, baseUrl, uploadTimeout); // uploads need longer
+            AddApiClient<IUserService, UserService>(services, baseUrl, timeout);
+            AddApiClient<IRoleService, RoleService>(services, baseUrl, timeout);
         }
 
         // Her servis kendi typed HttpClient'ını alır; BaseAddress tek yerden verilir.
-        private static void AddApiClient<TInterface, TImplementation>(IServiceCollection services, Uri baseUrl)
+        private static void AddApiClient<TInterface, TImplementation>(IServiceCollection services, Uri baseUrl, TimeSpan timeout)
             where TInterface : class
             where TImplementation : class, TInterface
         {
-            services.AddHttpClient<TInterface, TImplementation>(client => client.BaseAddress = baseUrl)
+            services.AddHttpClient<TInterface, TImplementation>(client =>
+            {
+                client.BaseAddress = baseUrl;
+                client.Timeout = timeout; // one shared timeout so a hung API cannot hang a page forever
+            })
                 .AddHttpMessageHandler<TokenHandler>();
         }
     }

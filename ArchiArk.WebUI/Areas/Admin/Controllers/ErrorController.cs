@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ArchiArk.WebUI.Areas.Admin.Controllers
@@ -11,6 +12,11 @@ namespace ArchiArk.WebUI.Areas.Admin.Controllers
         [Route("Admin/Error/{code:int?}")]
         public IActionResult Index(int? code)
         {
+            // Public pages get the public layout; only /Admin paths keep the admin shell
+            var original = HttpContext.Features.Get<IStatusCodeReExecuteFeature>()?.OriginalPath
+                ?? HttpContext.Features.Get<IExceptionHandlerPathFeature>()?.Path;
+            var isAdminPath = original is null || original.StartsWith("/Admin", StringComparison.OrdinalIgnoreCase);
+
             var (title, message) = code switch
             {
                 404 => ("Sayfa bulunamadı", "Aradığınız sayfa mevcut değil ya da taşınmış olabilir."),
@@ -22,7 +28,7 @@ namespace ArchiArk.WebUI.Areas.Admin.Controllers
             ViewBag.Code = code ?? 500;
             ViewBag.Title = title;
             ViewBag.Message = message;
-            return View();
+            return isAdminPath ? View() : View("~/Views/Shared/PublicError.cshtml");
         }
     }
 }

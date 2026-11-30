@@ -1,0 +1,86 @@
+@model ArchiArk.WebUI.DTOs.ContactMessageDTOs.CreateContactMessageDto
+@using ArchiArk.WebUI.DTOs.Enums
+@inject ArchiArk.WebUI.Services.SiteInfoServices.ISiteInfoProvider SiteInfoProvider
+@{
+    ViewData["Title"] = "İletişim";
+    Layout = "~/Views/Shared/_UILayout.cshtml";
+    var contact = (await SiteInfoProvider.GetAsync()).Contact;
+}
+
+@await Component.InvokeAsync("_PageHero", new { page = BannerPage.Contact, fallbackTitle = "İletişim", fallbackImage = "/archiark-main/images/img_6.jpg" })
+
+<div class="section sec-contact">
+    <div class="container">
+        <div class="row mb-5 justify-content-center text-center">
+            <div class="col-lg-5">
+                <h2 class="heading">Bize ulaşın</h2>
+                <p class="text-black-50">Projeniz veya sorularınız için formu doldurun, ekibimiz en kısa sürede size dönüş yapsın.</p>
+            </div>
+        </div>
+
+        @if (TempData["ContactSuccess"] is string contactSuccess)
+        {
+            <div class="alert alert-success" role="alert">@contactSuccess</div>
+        }
+
+        <form asp-controller="Contact" asp-action="Index" method="post" class="row">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-md-6 col-lg-6">
+                <div class="mb-3">
+                    <label asp-for="Name" class="ps-3 mb-2">Ad Soyad</label>
+                    <input asp-for="Name" type="text" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-6">
+                <div class="mb-3">
+                    <label asp-for="Email" class="ps-3 mb-2">E-posta</label>
+                    <input asp-for="Email" type="text" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-6">
+                <div class="mb-3">
+                    <label asp-for="Phone" class="ps-3 mb-2">Telefon</label>
+                    <input asp-for="Phone" type="text" class="form-control" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-6">
+                <div class="mb-3">
+                    <label asp-for="Subject" class="ps-3 mb-2">Konu</label>
+                    <input asp-for="Subject" type="text" class="form-control" />
+                    <span asp-validation-for="Subject" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-12 col-lg-12">
+                <div class="mb-3">
+                    <label asp-for="Message" class="ps-3 mb-2">Mesaj</label>
+                    <textarea asp-for="Message" cols="30" rows="7" class="form-control"></textarea>
+                    <span asp-validation-for="Message" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <input type="submit" value="Mesajı gönder" class="btn btn-primary">
+            </div>
+        </form>
+
+        @if (!string.IsNullOrWhiteSpace(contact.Address) || !string.IsNullOrWhiteSpace(contact.Phone) || !string.IsNullOrWhiteSpace(contact.Email))
+        {
+            <div class="row mt-5 text-center">
+                @if (!string.IsNullOrWhiteSpace(contact.Address))
+                {
+                    <div class="col-md-4 mb-3"><strong>Adres</strong><br />@contact.Address</div>
+                }
+                @if (!string.IsNullOrWhiteSpace(contact.Phone))
+                {
+                    <div class="col-md-4 mb-3"><strong>Telefon</strong><br />@contact.Phone</div>
+                }
+                @if (!string.IsNullOrWhiteSpace(contact.Email))
+                {
+                    <div class="col-md-4 mb-3"><strong>E-posta</strong><br />@contact.Email</div>
+                }
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,22 @@
+@model PageHeroViewModel
+@*
+    Page hero (about.html hero-2 block)
+*@
+
+<div class="hero-2 overlay" style="background-image: url('@Url.Content(Model.ImageUrl)');">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mx-auto ">
+                <h1 class="mb-5 text-center"><span>@Model.Title</span></h1>
+
+                @if (!string.IsNullOrWhiteSpace(Model.Description))
+                {
+                    <div class="intro-desc text-left">
+                        <div class="line"></div>
+                        <p>@Model.Description</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

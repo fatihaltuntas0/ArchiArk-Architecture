@@ -1,4 +1,5 @@
 using ArchiArk.Business.Base;
+using ArchiArk.Business.DTOs.Common;
 using ArchiArk.Business.DTOs.ProjectDTOs;
 using ArchiArk.Business.Services.ProjectServices;
 using Microsoft.AspNetCore.Authorization;
@@ -27,5 +28,9 @@ namespace ArchiArk.API.Controllers
         [AllowAnonymous]
         [HttpGet("filter")]
         public async Task<ActionResult<BaseResult<List<ResultProjectDto>>>> GetFiltered([FromQuery] ProjectFilterDto filter) => ToActionResult(await projectService.GetFilteredAsync(filter));
+
+        [AllowAnonymous]
+        [HttpGet("filter/paged")]
+        public async Task<ActionResult<BaseResult<PagedResultDto<ResultProjectDto>>>> GetFilteredPaged([FromQuery] ProjectFilterDto filter) => ToActionResult(await projectService.GetFilteredPagedAsync(filter));
     }
 }

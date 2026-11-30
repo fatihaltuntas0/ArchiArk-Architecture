@@ -1,0 +1,16 @@
+@model ResultProjectDto
+@*
+    Project card (projects.html single-portfolio column)
+*@
+
+<div class="col-xs-12 col-sm-6 col-md-6 col-lg-4">
+    <div class="single-portfolio">
+        <a asp-controller="Projects" asp-action="Detail" asp-route-id="@Model.Id">
+            <img src="@Model.ImageUrl" alt="@Model.Title" class="img-fluid">
+            <div class="contents">
+                <h3>@Model.Title</h3>
+                <div class="cat">@Model.ProjectCategoryName</div>
+            </div>
+        </a>
+    </div>
+</div>
