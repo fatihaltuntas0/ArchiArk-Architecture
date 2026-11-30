@@ -26,7 +26,8 @@ namespace ArchiArk.WebUI.Extensions
         {
             var options = configuration.GetSection(nameof(ApiOptions)).Get<ApiOptions>();
             var baseUrl = new Uri(options.BaseUrl);
-            var timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : 15);
+            var timeout = TimeSpan.FromSeconds(options.TimeoutSeconds > 0 ? options.TimeoutSeconds : ApiOptions.DefaultTimeoutSeconds);
+            var uploadTimeout = TimeSpan.FromSeconds(options.UploadTimeoutSeconds > 0 ? options.UploadTimeoutSeconds : ApiOptions.DefaultUploadTimeoutSeconds);
 
             AddApiClient<ICategoryService, CategoryService>(services, baseUrl, timeout);
             AddApiClient<ITagService, TagService>(services, baseUrl, timeout);
@@ -42,7 +43,7 @@ namespace ArchiArk.WebUI.Extensions
             AddApiClient<ICommentService, CommentService>(services, baseUrl, timeout);
             AddApiClient<ISocialLinkService, SocialLinkService>(services, baseUrl, timeout);
             AddApiClient<IProjectService, ProjectService>(services, baseUrl, timeout);
-            AddApiClient<IFileService, FileService>(services, baseUrl, timeout);
+            AddApiClient<IFileService, FileService>(services, baseUrl, uploadTimeout); // uploads need longer
             AddApiClient<IUserService, UserService>(services, baseUrl, timeout);
             AddApiClient<IRoleService, RoleService>(services, baseUrl, timeout);
         }

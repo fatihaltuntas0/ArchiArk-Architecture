@@ -1,4 +1,5 @@
 using ArchiArk.WebUI.Exceptions;
+using ArchiArk.WebUI.Services;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 
@@ -10,6 +11,11 @@ namespace ArchiArk.WebUI.ViewComponents
     {
         protected async Task<IViewComponentResult> SafeViewAsync<TModel>(Func<Task<TModel>> load, TModel fallback, string viewName = null)
         {
+            var health = HttpContext.RequestServices.GetRequiredService<ApiHealth>();
+            // The API already failed earlier in this request: do not wait for another timeout
+            if (health.Failed)
+                return viewName is null ? View(fallback) : View(viewName, fallback);
+
             try
             {
                 var model = await load();
@@ -17,6 +23,8 @@ namespace ArchiArk.WebUI.ViewComponents
             }
             catch (Exception ex) when (IsApiFailure(ex))
             {
+                if (ex is HttpRequestException or TaskCanceledException)
+                    health.MarkFailed();
                 var logger = HttpContext.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger(GetType().Name);
                 logger.LogWarning(ex, "API call failed, rendering fallback for {Component}", GetType().Name);
                 return viewName is null ? View(fallback) : View(viewName, fallback);

@@ -15,6 +15,7 @@ namespace ArchiArk.WebUI.Extensions
 
             services.AddTransient<TokenHandler>();
 
+            services.AddScoped<ArchiArk.WebUI.Services.ApiHealth>();
             services.AddMemoryCache();
             services.AddScoped<ArchiArk.WebUI.Filters.PublicApiFailureFilter>();
             services.AddScoped<ISiteInfoProvider, SiteInfoProvider>();

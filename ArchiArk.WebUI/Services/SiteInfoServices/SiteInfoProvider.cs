@@ -8,14 +8,25 @@ namespace ArchiArk.WebUI.Services.SiteInfoServices
         IContactInfoService contactInfoService,
         IProjectCategoryServices projectCategoryServices,
         IMemoryCache cache,
+        ApiHealth health,
         ILogger<SiteInfoProvider> logger) : ISiteInfoProvider
     {
         private const string CacheKey = "site-info";
+        private const string FailedKey = "site-info-failed";
 
-        public async Task<SiteInfoViewModel> GetAsync()
+        // The provider is scoped: navbar and footer share ONE load per request.
+        private Task<SiteInfoViewModel> _load;
+
+        public Task<SiteInfoViewModel> GetAsync() => _load ??= LoadAsync();
+
+        private async Task<SiteInfoViewModel> LoadAsync()
         {
-            if (cache.TryGetValue(CacheKey, out SiteInfoViewModel? cached) && cached is not null)
+            if (cache.TryGetValue(CacheKey, out SiteInfoViewModel cached) && cached is not null)
                 return cached;
+
+            // Negative cache: after a failure skip the API for a short while so an outage does not cost a timeout per request.
+            if (health.Failed || cache.TryGetValue(FailedKey, out _))
+                return new SiteInfoViewModel();
 
             var model = new SiteInfoViewModel();
             var ok = true;
@@ -36,16 +47,18 @@ namespace ArchiArk.WebUI.Services.SiteInfoServices
             }
             catch (Exception ex)
             {
-                logger.LogWarning(ex, "Site info could not be loaded from the API, layout falls back to empty data");
-                // Network errors, timeouts (TaskCanceledException) and bad bodies (JsonException):
-                // the layout must still render, so fall back to empty members.
+                logger.LogWarning("Site info could not be loaded from the API ({Type}: {Message}), layout falls back to empty data", ex.GetType().Name, ex.Message);
+                if (ex is HttpRequestException or TaskCanceledException)
+                    health.MarkFailed();
                 model = new SiteInfoViewModel();
                 ok = false;
             }
 
-            // A failed API call is never cached, so the next request retries.
+            // Success is cached for 5 minutes; failure only for 30 seconds so recovery is quick.
             if (ok)
                 cache.Set(CacheKey, model, TimeSpan.FromMinutes(5));
+            else
+                cache.Set(FailedKey, true, TimeSpan.FromSeconds(30));
 
             return model;
         }

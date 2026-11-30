@@ -22,7 +22,7 @@ namespace ArchiArk.WebUI.Filters
             };
             if (!isApiFailure) return;
 
-            logger.LogWarning(ex, "API unavailable on {Path}, showing the public error page", context.HttpContext.Request.Path);
+            logger.LogWarning("API unavailable on {Path} ({Type}: {Message}), showing the public error page", context.HttpContext.Request.Path, ex.GetType().Name, ex.Message);
 
             var viewData = new ViewDataDictionary(new EmptyModelMetadataProvider(), context.ModelState);
             viewData["Code"] = 503;
