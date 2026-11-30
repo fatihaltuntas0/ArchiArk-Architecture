@@ -24,7 +24,7 @@ namespace ArchiArk.WebUI.Controllers
             // Page beyond the last one: go to the last page, keeping the filters
             if (paged.TotalPages > 0 && page > paged.TotalPages)
             {
-                return Redirect(PagerUrl("/haberler", new Dictionary<string, string>
+                return Redirect(PagerViewModel.BuildUrl("/haberler", new Dictionary<string, string>
                 {
                     ["kategori"] = kategori?.ToString(),
                     ["etiket"] = etiket?.ToString(),
@@ -42,15 +42,6 @@ namespace ArchiArk.WebUI.Controllers
                 TagId = etiket,
                 Categories = categories.Data ?? new()
             });
-        }
-
-        // Same link format as the _Pager partial (empty values skipped, sayfa omitted for page 1)
-        private static string PagerUrl(string basePath, Dictionary<string, string> query, int page)
-        {
-            var parts = query.Where(kv => !string.IsNullOrWhiteSpace(kv.Value))
-                .Select(kv => $"{Uri.EscapeDataString(kv.Key)}={Uri.EscapeDataString(kv.Value)}").ToList();
-            if (page > 1) parts.Add($"sayfa={page}");
-            return parts.Count > 0 ? basePath + "?" + string.Join("&", parts) : basePath;
         }
 
         [Route("haber/{id:guid}")]

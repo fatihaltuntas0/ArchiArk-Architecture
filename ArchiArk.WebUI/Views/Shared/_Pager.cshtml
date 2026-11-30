@@ -1,15 +1,7 @@
 @model PagerViewModel
 @functions {
     // Absolute link to a page; empty query values are skipped, "sayfa" is omitted for page 1
-    string PageUrl(int page)
-    {
-        var parts = Model.Query
-            .Where(kv => !string.IsNullOrWhiteSpace(kv.Value))
-            .Select(kv => $"{Uri.EscapeDataString(kv.Key)}={Uri.EscapeDataString(kv.Value)}")
-            .ToList();
-        if (page > 1) parts.Add($"sayfa={page}");
-        return parts.Count > 0 ? Model.BasePath + "?" + string.Join("&", parts) : Model.BasePath;
-    }
+    string PageUrl(int page) => PagerViewModel.BuildUrl(Model.BasePath, Model.Query, page);
 }
 @if (Model.TotalPages > 1)
 {

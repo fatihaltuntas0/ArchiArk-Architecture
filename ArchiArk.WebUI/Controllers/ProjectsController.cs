@@ -21,12 +21,7 @@ namespace ArchiArk.WebUI.Controllers
             // Page beyond the last one: go to the last page, keeping the filter
             if (paged.TotalPages > 0 && page > paged.TotalPages)
             {
-                var url = "/projeler";
-                var parts = new List<string>();
-                if (categoryId.HasValue) parts.Add("kategori=" + categoryId.Value);
-                if (paged.TotalPages > 1) parts.Add("sayfa=" + paged.TotalPages);
-                if (parts.Count > 0) url += "?" + string.Join("&", parts);
-                return Redirect(url);
+                return Redirect(PagerViewModel.BuildUrl("/projeler", new Dictionary<string, string> { ["kategori"] = categoryId?.ToString() }, paged.TotalPages));
             }
 
             if (categoryId.HasValue)

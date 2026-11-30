@@ -95,7 +95,7 @@ namespace ArchiArk.Business.Services.ProjectServices
             var totalCount = await query.CountAsync();
 
             var entities = await query
-                .Skip((page - 1) * pageSize)
+                .Skip((int)Math.Min((long)(page - 1) * pageSize, int.MaxValue))
                 .Take(pageSize)
                 .Include(x => x.ProjectCategory)
                 .Include(x => x.Services)
@@ -126,7 +126,7 @@ namespace ArchiArk.Business.Services.ProjectServices
                 query = query.Where(x => x.Id != excludeId);
             }
 
-            return query.OrderByDescending(x => x.StartDate);
+            return query.OrderByDescending(x => x.StartDate).ThenBy(x => x.Id);
         }
 
         public async Task<BaseResult<ResultProjectDto>> GetByIdAsync(Guid id)

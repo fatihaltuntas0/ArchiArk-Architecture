@@ -103,7 +103,7 @@ namespace ArchiArk.Business.Services.NewsServices
             var totalCount = await query.CountAsync();
 
             var entities = await query
-                .Skip((page - 1) * pageSize)
+                .Skip((int)Math.Min((long)(page - 1) * pageSize, int.MaxValue))
                 .Take(pageSize)
                 .Include(x => x.Category)
                 .Include(x => x.Tags)
@@ -141,7 +141,7 @@ namespace ArchiArk.Business.Services.NewsServices
                 query = query.Where(x => x.Title.Contains(term) || x.ShortDescription.Contains(term));
             }
 
-            return query.OrderByDescending(x => x.PublishDate);
+            return query.OrderByDescending(x => x.PublishDate).ThenBy(x => x.Id);
         }
 
         public async Task<BaseResult<ResultNewsDto>> GetByIdAsync(Guid id)
