@@ -1,0 +1,28 @@
+@using ArchiArk.WebUI.DTOs.Enums
+@model List<ResultProjectDto>
+@{
+    ViewData["Title"] ??= "Projeler";
+    Layout = "~/Views/Shared/_UILayout.cshtml";
+}
+
+@await Component.InvokeAsync("_PageHero", new { page = BannerPage.Projects, fallbackTitle = "Projeler", fallbackImage = "/archiark-main/images/img_3.jpg" })
+
+<div class="section sec-5">
+    <div class="container">
+        <div class="row g-4">
+            @foreach (var project in Model)
+            {
+                <partial name="_ProjectCard" model="project" />
+            }
+        </div>
+    </div>
+</div>
+
+@await Component.InvokeAsync("_HomeTestimonials")
+
+<div class="section">
+    <div class="container">
+        @await Component.InvokeAsync("_AboutBlock", new { section = AboutSection.ProjectsCommitment })
+        @await Component.InvokeAsync("_ServiceCards", new { take = (int?)3 })
+    </div>
+</div>
