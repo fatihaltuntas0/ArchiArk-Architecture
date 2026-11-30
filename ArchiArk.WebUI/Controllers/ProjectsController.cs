@@ -1,3 +1,4 @@
+using ArchiArk.WebUI.DTOs.Base;
 using ArchiArk.WebUI.DTOs.ProjectDTOs;
 using ArchiArk.WebUI.Models;
 using ArchiArk.WebUI.Services.ProjectCategoryServices;
@@ -11,10 +12,22 @@ namespace ArchiArk.WebUI.Controllers
     public class ProjectsController(IProjectService projectService, IProjectCategoryServices categoryService) : Controller
     {
         [Route("projeler")]
-        public async Task<IActionResult> Index([FromQuery(Name = "kategori")] Guid? categoryId)
+        public async Task<IActionResult> Index([FromQuery(Name = "kategori")] Guid? categoryId, [FromQuery(Name = "sayfa")] int page = 1)
         {
-            // 50 is the API maximum for Take; no paging yet
-            var response = await projectService.GetFilteredAsync(new ProjectFilterDto { ProjectCategoryId = categoryId, Take = 50 });
+            page = Math.Max(page, 1);
+            var response = await projectService.GetFilteredPagedAsync(new ProjectFilterDto { ProjectCategoryId = categoryId, Page = page });
+            var paged = response.Data ?? new PagedResultDto<ResultProjectDto>();
+
+            // Page beyond the last one: go to the last page, keeping the filter
+            if (paged.TotalPages > 0 && page > paged.TotalPages)
+            {
+                var url = "/projeler";
+                var parts = new List<string>();
+                if (categoryId.HasValue) parts.Add("kategori=" + categoryId.Value);
+                if (paged.TotalPages > 1) parts.Add("sayfa=" + paged.TotalPages);
+                if (parts.Count > 0) url += "?" + string.Join("&", parts);
+                return Redirect(url);
+            }
 
             if (categoryId.HasValue)
             {
@@ -23,7 +36,7 @@ namespace ArchiArk.WebUI.Controllers
                 if (!string.IsNullOrWhiteSpace(name)) ViewData["Title"] = name;
             }
 
-            return View(response.Data ?? new List<ResultProjectDto>());
+            return View(new ProjectListViewModel { Projects = paged, CategoryId = categoryId });
         }
 
         [Route("proje/{id:guid}")]

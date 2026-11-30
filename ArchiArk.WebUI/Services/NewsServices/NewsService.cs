@@ -1,4 +1,5 @@
 using ArchiArk.WebUI.Base;
+using ArchiArk.WebUI.DTOs.Base;
 using ArchiArk.WebUI.DTOs.NewsDTOs;
 using ArchiArk.WebUI.Extensions;
 using ArchiArk.WebUI.Services.Base;
@@ -21,6 +22,21 @@ namespace ArchiArk.WebUI.Services.NewsServices
             var url = "news/published" + (query.Count > 0 ? "?" + string.Join("&", query) : "");
             var response = await client.GetAsync(url);
             return await response.ReadBodyAsync<List<ResultNewsDto>>();
+        }
+
+        // Public paged list: same filters as GetPublishedAsync plus page/pageSize
+        public async Task<BaseResult<PagedResultDto<ResultNewsDto>>> GetPublishedPagedAsync(NewsFilterDto filter)
+        {
+            var query = new List<string>();
+            if (filter.CategoryId.HasValue) query.Add($"categoryId={filter.CategoryId}");
+            if (filter.TagId.HasValue) query.Add($"tagId={filter.TagId}");
+            if (!string.IsNullOrWhiteSpace(filter.Search)) query.Add($"search={Uri.EscapeDataString(filter.Search)}");
+            if (filter.Page.HasValue) query.Add($"page={filter.Page}");
+            if (filter.PageSize.HasValue) query.Add($"pageSize={filter.PageSize}");
+
+            var url = "news/published/paged" + (query.Count > 0 ? "?" + string.Join("&", query) : "");
+            var response = await client.GetAsync(url);
+            return await response.ReadBodyAsync<PagedResultDto<ResultNewsDto>>();
         }
 
         // Public detail: 404 (failure result) when the news is missing or not published yet

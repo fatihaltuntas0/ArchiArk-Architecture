@@ -1,5 +1,5 @@
 @using ArchiArk.WebUI.DTOs.Enums
-@model List<ResultProjectDto>
+@model ProjectListViewModel
 @{
     ViewData["Title"] ??= "Projeler";
     Layout = "~/Views/Shared/_UILayout.cshtml";
@@ -10,11 +10,15 @@
 <div class="section sec-5">
     <div class="container">
         <div class="row g-4">
-            @foreach (var project in Model)
+            @foreach (var project in Model.Projects.Items)
             {
                 <partial name="_ProjectCard" model="project" />
             }
         </div>
+        @{
+            var pager = new PagerViewModel { Page = Model.Projects.Page, TotalPages = Model.Projects.TotalPages, BasePath = "/projeler", Query = new Dictionary<string, string> { ["kategori"] = Model.CategoryId?.ToString() } };
+        }
+        <partial name="_Pager" model="pager" />
     </div>
 </div>
 

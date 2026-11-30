@@ -21,12 +21,12 @@
     <div class="container">
         <div class="row">
             <div class="col-md-8">
-                @if (Model.News.Count == 0)
+                @if (Model.News.Items.Count == 0)
                 {
                     <p>Aradığınız kriterlere uygun haber bulunamadı.</p>
                 }
                 <div class="row">
-                    @foreach (var news in Model.News)
+                    @foreach (var news in Model.News.Items)
                     {
                         <div class="col-lg-6 mb-4">
                             <div class="post-entry-1 h-100">
@@ -49,6 +49,10 @@
                         </div>
                     }
                 </div>
+                @{
+                    var pager = new PagerViewModel { Page = Model.News.Page, TotalPages = Model.News.TotalPages, BasePath = "/haberler", Query = new Dictionary<string, string> { ["kategori"] = Model.CategoryId?.ToString(), ["etiket"] = Model.TagId?.ToString(), ["ara"] = Model.Search } };
+                }
+                <partial name="_Pager" model="pager" />
             </div>
             <div class="col-md-4 sidebar">
                 <partial name="_NewsSidebar" model="new NewsSidebarViewModel { Categories = Model.Categories, Search = Model.Search }" />

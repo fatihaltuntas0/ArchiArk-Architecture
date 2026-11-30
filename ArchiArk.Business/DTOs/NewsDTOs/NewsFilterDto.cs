@@ -1,4 +1,4 @@
-﻿namespace ArchiArk.Business.DTOs.NewsDTOs
+namespace ArchiArk.Business.DTOs.NewsDTOs
 {
     public class NewsFilterDto
     {
@@ -6,5 +6,7 @@
         public Guid? TagId { get; set; }
         public string? Search { get; set; }
         public int? Take { get; set; }
+        public int? Page { get; set; }
+        public int? PageSize { get; set; }
     }
 }

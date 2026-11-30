@@ -1,3 +1,4 @@
+using ArchiArk.Business.DTOs.Common;
 using ArchiArk.Business.Base;
 using ArchiArk.Business.DTOs.NewsDTOs;
 using ArchiArk.DataAccess.Repositories;
@@ -81,6 +82,46 @@ namespace ArchiArk.Business.Services.NewsServices
 
         public async Task<BaseResult<List<ResultNewsDto>>> GetPublishedAsync(NewsFilterDto filter)
         {
+            var take = Math.Clamp(filter.Take ?? 10, 1, 50);
+
+            var entities = await BuildPublishedQuery(filter)
+                .Take(take)
+                .Include(x => x.Category)
+                .Include(x => x.Tags)
+                .AsNoTracking()
+                .ToListAsync();
+
+            return BaseResult<List<ResultNewsDto>>.Success(entities.Adapt<List<ResultNewsDto>>());
+        }
+
+        public async Task<BaseResult<PagedResultDto<ResultNewsDto>>> GetPublishedPagedAsync(NewsFilterDto filter)
+        {
+            var page = Math.Max(filter.Page ?? 1, 1);
+            var pageSize = Math.Clamp(filter.PageSize ?? 6, 1, 50);
+
+            var query = BuildPublishedQuery(filter);
+            var totalCount = await query.CountAsync();
+
+            var entities = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Include(x => x.Category)
+                .Include(x => x.Tags)
+                .AsNoTracking()
+                .ToListAsync();
+
+            return BaseResult<PagedResultDto<ResultNewsDto>>.Success(new PagedResultDto<ResultNewsDto>
+            {
+                Items = entities.Adapt<List<ResultNewsDto>>(),
+                TotalCount = totalCount,
+                Page = page,
+                PageSize = pageSize
+            });
+        }
+
+        // Shared filter + ordering of the published lists (plain and paged)
+        private IQueryable<News> BuildPublishedQuery(NewsFilterDto filter)
+        {
             // Only news whose publish date has come (DateTime.Now, same clock as the audit interceptor).
             var query = newsRepository.GetQueryable().Where(x => x.PublishDate <= DateTime.Now);
 
@@ -100,17 +141,7 @@ namespace ArchiArk.Business.Services.NewsServices
                 query = query.Where(x => x.Title.Contains(term) || x.ShortDescription.Contains(term));
             }
 
-            var take = Math.Clamp(filter.Take ?? 10, 1, 50);
-
-            var entities = await query
-                .OrderByDescending(x => x.PublishDate)
-                .Take(take)
-                .Include(x => x.Category)
-                .Include(x => x.Tags)
-                .AsNoTracking()
-                .ToListAsync();
-
-            return BaseResult<List<ResultNewsDto>>.Success(entities.Adapt<List<ResultNewsDto>>());
+            return query.OrderByDescending(x => x.PublishDate);
         }
 
         public async Task<BaseResult<ResultNewsDto>> GetByIdAsync(Guid id)

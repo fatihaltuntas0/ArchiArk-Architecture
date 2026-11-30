@@ -1,3 +1,4 @@
+using ArchiArk.WebUI.DTOs.Base;
 using ArchiArk.WebUI.DTOs.CommentDTOs;
 using ArchiArk.WebUI.DTOs.NewsDTOs;
 using ArchiArk.WebUI.Exceptions;
@@ -14,20 +15,42 @@ namespace ArchiArk.WebUI.Controllers
     public class NewsController(INewsService newsService, ICommentService commentService, ICategoryService categoryService) : Controller
     {
         [Route("haberler")]
-        public async Task<IActionResult> Index(string ara, Guid? kategori, Guid? etiket)
+        public async Task<IActionResult> Index(string ara, Guid? kategori, Guid? etiket, [FromQuery(Name = "sayfa")] int page = 1)
         {
-            // 50 is the API maximum for Take; no paging yet
-            var news = await newsService.GetPublishedAsync(new NewsFilterDto { Search = ara, CategoryId = kategori, TagId = etiket, Take = 50 });
+            page = Math.Max(page, 1);
+            var news = await newsService.GetPublishedPagedAsync(new NewsFilterDto { Search = ara, CategoryId = kategori, TagId = etiket, Page = page });
+            var paged = news.Data ?? new PagedResultDto<ResultNewsDto>();
+
+            // Page beyond the last one: go to the last page, keeping the filters
+            if (paged.TotalPages > 0 && page > paged.TotalPages)
+            {
+                return Redirect(PagerUrl("/haberler", new Dictionary<string, string>
+                {
+                    ["kategori"] = kategori?.ToString(),
+                    ["etiket"] = etiket?.ToString(),
+                    ["ara"] = ara
+                }, paged.TotalPages));
+            }
+
             var categories = await categoryService.GetAllAsync();
 
             return View(new NewsListViewModel
             {
-                News = news.Data ?? new List<ResultNewsDto>(),
+                News = paged,
                 Search = ara,
                 CategoryId = kategori,
                 TagId = etiket,
                 Categories = categories.Data ?? new()
             });
+        }
+
+        // Same link format as the _Pager partial (empty values skipped, sayfa omitted for page 1)
+        private static string PagerUrl(string basePath, Dictionary<string, string> query, int page)
+        {
+            var parts = query.Where(kv => !string.IsNullOrWhiteSpace(kv.Value))
+                .Select(kv => $"{Uri.EscapeDataString(kv.Key)}={Uri.EscapeDataString(kv.Value)}").ToList();
+            if (page > 1) parts.Add($"sayfa={page}");
+            return parts.Count > 0 ? basePath + "?" + string.Join("&", parts) : basePath;
         }
 
         [Route("haber/{id:guid}")]
