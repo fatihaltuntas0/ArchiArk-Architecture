@@ -9,6 +9,7 @@ namespace ArchiArk.WebUI.Services.SiteInfoServices
         IProjectCategoryServices projectCategoryServices,
         IMemoryCache cache,
         ApiHealth health,
+        IHttpContextAccessor httpContextAccessor,
         ILogger<SiteInfoProvider> logger) : ISiteInfoProvider
     {
         private const string CacheKey = "site-info";
@@ -48,10 +49,15 @@ namespace ArchiArk.WebUI.Services.SiteInfoServices
             catch (Exception ex)
             {
                 logger.LogWarning("Site info could not be loaded from the API ({Type}: {Message}), layout falls back to empty data", ex.GetType().Name, ex.Message);
-                if (ex is HttpRequestException or TaskCanceledException)
-                    health.MarkFailed();
                 model = new SiteInfoViewModel();
                 ok = false;
+
+                // A visitor who aborted the request must not mark the API as down or blank the shared site info for everyone
+                if (ex is TaskCanceledException && httpContextAccessor.HttpContext?.RequestAborted.IsCancellationRequested == true)
+                    return model;
+
+                if (ex is HttpRequestException or TaskCanceledException)
+                    health.MarkFailed();
             }
 
             // Success is cached for 5 minutes; failure only for 30 seconds so recovery is quick.
