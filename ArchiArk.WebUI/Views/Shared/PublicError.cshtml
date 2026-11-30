@@ -1,13 +1,22 @@
 @{
-    ViewData["Title"] = ViewBag.Title as string;
+    // The public site has its own wording, independent of the admin error pages
+    var code = ViewBag.Code is int c ? c : 500;
+    var (title, message) = code switch
+    {
+        403 => ("Erişim yok", "Bu sayfaya erişim izniniz yok."),
+        404 => ("Sayfa bulunamadı", "Aradığınız sayfa bulunamadı."),
+        503 => ("Hizmet verilemiyor", "Şu anda hizmet veremiyoruz. Lütfen biraz sonra tekrar deneyin."),
+        _ => ("Bir şeyler ters gitti", "Bir şeyler ters gitti. Lütfen daha sonra tekrar deneyin.")
+    };
+    ViewData["Title"] = title;
     Layout = "~/Views/Shared/_UILayout.cshtml";
 }
 
 <div class="section">
     <div class="container text-center py-5">
-        <h1 class="display-1 fw-bold">@ViewBag.Code</h1>
-        <h2 class="mb-3">@ViewBag.Title</h2>
-        <p class="mb-4">@ViewBag.Message</p>
+        <h1 class="display-1 fw-bold">@code</h1>
+        <h2 class="mb-3">@title</h2>
+        <p class="mb-4">@message</p>
         <a href="/" class="btn btn-primary">Ana sayfaya dön</a>
     </div>
 </div>

@@ -7,7 +7,8 @@ namespace ArchiArk.WebUI.Services.SiteInfoServices
     public class SiteInfoProvider(
         IContactInfoService contactInfoService,
         IProjectCategoryServices projectCategoryServices,
-        IMemoryCache cache) : ISiteInfoProvider
+        IMemoryCache cache,
+        ILogger<SiteInfoProvider> logger) : ISiteInfoProvider
     {
         private const string CacheKey = "site-info";
 
@@ -33,8 +34,9 @@ namespace ArchiArk.WebUI.Services.SiteInfoServices
                 if (categories.IsSuccessful) model.ProjectCategories = categories.Data ?? model.ProjectCategories;
                 else ok = false;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                logger.LogWarning(ex, "Site info could not be loaded from the API, layout falls back to empty data");
                 // Network errors, timeouts (TaskCanceledException) and bad bodies (JsonException):
                 // the layout must still render, so fall back to empty members.
                 model = new SiteInfoViewModel();

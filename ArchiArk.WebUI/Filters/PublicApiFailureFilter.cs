@@ -1,0 +1,39 @@
+using ArchiArk.WebUI.Exceptions;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using System.Text.Json;
+
+namespace ArchiArk.WebUI.Filters
+{
+    // Public controllers only ([ServiceFilter]): API outages become the public error page with 503.
+    // ApiValidationException and every other exception are left alone.
+    public class PublicApiFailureFilter(ILogger<PublicApiFailureFilter> logger) : IExceptionFilter
+    {
+        public void OnException(ExceptionContext context)
+        {
+            var ex = context.Exception;
+            var isApiFailure = ex switch
+            {
+                TaskCanceledException => !context.HttpContext.RequestAborted.IsCancellationRequested,
+                HttpRequestException or JsonException or ApiUnavailableException => true,
+                _ => false
+            };
+            if (!isApiFailure) return;
+
+            logger.LogWarning(ex, "API unavailable on {Path}, showing the public error page", context.HttpContext.Request.Path);
+
+            var viewData = new ViewDataDictionary(new EmptyModelMetadataProvider(), context.ModelState);
+            viewData["Code"] = 503;
+            var view = new ViewResult
+            {
+                ViewName = "~/Views/Shared/PublicError.cshtml",
+                StatusCode = StatusCodes.Status503ServiceUnavailable,
+                ViewData = viewData
+            };
+            context.Result = view;
+            context.ExceptionHandled = true;
+        }
+    }
+}
