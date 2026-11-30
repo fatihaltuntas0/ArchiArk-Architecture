@@ -49,10 +49,10 @@ namespace ArchiArk.Business.Services.RoleServices
                 return BaseResult<object>.Fail("Role not found.", ErrorType.NotFound);
             }
 
-            // Renaming Admin would break the permission bypass, which recognizes the role by its name.
-            if(role.Name == "Admin")
+            // Admin (permission bypass) and User (self-registered visitors) are recognized by name, so they cannot be renamed.
+            if(IsSystemRole(role.Name))
             {
-                return BaseResult<object>.Fail("Admin rolü değiştirilemez.", ErrorType.Conflict);
+                return BaseResult<object>.Fail("Admin ve User sistem rolleridir, değiştirilemez.", ErrorType.Conflict);
             }
 
             // Users keep their role through the role id, so renaming is safe for existing assignments.
@@ -75,9 +75,9 @@ namespace ArchiArk.Business.Services.RoleServices
                 return BaseResult<object>.Fail("Role not found.", ErrorType.NotFound);
             }
 
-            if(role.Name == "Admin")
+            if(IsSystemRole(role.Name))
             {
-                return BaseResult<object>.Fail("Admin rolü silinemez.", ErrorType.Conflict);
+                return BaseResult<object>.Fail("Admin ve User sistem rolleridir, silinemez.", ErrorType.Conflict);
             }
 
             // Deleting a role would silently remove it from every user, so refuse while it is still assigned (same rule as categories in use).
@@ -96,6 +96,8 @@ namespace ArchiArk.Business.Services.RoleServices
 
             return BaseResult<object>.Success(new { Message = "Role Deleted." });
         }
+
+        private static bool IsSystemRole(string? name) => name is "Admin" or "User";
 
         // Identity errors have a { Code, Description } shape that the WebUI error reader does not know,
         // so they are turned into plain messages (duplicate name gets a Turkish Conflict message).

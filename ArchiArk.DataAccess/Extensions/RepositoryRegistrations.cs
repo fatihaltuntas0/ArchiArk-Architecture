@@ -22,6 +22,11 @@ namespace ArchiArk.DataAccess.Extensions
             {
                 options.User.RequireUniqueEmail = true;
                 options.Password.RequiredLength = 8;
+
+                // 5 wrong passwords lock the account for 15 minutes (UserService.LoginAsync counts the failures)
+                options.Lockout.AllowedForNewUsers = true;
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
             }).AddEntityFrameworkStores<AppDbContext>();
 
             services.Scan(options =>

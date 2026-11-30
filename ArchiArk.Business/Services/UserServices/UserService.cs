@@ -3,16 +3,23 @@ using ArchiArk.Business.DTOs.TokenDTOs;
 using ArchiArk.Business.DTOs.UserDTOs;
 using ArchiArk.Business.Services.JwtServices;
 using ArchiArk.Entity.Entities;
+using FluentValidation;
 using Mapster;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace ArchiArk.Business.Services.UserServices
 {
-    public class UserService(UserManager<AppUser> userManager, IJwtService jwtService) : IUserService
+    public class UserService(UserManager<AppUser> userManager, IJwtService jwtService, IValidator<LoginDto> loginValidator, IValidator<CreateUserDto> createUserValidator) : IUserService
     {
         public async Task<BaseResult<object>> CreateUserAsync(CreateUserDto createUserDto)
         {
+            var validationResult = await createUserValidator.ValidateAsync(createUserDto);
+            if (!validationResult.IsValid)
+            {
+                return BaseResult<object>.Fail(validationResult.Errors);
+            }
+
             var user = createUserDto.Adapt<AppUser>();
             var result = await userManager.CreateAsync(user, createUserDto.Password);
 
@@ -40,12 +47,34 @@ namespace ArchiArk.Business.Services.UserServices
 
         public async Task<BaseResult<TokenResponseDto>> LoginAsync(LoginDto loginDto)
         {
-            var user = await userManager.FindByEmailAsync(loginDto.Email);
-
-            if(user is null || !(await userManager.CheckPasswordAsync(user, loginDto.Password)))
+            var validationResult = await loginValidator.ValidateAsync(loginDto);
+            if (!validationResult.IsValid)
             {
-                return BaseResult<TokenResponseDto>.Fail("Email or Password is incorrect", ErrorType.Unauthorized);
+                return BaseResult<TokenResponseDto>.Fail(validationResult.Errors);
             }
+
+            // Unknown email and wrong password give the same message (no user enumeration).
+            const string invalidLogin = "E-posta veya şifre hatalı.";
+
+            var user = await userManager.FindByEmailAsync(loginDto.Email);
+            if(user is null)
+            {
+                return BaseResult<TokenResponseDto>.Fail(invalidLogin, ErrorType.Unauthorized);
+            }
+
+            // A locked account is refused even with the right password, so the lockout cannot be bypassed by guessing on.
+            if(await userManager.IsLockedOutAsync(user))
+            {
+                return BaseResult<TokenResponseDto>.Fail("Çok fazla hatalı deneme yapıldı. Lütfen bir süre sonra tekrar deneyin.", ErrorType.Unauthorized);
+            }
+
+            if(!await userManager.CheckPasswordAsync(user, loginDto.Password))
+            {
+                await userManager.AccessFailedAsync(user);
+                return BaseResult<TokenResponseDto>.Fail(invalidLogin, ErrorType.Unauthorized);
+            }
+
+            await userManager.ResetAccessFailedCountAsync(user);
 
             var tokenResponse = await jwtService.GenerateTokenAsync(user);
 

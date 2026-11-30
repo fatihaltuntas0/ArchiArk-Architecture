@@ -9,6 +9,8 @@ namespace ArchiArk.Business.Services.RolePermissionServices
     public class RolePermissionService(RoleManager<AppRole> roleManager) : IRolePermissionService
     {
         private const string AdminRole = "Admin";
+        // Visitor accounts must never reach the panel, so this role cannot be given permissions.
+        private const string UserRole = "User";
 
         public async Task<BaseResult<RolePermissionsDto>> GetAsync(Guid roleId)
         {
@@ -23,6 +25,7 @@ namespace ArchiArk.Business.Services.RolePermissionServices
                 RoleId = role.Id,
                 RoleName = role.Name ?? string.Empty,
                 IsAdmin = role.Name == AdminRole,
+                IsLocked = role.Name is AdminRole or UserRole,
                 Permissions = claims.Where(c => c.Type == PermissionCatalog.RoleClaimType).Select(c => c.Value).ToList()
             });
         }
@@ -36,6 +39,9 @@ namespace ArchiArk.Business.Services.RolePermissionServices
             // Admin bypasses every check; editing it could only lock someone out.
             if (role.Name == AdminRole)
                 return BaseResult<object>.Fail("Admin rolünün izinleri değiştirilemez.", ErrorType.Conflict);
+
+            if (role.Name == UserRole)
+                return BaseResult<object>.Fail("User rolüne panel izni verilemez.", ErrorType.Conflict);
 
             var requested = (dto.Permissions ?? []).Distinct().ToList();
             var unknown = requested.Where(p => !PermissionCatalog.IsValid(p)).ToList();

@@ -11,6 +11,8 @@ namespace ArchiArk.Business.Seed
     {
         private const string AdminRole = "Admin";
         private const string EditorRole = "Editor";
+        // Role of self-registered site visitors: it never gets panel permissions.
+        private const string UserRole = "User";
 
         public static async Task SeedAdminAsync(this IServiceProvider services)
         {
@@ -29,7 +31,7 @@ namespace ArchiArk.Business.Seed
             var userManager = provider.GetRequiredService<UserManager<AppUser>>();
 
             // Editor is seeded too so it can be assigned from the admin panel right away.
-            foreach (var roleName in new[] { AdminRole, EditorRole })
+            foreach (var roleName in new[] { AdminRole, EditorRole, UserRole })
             {
                 if (!await roleManager.RoleExistsAsync(roleName))
                 {
