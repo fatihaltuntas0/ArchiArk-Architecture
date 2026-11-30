@@ -1,0 +1,54 @@
+@model List<ResultServiceDto>
+@*
+    Home Services (accordion; first item open)
+*@
+
+@if (Model.Count > 0)
+{
+    <div class="sec-3 section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3">
+                    <h2 class="heading">Hizmetlerimiz</h2>
+                    <p>Fikirden uygulamaya kadar her aşamada yanınızdayız. Mimari tasarımdan iç mekân çözümlerine, mühendislik planlamasından peyzaja kadar ihtiyacınız olan hizmetleri tek çatı altında sunuyoruz.</p>
+                </div>
+
+                <div class="col-lg-6 ms-auto">
+                    <div class="accordion accordion-flush accordion-1" id="servicesAccordion">
+                        @for (var i = 0; i < Model.Count; i++)
+                        {
+                            var service = Model[i];
+                            var hasImage = !string.IsNullOrWhiteSpace(service.ImageUrl);
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="service-heading-@i">
+                                    <button class="accordion-button @(i == 0 ? "" : "collapsed")" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#service-collapse-@i"
+                                            aria-expanded="@(i == 0 ? "true" : "false")" aria-controls="service-collapse-@i">
+                                        @service.Title
+                                    </button>
+                                </h2>
+                                <div id="service-collapse-@i" class="accordion-collapse collapse @(i == 0 ? "show" : "")"
+                                     aria-labelledby="service-heading-@i" data-bs-parent="#servicesAccordion">
+                                    <div class="accordion-body">
+                                        <div class="row justify-content-between">
+                                            @if (hasImage)
+                                            {
+                                                <div class="col-md-4">
+                                                    <img src="@service.ImageUrl" alt="@service.Title" class="img-fluid">
+                                                </div>
+                                            }
+                                            <div class="@(hasImage ? "col-md-8" : "col-md-12")">
+                                                <p>@service.Description</p>
+                                                <a href="#" class="more-2">Daha fazla <span class="icon-arrow_forward"></span></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,37 @@
+@model List<ResultProjectDto>
+@*
+    Home Projects
+*@
+
+@if (Model.Count > 0)
+{
+    <div class="section sec-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6">
+                    <h2 class="heading">Projeler</h2>
+                </div>
+                <div class="col-lg-4">
+                    <p>Konuttan ticari yapılara, farklı ölçeklerde tamamladığımız çalışmalardan bir seçki. Her proje, ihtiyaca ve mekâna özel bir yaklaşımla ele alındı.</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                @foreach (var project in Model)
+                {
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4">
+                        <div class="single-portfolio">
+                            <a href="#">
+                                <img src="@project.ImageUrl" alt="@project.Title" class="img-fluid">
+                                <div class="contents">
+                                    <h3>@project.Title</h3>
+                                    <div class="cat">@project.ProjectCategoryName</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}

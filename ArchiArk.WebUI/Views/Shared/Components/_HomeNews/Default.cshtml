@@ -1,0 +1,48 @@
+@model List<ResultNewsDto>
+@using System.Globalization
+@*
+    Home News (latest published)
+*@
+
+@if (Model.Count > 0)
+{
+    var tr = new CultureInfo("tr-TR");
+    <div class="section sec-news">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6">
+                    <h2 class="heading">Haberler</h2>
+                </div>
+                <div class="col-lg-6">
+                    <p>Ofisimizden son gelişmeler, tamamlanan projeler ve mimari dünyasından güncel notlar.</p>
+                </div>
+            </div>
+
+            <div class="row">
+                @foreach (var news in Model)
+                {
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="post-entry-1 h-100">
+                            <a href="#">
+                                <img src="@news.ImageUrl" alt="@news.Title" class="img-fluid">
+                            </a>
+                            <div class="post-entry-1-contents">
+                                <span class="meta d-inline-block mb-0">
+                                    @news.PublishDate.ToString("d MMMM yyyy", tr)
+                                    @if (!string.IsNullOrWhiteSpace(news.AuthorName))
+                                    {
+                                        <span class="mx-2">&middot;</span> @news.AuthorName
+                                    }
+                                </span>
+                                <h2 class="mb-3"><a href="#">@news.Title</a></h2>
+
+                                <p>@news.ShortDescription</p>
+                                <p><a href="#">Devamını oku</a></p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}

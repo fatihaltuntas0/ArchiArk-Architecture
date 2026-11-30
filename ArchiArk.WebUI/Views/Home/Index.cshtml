@@ -1,8 +1,19 @@
-﻿
-@{
-    ViewData["Title"] = "Index";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+﻿@{
+    ViewData["Title"] = "Anasayfa";
+    Layout = "~/Views/Shared/_UILayout.cshtml";
 }
 
-<h1>Index</h1>
+@await Component.InvokeAsync("_HomeBanner")
+
+@await Component.InvokeAsync("_HomeAboutUs")
+
+@await Component.InvokeAsync("_HomeServices")
+
+
+@await Component.InvokeAsync("_HomeProjects")
+
+@await Component.InvokeAsync("_HomeTestimonials")
+
+
+@await Component.InvokeAsync("_HomeNews")
 
