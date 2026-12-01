@@ -2,6 +2,8 @@ using ArchiArk.WebUI.Extensions;
 using ArchiArk.WebUI.Filters;
 using ArchiArk.WebUI.Security;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Authorization;
 
@@ -14,6 +16,25 @@ builder.Services.AddHttpClientServices(builder.Configuration);
 builder.Services.AddServiceRegistrationsExt(builder.Configuration);
 
 builder.Services.AddHttpContextAccessor();
+
+// Behind the reverse proxy (Caddy) the app sees plain HTTP from the proxy: trust X-Forwarded-For/Proto so redirects and cookies
+// use https. Caddy keeps the original Host header, so X-Forwarded-Host is deliberately not trusted (AllowedHosts does not check it). Known networks/proxies are cleared on purpose: only the proxy can reach the container.
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+
+// In a container the auth cookie and antiforgery keys must survive restarts: keep the Data Protection keys on a mounted volume.
+// Not configured in local development (the default per-user key ring is used).
+var keysPath = builder.Configuration["DataProtection:KeysPath"];
+if (!string.IsNullOrWhiteSpace(keysPath))
+{
+    builder.Services.AddDataProtection()
+        .SetApplicationName("ArchiArk.WebUI")
+        .PersistKeysToFileSystem(new DirectoryInfo(keysPath));
+}
 
 builder.Services.AddAuthentication(AuthSchemes.Smart)
     .AddPolicyScheme(AuthSchemes.Smart, null, options =>
@@ -60,6 +81,9 @@ builder.Services.AddControllersWithViews(options =>
 
 var app = builder.Build();
 
+// Must run first so every later middleware sees the original scheme and host
+app.UseForwardedHeaders();
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -68,7 +92,11 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+// TLS and the 80 -> 443 redirect belong to the reverse proxy in production
+if (app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 // Body-less responses such as 400/404 are re-executed to the template's error page
 app.UseStatusCodePagesWithReExecute("/Admin/Error/{0}");
 app.UseRouting();
