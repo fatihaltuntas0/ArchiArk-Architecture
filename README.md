@@ -36,9 +36,10 @@ Kurs; EF Core veri katmanını iş mantığından ayırmayı, .NET'te API ve MVC
 - Result Pattern, DTO ayrımı, FluentValidation, Mapster, Scrutor ile otomatik DI kaydı
 - ASP.NET Core Identity, JWT ve cookie ile kimlik doğrulama, rol yönetimi, yönetim paneli girişi
 - API controller'ları ve MVC yönetim paneli (14 varlık için CRUD), görsel yükleme (S3)
+- Genel sayfaların **ViewComponent** ile bileşenlere ayrılması
 
 **⭐ Kursta olmayıp kendi eklediklerim**
-- **Genel site:** kendi HTML şablonumla ana sayfa, hakkımızda, hizmetler, projeler, haberler, iletişim; ViewComponent tabanlı bölümler, filtreleme, sayfalama
+- **Genel site:** kendi HTML şablonumla ana sayfa, hakkımızda, hizmetler, projeler, haberler, iletişim; filtreleme, sayfalama, SEO dostu adresler
 - **İnce taneli izin sistemi:** panelden düzenlenebilir rol × izin matrisi, controller adı + HTTP metodundan izin türetme, salt-okunur Demo rolü
 - **Ziyaretçi hesapları:** ayrı Admin/Site cookie şemaları, yalnızca giriş yapmış ziyaretçilerin yorum yazması, yönetici yanıtı, okunmamış mesaj/yorum sayaçları
 - **Dayanıklılık:** API kapalıyken sitenin bölüm bazlı yedek görünümlerle ayakta kalması, zaman aşımı ve hızlı başarısızlık
@@ -246,7 +247,7 @@ Silme işlemi POST'tur ve bir onay penceresiyle yapılır; başarı/hata mesajla
 </details>
 
 <details>
-<summary><b>Genel site ve ViewComponent yaklaşımı</b> (Ekstra)</summary>
+<summary><b>Genel site ve ViewComponent yaklaşımı</b> (Kurs: ViewComponent yaklaşımı · Ekstra: site, önbellek, filtreleme)</summary>
 
 - Sayfalar **ViewComponent**'lerle bileşenlere ayrılmıştır (banner, hakkımızda, hizmetler, projeler, referanslar, haberler, navbar, footer ...). Her bileşen kendi verisini yükler; veri yoksa bölüm kendini gizler.
 - Navbar ve footer verisi (iletişim bilgisi, proje kategorileri) tek bir `SiteInfoProvider` üzerinden yüklenir ve **5 dakika önbelleğe** alınır.
