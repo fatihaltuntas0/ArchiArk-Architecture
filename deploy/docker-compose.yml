@@ -1,0 +1,67 @@
+# ArchiArk production stack. Lives on the server in ~/apps/archiark/ next to a filled .env (see .env.example).
+# Rules of this server: no app container publishes a port (Docker bypasses ufw); only Caddy is reachable from outside.
+name: archiark
+
+# Shared hardening: restart policy, no privilege escalation, no Linux capabilities (the apps run as non-root on port 8080),
+# and capped container logs (the default json-file driver never rotates).
+x-service-defaults: &service-defaults
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  archiark-api:
+    <<: *service-defaults
+    image: ghcr.io/fatihaltuntas0/archiark-api:${IMAGE_TAG:-latest}
+    # Private network with the WebUI + the database network. NOT on `web`: the API has no public host.
+    networks:
+      - archiark_internal
+      - db
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      TZ: Europe/Istanbul
+      ConnectionStrings__SqlConnection: "Server=mssql,1433;Database=ArchiArk;User Id=archiark_app;Password=${DB_PASSWORD:?DB_PASSWORD is required};TrustServerCertificate=True"
+      JwtTokenOptions__Issuer: ${JWT_ISSUER:?JWT_ISSUER is required}
+      JwtTokenOptions__Audience: ${JWT_AUDIENCE:?JWT_AUDIENCE is required}
+      JwtTokenOptions__Key: ${JWT_KEY:?JWT_KEY is required}
+      JwtTokenOptions__ExpireInMinutes: ${JWT_EXPIRE_MINUTES:?JWT_EXPIRE_MINUTES is required}
+      AWS__AccessKey: ${AWS_ACCESS_KEY:?AWS_ACCESS_KEY is required}
+      AWS__SecretKey: ${AWS_SECRET_KEY:?AWS_SECRET_KEY is required}
+      AWS__Region: ${AWS_REGION:?AWS_REGION is required}
+      AWS__BucketName: ${AWS_BUCKET:?AWS_BUCKET is required}
+
+  archiark-web:
+    <<: *service-defaults
+    image: ghcr.io/fatihaltuntas0/archiark-web:${IMAGE_TAG:-latest}
+    depends_on:
+      - archiark-api
+    # `web` is where Caddy finds it (reverse_proxy archiark-web:8080); `archiark_internal` is how it reaches the API.
+    networks:
+      - web
+      - archiark_internal
+    volumes:
+      - archiark-keys:/keys
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      TZ: Europe/Istanbul
+      ApiOptions__BaseUrl: http://archiark-api:8080/api/
+      AllowedHosts: archiark.fatihaltuntas.com
+      DataProtection__KeysPath: /keys
+
+volumes:
+  archiark-keys:
+
+networks:
+  web:
+    external: true
+  db:
+    external: true
+  archiark_internal:
+    name: archiark_internal

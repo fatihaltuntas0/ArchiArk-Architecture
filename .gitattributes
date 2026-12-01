@@ -1,1 +1,5 @@
 graphify-out/graph.json merge=graphify
+
+# Everything in deploy/ is sent to a Linux server with scp (working copy) and sourced by bash: always LF
+*.sh text eol=lf
+deploy/** text eol=lf
