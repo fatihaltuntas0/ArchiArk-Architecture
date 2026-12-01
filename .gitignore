@@ -510,3 +510,6 @@ ArchiArk.WebUI/wwwroot/tabler-template/preview/
 
 # graphify
 graphify-out/
+
+# Server deployment files (compose, scripts, runbook with server details): kept local, copied to the server with scp
+/deploy/
