@@ -58,3 +58,33 @@ jobs:
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+
+  deploy:
+    needs: build
+    # Only real pushes to main deploy; a manual run from another branch only builds
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Run the server's deploy.sh over the restricted SSH key
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          trap 'rm -f key known_hosts' EXIT
+          # Secrets set from Windows PowerShell carry CRLF line endings; ssh needs plain LF
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > known_hosts
+          # The key is locked in authorized_keys to one forced command (deploy.sh): no shell, no arguments are honoured.
+          # The host key is pinned (StrictHostKeyChecking=yes) so a man-in-the-middle cannot receive the deploy.
+          ssh -i key \
+            -o UserKnownHostsFile=known_hosts \
+            -o StrictHostKeyChecking=yes \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST"
