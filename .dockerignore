@@ -1,0 +1,21 @@
+# Build context filter. The demo files mirror .gitignore so a local build equals a CI build (CI has a clean clone).
+**/bin
+**/obj
+.git
+.github
+.vs
+.agents
+.claude
+docs
+graphify-out
+deploy
+**/*.user
+**/.env
+**/appsettings.Development.json
+**/Properties/launchSettings.json
+**/Properties/serviceDependencies*.json
+**/wwwroot/tabler-template/pages
+**/wwwroot/tabler-template/preview
+**/wwwroot/archiark-main/*.html
+**/wwwroot/archiark-main/scss
+**/wwwroot/archiark-main/prepros-*.config
