@@ -6,6 +6,14 @@ Bir mimarlık ofisi için geliştirilmiş, **katmanlı mimariye** sahip tam yı�
 
 > **Not:** Bu proje bir pratik projesidir. Erhan Gündüz'ün Udemy'deki [.NET 9 API & MVC N-Layered Best Practices Mimari Geliştirme](https://www.udemy.com/course/net-9-api-mvc-n-layered-best-practices-mimari-gelistirme/) kursunu takip ederek geliştirdim. Kursun mimari omurgasını (katmanlar, repository/Unit of Work, Result Pattern, doğrulama, kimlik doğrulama vb.) uyguladım; kursun şablonu yerine **kendi HTML şablonumu** kullandım ve kursun kapsamı dışında **kendi eklediğim** pek çok özellik var. Hangisinin nereden geldiği [aşağıda](#kurs-ve-kapsam) ayrıca belirtilmiştir.
 
+### 🎬 Tanıtım videosu (60 sn)
+
+Canlı sitenin ve yönetim panelinin kullanım turu. Videoyu oynatmak için görsele tıklayın.
+
+[![ArchiArk kullanım turu](assets/demo/tour.jpg)](assets/demo/tour.mp4)
+
+<sub>Müzik: Sascha Ende, [ende.app](https://ende.app/en) (CC BY 4.0)</sub>
+
 <!-- Görsel: Ana sayfa ekran görüntüsü. Örnek: ![Ana sayfa](assets/screenshots/home.png) -->
 
 <!-- Görsel: Admin paneli (dashboard) ekran görüntüsü. Örnek: ![Admin paneli](assets/screenshots/admin-dashboard.png) -->
@@ -65,6 +73,16 @@ Aşağıdaki tablolarda ve bölümlerde bu ayrım **Kurs** / **Ekstra** etiketle
 - **Rol bazlı, panelden düzenlenebilir izin matrisi** (modül × Görüntüle/Oluştur/Düzenle/Sil)
 - Okunmamış mesaj/yorum sayaçları, yorumlara yönetici yanıtı, görsel yükleme (S3), zengin metin editörü
 - Salt-okunur **Demo** rolü: ziyaretçilerin paneli güvenle gezebilmesi için
+
+### Yönetim panelini deneyin
+
+Panele salt-okunur **Demo** hesabıyla girebilirsiniz. Bu hesap yalnızca görüntüleme yapabilir: kullanıcıları, rolleri, yorumları ve mesajları göremez, hiçbir kaydı değiştiremez ve parolasını değiştiremez.
+
+| | |
+|---|---|
+| Panel | <https://archiark.fatihaltuntas.com/Admin> |
+| E-posta | `<DEMO_EPOSTA>` |
+| Parola | `<DEMO_PAROLA>` |
 
 <!-- Görsel: İzin matrisi sayfası. Örnek: ![İzin matrisi](assets/screenshots/permissions.png) -->
 
