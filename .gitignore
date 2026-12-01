@@ -6,8 +6,10 @@
 # dotenv files
 .env
 
-# web ui template
-archiark-main/
+# web ui template: only the runtime assets are tracked (needed by CI image builds); demo pages, scss and tool config are not
+ArchiArk.WebUI/wwwroot/archiark-main/*.html
+ArchiArk.WebUI/wwwroot/archiark-main/scss/
+ArchiArk.WebUI/wwwroot/archiark-main/prepros-*.config
 
 # Claude md file
 CLAUDE.md
@@ -502,8 +504,9 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# Tabler admin template (reference files, not applied yet)
-tabler-template/
+# Tabler admin template: only dist is tracked (needed at runtime); demo pages and previews are local reference only
+ArchiArk.WebUI/wwwroot/tabler-template/pages/
+ArchiArk.WebUI/wwwroot/tabler-template/preview/
 
 # graphify
 graphify-out/
