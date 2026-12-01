@@ -7,6 +7,7 @@ namespace ArchiArk.Business.Services.UserServices
     public interface IUserService
     {
         Task<BaseResult<object>> CreateUserAsync(CreateUserDto createUserDto);
+        Task<BaseResult<object>> RegisterVisitorAsync(RegisterVisitorDto registerVisitorDto);
         Task<BaseResult<TokenResponseDto>> LoginAsync(LoginDto loginDto);
 
         Task<BaseResult<List<ResultUserDto>>> GetAllUsersAsync();

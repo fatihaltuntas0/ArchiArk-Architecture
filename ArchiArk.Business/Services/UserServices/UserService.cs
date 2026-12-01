@@ -10,8 +10,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ArchiArk.Business.Services.UserServices
 {
-    public class UserService(UserManager<AppUser> userManager, IJwtService jwtService, IValidator<LoginDto> loginValidator, IValidator<CreateUserDto> createUserValidator) : IUserService
+    public class UserService(UserManager<AppUser> userManager, IJwtService jwtService, IValidator<LoginDto> loginValidator, IValidator<CreateUserDto> createUserValidator, IValidator<RegisterVisitorDto> registerVisitorValidator) : IUserService
     {
+        private const string VisitorRole = "User";
+
         public async Task<BaseResult<object>> CreateUserAsync(CreateUserDto createUserDto)
         {
             var validationResult = await createUserValidator.ValidateAsync(createUserDto);
@@ -29,6 +31,50 @@ namespace ArchiArk.Business.Services.UserServices
             }
 
             return BaseResult<object>.Success(new { Message = "User Created." });
+        }
+
+        public async Task<BaseResult<object>> RegisterVisitorAsync(RegisterVisitorDto registerVisitorDto)
+        {
+            var validationResult = await registerVisitorValidator.ValidateAsync(registerVisitorDto);
+            if (!validationResult.IsValid)
+            {
+                return BaseResult<object>.Fail(validationResult.Errors);
+            }
+
+            // The email doubles as the user name; the role is fixed, so a crafted body cannot pick one.
+            var user = new AppUser
+            {
+                FirstName = registerVisitorDto.FirstName.Trim(),
+                LastName = registerVisitorDto.LastName.Trim(),
+                Email = registerVisitorDto.Email.Trim(),
+                UserName = registerVisitorDto.Email.Trim()
+            };
+
+            var createResult = await userManager.CreateAsync(user, registerVisitorDto.Password);
+            if (!createResult.Succeeded)
+            {
+                // Identity codes are flattened into one readable message (the WebUI error reader only knows ErrorMessage).
+                var duplicate = createResult.Errors.Any(e => e.Code is "DuplicateEmail" or "DuplicateUserName");
+                // Visitors have no user name field (the email is the user name), so such errors are about the email
+                var invalidEmail = createResult.Errors.Any(e => e.Code is "InvalidUserName" or "InvalidEmail");
+                var message = duplicate
+                    ? "Bu e-posta ile kayıtlı bir hesap zaten var."
+                    : invalidEmail
+                        ? "Geçerli bir e-posta adresi girin."
+                        : string.Join(" ", createResult.Errors.Select(e => e.Description));
+
+                return BaseResult<object>.Fail(message, duplicate ? ErrorType.Conflict : ErrorType.Validation);
+            }
+
+            var roleResult = await userManager.AddToRoleAsync(user, VisitorRole);
+            if (!roleResult.Succeeded)
+            {
+                // Never leave an account without its role behind
+                await userManager.DeleteAsync(user);
+                return BaseResult<object>.Fail("Kayıt tamamlanamadı. Lütfen daha sonra tekrar deneyin.");
+            }
+
+            return BaseResult<object>.Success(new { Message = "Visitor registered." });
         }
 
         public async Task<BaseResult<List<ResultUserDto>>> GetAllUsersAsync()

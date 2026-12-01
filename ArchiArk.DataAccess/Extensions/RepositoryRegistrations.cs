@@ -1,4 +1,5 @@
-﻿using ArchiArk.DataAccess.Interceptors;
+﻿using ArchiArk.DataAccess.Localization;
+using ArchiArk.DataAccess.Interceptors;
 using ArchiArk.DataAccess.Repositories;
 using ArchiArk.DataAccess.UOW;
 using ArchiArk.Entity.Entities;
@@ -27,7 +28,9 @@ namespace ArchiArk.DataAccess.Extensions
                 options.Lockout.AllowedForNewUsers = true;
                 options.Lockout.MaxFailedAccessAttempts = 5;
                 options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
-            }).AddEntityFrameworkStores<AppDbContext>();
+            })
+            .AddErrorDescriber<TurkishIdentityErrorDescriber>()
+            .AddEntityFrameworkStores<AppDbContext>();
 
             services.Scan(options =>
                 options

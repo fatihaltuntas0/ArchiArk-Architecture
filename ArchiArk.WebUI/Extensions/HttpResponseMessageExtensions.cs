@@ -10,6 +10,11 @@ namespace ArchiArk.WebUI.Extensions
             if (response.StatusCode == System.Net.HttpStatusCode.Forbidden)
                 throw new ApiValidationException([new Error { ErrorMessage = "Bu işlem için yetkiniz yok." }]);
 
+            // The API rejected the token (empty body). TokenHandler has already ended the session and set the login redirect,
+            // so this must not be read as JSON (that used to surface as a 503 "service unavailable" page).
+            if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+                throw new ApiValidationException([new Error { ErrorMessage = "Oturumunuz sona erdi. Lütfen yeniden giriş yapın." }]);
+
             ThrowIfServerError(response);
 
             var result = await response.Content.ReadFromJsonAsync<BaseResult<object>>();

@@ -31,6 +31,13 @@ namespace ArchiArk.WebUI.Services.UserServices
             return await response.ReadBodyAsync<List<AssignRoleDto>>();
         }
 
+        // Throws ApiValidationException when the API refuses (validation, duplicate email)
+        public async Task RegisterVisitorAsync(RegisterVisitorDto dto)
+        {
+            var response = await client.PostAsJsonAsync("users/register-visitor", dto);
+            await response.ReadResultAsync();
+        }
+
         public async Task<BaseResult<TokenResponseDto>> LoginAsync(LoginDto loginDto, LoginTarget target)
         {
             var response = await client.PostAsJsonAsync("users/login", loginDto);

@@ -11,5 +11,6 @@ namespace ArchiArk.WebUI.Services.UserServices
         Task<BaseResult<List<AssignRoleDto>>> GetUserForRoleAssign(Guid id);
         Task<BaseResult<object>> AssignRoleAsync(List<AssignRoleDto> assignRoleDtos);
         Task<BaseResult<TokenResponseDto>> LoginAsync(LoginDto loginDto, LoginTarget target);
+        Task RegisterVisitorAsync(RegisterVisitorDto dto);
     }
 }

@@ -36,6 +36,19 @@
                 <li class="@(Active("/haber") ? "active" : "")"><a href="/haberler">Haberler</a></li>
                 <li class="@(Active("/hakkimizda") ? "active" : "")"><a href="/hakkimizda">Hakkımızda</a></li>
                 <li class="@(Active("/iletisim") ? "active" : "")"><a href="/iletisim">İletişim</a></li>
+                @if (Context.User.Identity?.IsAuthenticated == true)
+                {
+                    <li>
+                        @* A direct-child link keeps the menu styling in both the desktop and the (white) mobile menu; it submits the POST form *@
+                        <a href="#" onclick="document.getElementById('site-logout').submit(); return false;">@(Context.User.FindFirst("fullName")?.Value ?? "Hesabım") &middot; Çıkış</a>
+                        <form id="site-logout" asp-controller="Account" asp-action="Logout" method="post" class="d-none"></form>
+                    </li>
+                }
+                else
+                {
+                    <li class="@(Active("/hesap/giris") ? "active" : "")"><a href="/hesap/giris">Giriş Yap</a></li>
+                    <li class="@(Active("/hesap/kayit") ? "active" : "")"><a href="/hesap/kayit">Kayıt Ol</a></li>
+                }
             </ul>
 
             <a href="#" class="burger ml-auto float-end site-menu-toggle light js-menu-toggle d-inline-block d-lg-none" data-toggle="collapse" data-target="#main-navbar">

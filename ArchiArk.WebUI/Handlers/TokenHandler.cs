@@ -24,7 +24,20 @@ namespace ArchiArk.WebUI.Handlers
                 var context = httpContextAccessor.HttpContext!;
                 var scheme = AuthSchemes.ForPath(context.Request.Path);
                 await context.SignOutAsync(scheme);
-                context.Response.Redirect(scheme == AuthSchemes.Admin ? "/Admin/Auth/Login" : "/Hesap/Giris");
+                if (scheme == AuthSchemes.Admin)
+                {
+                    context.Response.Redirect("/Admin/Auth/Login");
+                }
+                else
+                {
+                    // Visitors come back to the page they were on (a POST has no page of its own, so the Referer is used)
+                    var back = context.Request.Method == HttpMethods.Get
+                        ? context.Request.Path + context.Request.QueryString
+                        : Uri.TryCreate(context.Request.Headers.Referer.ToString(), UriKind.Absolute, out var referer) && referer.Host == context.Request.Host.Host
+                            ? referer.PathAndQuery
+                            : "/";
+                    context.Response.Redirect("/hesap/giris?returnUrl=" + Uri.EscapeDataString(back));
+                }
             }
 
             return response;
