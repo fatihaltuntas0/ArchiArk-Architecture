@@ -2,11 +2,9 @@ namespace ArchiArk.Business.DTOs.CommentDTOs
 {
     public class CreateCommentDto
     {
-        public string Name { get; set; } = string.Empty;
-        public string Email { get; set; } = string.Empty;
+        // Name and email are NOT part of the body: the API takes them from the logged-in user's token
         public string Message { get; set; } = string.Empty;
         public Guid NewsId { get; set; }
         public Guid? ParentCommentId { get; set; }
-        public string? Website { get; set; }
     }
 }

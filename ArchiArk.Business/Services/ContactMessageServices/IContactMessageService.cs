@@ -10,5 +10,7 @@ namespace ArchiArk.Business.Services.ContactMessageServices
         Task<BaseResult<object>> CreateAsync(CreateContactMessageDto createContactMessageDto);
         Task<BaseResult<object>> UpdateAsync(UpdateContactMessageDto updateContactMessageDto);
         Task<BaseResult<object>> DeleteAsync(Guid id);
+        Task<BaseResult<int>> GetUnreadCountAsync();
+        Task<BaseResult<object>> MarkReadAsync(Guid id);
     }
 }

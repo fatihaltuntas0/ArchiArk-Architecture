@@ -22,6 +22,9 @@ namespace ArchiArk.WebUI.Areas.Admin.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
+            // Opening a message marks it read (the sidebar counter drops); failures are ignored
+            await service.MarkReadAsync(id);
+
             return View(response.Data);
         }
     }

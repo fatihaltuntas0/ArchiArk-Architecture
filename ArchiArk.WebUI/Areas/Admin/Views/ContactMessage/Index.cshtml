@@ -42,7 +42,8 @@
                       <span class="avatar avatar-sm">@(string.IsNullOrWhiteSpace(item.Name) ? "?" : item.Name.Trim()[0].ToString().ToUpper())</span>
                     </div>
                     <div class="col-3 col-lg-2 text-truncate">
-                      <a asp-action="Details" asp-route-id="@item.Id" class="text-body">@item.Name</a>
+                      <a asp-action="Details" asp-route-id="@item.Id" class="text-body @(item.IsRead ? "" : "fw-bold")">@item.Name</a>
+                      @if (!item.IsRead){<span class="badge bg-red text-red-fg ms-1">Yeni</span>}
                     </div>
                     <div class="col text-truncate">
                       <a asp-action="Details" asp-route-id="@item.Id" class="text-body">@item.Subject</a>

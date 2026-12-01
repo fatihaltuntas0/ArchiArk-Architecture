@@ -5,6 +5,7 @@ using ArchiArk.DataAccess.UOW;
 using ArchiArk.Entity.Entities;
 using FluentValidation;
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 
 namespace ArchiArk.Business.Services.ContactMessageServices
 {
@@ -43,6 +44,30 @@ namespace ArchiArk.Business.Services.ContactMessageServices
             var result = await unitOfWork.SaveChangesAsync();
 
             return result ? BaseResult<object>.Success() : BaseResult<object>.Fail("Delete failed.");
+        }
+
+        public async Task<BaseResult<int>> GetUnreadCountAsync()
+        {
+            var count = await contactMessageRepository.GetQueryable().CountAsync(x => !x.IsRead);
+            return BaseResult<int>.Success(count);
+        }
+
+        // Idempotent: marking an already read message succeeds without a write
+        public async Task<BaseResult<object>> MarkReadAsync(Guid id)
+        {
+            var contactMessage = await contactMessageRepository.GetByIdAsync(id);
+            if (contactMessage is null)
+            {
+                return BaseResult<object>.Fail("Contact message not found.", ErrorType.NotFound);
+            }
+
+            if (contactMessage.IsRead) return BaseResult<object>.Success();
+
+            contactMessage.IsRead = true;
+            contactMessageRepository.Update(contactMessage);
+            var result = await unitOfWork.SaveChangesAsync();
+
+            return result ? BaseResult<object>.Success() : BaseResult<object>.Fail("Update failed.");
         }
 
         public async Task<BaseResult<List<ResultContactMessageDto>>> GetAllAsync()

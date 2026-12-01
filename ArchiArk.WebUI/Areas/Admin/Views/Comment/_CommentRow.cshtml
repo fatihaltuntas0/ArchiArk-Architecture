@@ -10,7 +10,7 @@
       <span class="avatar avatar-sm">@(string.IsNullOrWhiteSpace(Model.Comment.Name) ? "?" : Model.Comment.Name.Trim()[0].ToString().ToUpper())</span>
     </div>
     <div class="col-3 col-lg-2 text-truncate">
-      <div>@Model.Comment.Name</div>
+      <div>@Model.Comment.Name@if (Model.Comment.IsFromAdmin){<span class="badge bg-blue-lt ms-1">Yönetici</span>}@if (!Model.Comment.IsRead){<span class="badge bg-red text-red-fg ms-1">Yeni</span>}</div>
       <div class="text-secondary text-truncate">@Model.Comment.Email</div>
     </div>
     <div class="col text-truncate">
@@ -21,9 +21,9 @@
     </div>
     <div class="col-auto d-none d-md-block">
       <div class="list-group-item-actions d-flex gap-2">
-        @if (User.Can("Comments.Edit"))
+        @if (!Model.IsReply && User.Can("Comments.Create"))
         {
-        <a asp-action="Edit" asp-route-id="@Model.Comment.Id" class="text-secondary" aria-label="Düzenle">@Html.Icon("pencil", "icon")</a>
+        <a asp-action="Reply" asp-route-parentId="@Model.Comment.Id" class="text-secondary" aria-label="Yanıtla">@Html.Icon("reply", "icon")</a>
         }
         @if (User.Can("Comments.Delete"))
         {

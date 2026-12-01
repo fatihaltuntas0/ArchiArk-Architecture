@@ -14,6 +14,12 @@
         <div class="text-secondary mt-1">@Model.Count yorum · Yanıtlar, bağlı oldukları yorumun altında girintili gösterilir.</div>
       </div>
       <div class="col-auto ms-auto d-print-none">
+        @if (Model.Any(c => !c.IsRead || c.Replies.Any(r => !r.IsRead)) && User.Can("Comments.Edit"))
+        {
+        <form asp-action="MarkAllRead" method="post" class="d-inline me-2">
+          <button type="submit" class="btn">Tümünü okundu işaretle</button>
+        </form>
+        }
         <input type="search" class="form-control d-inline-block" style="width: 14rem;" placeholder="Ara…" aria-label="Ara" data-search />
       </div>
     </div>

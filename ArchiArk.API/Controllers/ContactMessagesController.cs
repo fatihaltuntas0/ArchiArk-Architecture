@@ -16,6 +16,12 @@ namespace ArchiArk.API.Controllers
         [HttpGet]
         public async Task<ActionResult<BaseResult<List<ResultContactMessageDto>>>> GetAll() => ToActionResult(await contactMessageService.GetAllAsync());
 
+        [HttpGet("unread-count")]
+        public async Task<ActionResult<BaseResult<int>>> GetUnreadCount() => ToActionResult(await contactMessageService.GetUnreadCountAsync());
+
+        [HttpPut("{id:guid}/read")]
+        public async Task<ActionResult<BaseResult<object>>> MarkRead(Guid id) => ToActionResult(await contactMessageService.MarkReadAsync(id));
+
         [HttpGet("{id:guid}")]
         public async Task<ActionResult<BaseResult<ResultContactMessageDto>>> GetById(Guid id) => ToActionResult(await contactMessageService.GetByIdAsync(id));
 

@@ -16,9 +16,17 @@ namespace ArchiArk.Business.Services.CommentServices
             IValidator<Comment> validator
         ) : ICommentService
     {
-        public async Task<BaseResult<object>> CreateAsync(CreateCommentDto createCommentDto)
+        public async Task<BaseResult<object>> CreateAsync(CreateCommentDto createCommentDto, Guid userId, string name, string email)
         {
             var comment = createCommentDto.Adapt<Comment>();
+
+            // The author always comes from the token, never from the request body
+            comment.UserId = userId;
+            comment.Name = name;
+            comment.Email = email;
+            comment.IsFromAdmin = false;
+            comment.IsRead = false;
+
             var validationResult = await validator.ValidateAsync(comment);
 
             if (!validationResult.IsValid)
@@ -33,24 +41,8 @@ namespace ArchiArk.Business.Services.CommentServices
 
             if (comment.ParentCommentId is { } parentCommentId)
             {
-                var parent = await commentRepository.GetByIdAsync(parentCommentId);
-
-                if (parent is null)
-                {
-                    return BaseResult<object>.Fail("Parent comment not found.", ErrorType.NotFound);
-                }
-
-                // A reply must belong to the same news as its parent.
-                if (parent.NewsId != comment.NewsId)
-                {
-                    return BaseResult<object>.Fail("Üst yorum bu habere ait değil.");
-                }
-
-                // Only one level of replies: GetAllAsync lists top-level comments with their direct replies.
-                if (parent.ParentCommentId is not null)
-                {
-                    return BaseResult<object>.Fail("Bir yanıta yanıt verilemez.");
-                }
+                var parentCheck = await CheckParentAsync(parentCommentId, comment.NewsId);
+                if (parentCheck is not null) return parentCheck;
             }
 
             await commentRepository.CreateAsync(comment);
@@ -58,6 +50,55 @@ namespace ArchiArk.Business.Services.CommentServices
             var result = await unitOfWork.SaveChangesAsync();
 
             return result ? BaseResult<object>.Success() : BaseResult<object>.Fail("Create failed.");
+        }
+
+        public async Task<BaseResult<int>> GetUnreadCountAsync()
+        {
+            var count = await commentRepository.GetQueryable().CountAsync(x => !x.IsRead);
+            return BaseResult<int>.Success(count);
+        }
+
+        public async Task<BaseResult<object>> MarkAllReadAsync()
+        {
+            var unread = await commentRepository.GetQueryable().AsTracking().Where(x => !x.IsRead).ToListAsync();
+            foreach (var comment in unread)
+            {
+                comment.IsRead = true;
+                commentRepository.Update(comment);
+            }
+
+            // Nothing unread is fine too (SaveChangesAsync reports false when no rows changed)
+            if (unread.Count > 0 && !await unitOfWork.SaveChangesAsync())
+            {
+                return BaseResult<object>.Fail("Update failed.");
+            }
+
+            return BaseResult<object>.Success();
+        }
+
+        // Shared reply rules; null means the parent is valid
+        private async Task<BaseResult<object>?> CheckParentAsync(Guid parentCommentId, Guid newsId)
+        {
+            var parent = await commentRepository.GetByIdAsync(parentCommentId);
+
+            if (parent is null)
+            {
+                return BaseResult<object>.Fail("Parent comment not found.", ErrorType.NotFound);
+            }
+
+            // A reply must belong to the same news as its parent.
+            if (parent.NewsId != newsId)
+            {
+                return BaseResult<object>.Fail("Üst yorum bu habere ait değil.");
+            }
+
+            // Only one level of replies: GetAllAsync lists top-level comments with their direct replies.
+            if (parent.ParentCommentId is not null)
+            {
+                return BaseResult<object>.Fail("Bir yanıta yanıt verilemez.");
+            }
+
+            return null;
         }
 
         public async Task<BaseResult<object>> DeleteAsync(Guid id)
@@ -126,28 +167,40 @@ namespace ArchiArk.Business.Services.CommentServices
             return BaseResult<ResultCommentDto>.Success(comment.Adapt<ResultCommentDto>());
         }
 
-        public async Task<BaseResult<object>> UpdateAsync(UpdateCommentDto updateCommentDto)
+        public async Task<BaseResult<object>> ReplyAsync(CreateAdminReplyDto createAdminReplyDto, Guid userId, string name, string email)
         {
-            var comment = await commentRepository.GetByIdAsync(updateCommentDto.Id);
-
-            if (comment is null)
+            var parent = await commentRepository.GetByIdAsync(createAdminReplyDto.ParentCommentId);
+            if (parent is null)
             {
-                return BaseResult<object>.Fail("Comment not found.", ErrorType.NotFound);
+                return BaseResult<object>.Fail("Parent comment not found.", ErrorType.NotFound);
             }
 
-            updateCommentDto.Adapt(comment);
+            // The news comes from the parent, the author from the token; admin replies start as read
+            var reply = new Comment
+            {
+                Message = createAdminReplyDto.Message,
+                NewsId = parent.NewsId,
+                ParentCommentId = parent.Id,
+                UserId = userId,
+                Name = name,
+                Email = email,
+                IsFromAdmin = true,
+                IsRead = true
+            };
 
-            var validationResult = await validator.ValidateAsync(comment);
-
+            var validationResult = await validator.ValidateAsync(reply);
             if (!validationResult.IsValid)
             {
                 return BaseResult<object>.Fail(validationResult.Errors);
             }
 
-            commentRepository.Update(comment);
+            var parentCheck = await CheckParentAsync(parent.Id, parent.NewsId);
+            if (parentCheck is not null) return parentCheck;
+
+            await commentRepository.CreateAsync(reply);
             var result = await unitOfWork.SaveChangesAsync();
 
-            return result ? BaseResult<object>.Success() : BaseResult<object>.Fail("Update failed.");
+            return result ? BaseResult<object>.Success() : BaseResult<object>.Fail("Create failed.");
         }
     }
 }

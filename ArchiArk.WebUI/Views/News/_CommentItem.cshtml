@@ -2,24 +2,26 @@
 @model ResultPublicCommentDto
 @{
     var tr = CultureInfo.GetCultureInfo("tr-TR");
-    // Only absolute http(s) URLs become links
-    var hasSite = Uri.TryCreate(Model.Website, UriKind.Absolute, out var siteUri)
-        && (siteUri.Scheme == Uri.UriSchemeHttp || siteUri.Scheme == Uri.UriSchemeHttps);
     var isTop = Model.ParentCommentId is null;
 }
 <li class="comment">
     <div class="vcard bio">
-        <img src="~/archiark-main/images/person_1.jpg" alt="@Model.Name">
+        @if (Model.IsFromAdmin)
+        {
+            <img src="~/archiark-main/images/person_1.jpg" alt="@Model.Name">
+        }
+        else
+        {
+            @* Visitors have no picture: a circle with the initial instead of one shared photo *@
+            <span class="d-flex align-items-center justify-content-center rounded-circle bg-light text-black-50 fw-bold" style="width:50px;height:50px">@(string.IsNullOrWhiteSpace(Model.Name) ? "?" : Model.Name.Trim()[0].ToString().ToUpper(CultureInfo.GetCultureInfo("tr-TR")))</span>
+        }
     </div>
     <div class="comment-body">
         <h3>
-            @if (hasSite)
+            @Model.Name
+            @if (Model.IsFromAdmin)
             {
-                <a href="@siteUri.AbsoluteUri" rel="nofollow noopener" target="_blank">@Model.Name</a>
-            }
-            else
-            {
-                @Model.Name
+                <span class="badge bg-primary ms-2">Yönetici</span>
             }
         </h3>
         <div class="meta">@Model.CreatedAt.ToString("d MMMM yyyy HH:mm", tr)</div>

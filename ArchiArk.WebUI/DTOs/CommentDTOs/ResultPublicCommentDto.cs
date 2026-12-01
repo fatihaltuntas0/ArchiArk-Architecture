@@ -6,9 +6,9 @@ namespace ArchiArk.WebUI.DTOs.CommentDTOs
         public Guid Id { get; set; }
         public DateTime CreatedAt { get; set; }
         public string Name { get; set; } = string.Empty;
-        public string Website { get; set; }
         public string Message { get; set; } = string.Empty;
         public Guid? ParentCommentId { get; set; }
+        public bool IsFromAdmin { get; set; }
         public List<ResultPublicCommentDto> Replies { get; set; } = new();
     }
 }

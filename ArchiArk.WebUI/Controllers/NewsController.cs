@@ -3,6 +3,7 @@ using ArchiArk.WebUI.DTOs.CommentDTOs;
 using ArchiArk.WebUI.DTOs.NewsDTOs;
 using ArchiArk.WebUI.Exceptions;
 using ArchiArk.WebUI.Models;
+using ArchiArk.WebUI.Security;
 using ArchiArk.WebUI.Services.CategoryServices;
 using ArchiArk.WebUI.Services.CommentServices;
 using ArchiArk.WebUI.Services.NewsServices;
@@ -53,6 +54,12 @@ namespace ArchiArk.WebUI.Controllers
             return View(model);
         }
 
+        // After a login redirect the browser asks for the comment URL with GET: send it back to the news page
+        [HttpGet("haber/{id:guid}/yorum")]
+        public IActionResult CommentRedirect(Guid id) => RedirectToAction(nameof(Detail), null, new { id }, "yorum-formu");
+
+        // Any logged-in visitor; anonymous requests are sent to /hesap/giris
+        [AuthenticatedOnly]
         [HttpPost("haber/{id:guid}/yorum")]
         public async Task<IActionResult> Comment(Guid id, [Bind(Prefix = "NewComment")] CreateCommentDto dto)
         {
@@ -75,7 +82,8 @@ namespace ArchiArk.WebUI.Controllers
                 ModelState.Clear();
                 foreach (var error in ex.Errors ?? [])
                 {
-                    var key = string.IsNullOrWhiteSpace(error.PropertyName) ? string.Empty : "NewComment." + error.PropertyName;
+                    // Only Message has a field in the form; any other error (Name, Email come from the account) goes to the summary
+                    var key = error.PropertyName is "Message" ? "NewComment.Message" : string.Empty;
                     ModelState.AddModelError(key, error.ErrorMessage);
                 }
             }

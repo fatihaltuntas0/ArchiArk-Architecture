@@ -79,6 +79,7 @@ namespace ArchiArk.Business.Permissions
             string[] full = ["Abouts", "Banners", "Categories", "News", "ProjectCategories", "Projects", "Services", "SocialLinks", "Tags", "TeamMembers", "Testimonials"];
             var list = full.SelectMany(k => Enum.GetValues<PermissionAction>().Select(a => Name(k, a))).ToList();
             list.Add(Name("Comments", PermissionAction.View));
+            list.Add(Name("Comments", PermissionAction.Create));
             list.Add(Name("Comments", PermissionAction.Edit));
             list.Add(Name("Comments", PermissionAction.Delete));
             list.Add(Name("ContactMessages", PermissionAction.View));

@@ -7,9 +7,11 @@ namespace ArchiArk.Business.Services.CommentServices
     {
         Task<BaseResult<List<ResultCommentDto>>> GetAllAsync();
         Task<BaseResult<ResultCommentDto>> GetByIdAsync(Guid id);
-        Task<BaseResult<object>> CreateAsync(CreateCommentDto createCommentDto);
-        Task<BaseResult<object>> UpdateAsync(UpdateCommentDto updateCommentDto);
+        Task<BaseResult<object>> CreateAsync(CreateCommentDto createCommentDto, Guid userId, string name, string email);
+        Task<BaseResult<object>> ReplyAsync(CreateAdminReplyDto createAdminReplyDto, Guid userId, string name, string email);
         Task<BaseResult<object>> DeleteAsync(Guid id);
+        Task<BaseResult<int>> GetUnreadCountAsync();
+        Task<BaseResult<object>> MarkAllReadAsync();
         Task<BaseResult<List<ResultPublicCommentDto>>> GetByNewsIdAsync(Guid newsId);
     }
 }

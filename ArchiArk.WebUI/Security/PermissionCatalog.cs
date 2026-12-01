@@ -51,8 +51,8 @@ namespace ArchiArk.WebUI.Security
             PermissionAction? mapped = action switch
             {
                 "Index" or "Details" => PermissionAction.View,
-                "Create" or "CreateProject" => PermissionAction.Create,
-                "Edit" or "EditProject" => PermissionAction.Edit,
+                "Create" or "CreateProject" or "Reply" => PermissionAction.Create,
+                "Edit" or "EditProject" or "MarkAllRead" or "MarkRead" => PermissionAction.Edit,
                 "Delete" or "DeleteProject" => PermissionAction.Delete,
                 _ => null
             };

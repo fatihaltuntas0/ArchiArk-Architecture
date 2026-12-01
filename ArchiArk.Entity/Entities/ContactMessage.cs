@@ -8,6 +8,8 @@ namespace ArchiArk.Entity.Entities
         public string Email { get; set; } = string.Empty;
         public string Phone { get; set; } = string.Empty;
         public string Subject { get; set; } = string.Empty;
-        public string Message { get; set; } = string.Empty; 
+        public string Message { get; set; } = string.Empty;
+        // Unread flag for the admin sidebar counter
+        public bool IsRead { get; set; }
     }
 }

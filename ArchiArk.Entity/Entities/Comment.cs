@@ -15,5 +15,12 @@ namespace ArchiArk.Entity.Entities
         public Comment? ParentComment { get; set; }
         public ICollection<Comment> Replies { get; set; } = new List<Comment>();
         public string? Website { get; set; }
+
+        // Author account (null for comments written before login was required); no navigation, Identity users are not BaseEntity
+        public Guid? UserId { get; set; }
+        // True for replies written from the admin panel (shown with a badge on the site)
+        public bool IsFromAdmin { get; set; }
+        // Unread flag for the admin sidebar counter
+        public bool IsRead { get; set; }
     }
 }

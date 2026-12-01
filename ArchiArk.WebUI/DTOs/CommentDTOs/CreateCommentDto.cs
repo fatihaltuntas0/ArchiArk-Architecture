@@ -2,9 +2,7 @@ namespace ArchiArk.WebUI.DTOs.CommentDTOs
 {
     public class CreateCommentDto
     {
-        public string Name { get; set; } = string.Empty;
-        public string Email { get; set; } = string.Empty;
-        public string Website { get; set; }
+        // Name and email come from the API's token, not from the form
         public string Message { get; set; } = string.Empty;
         public Guid NewsId { get; set; }
         public Guid? ParentCommentId { get; set; }

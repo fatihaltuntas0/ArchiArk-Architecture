@@ -1,0 +1,59 @@
+@model ReplyCommentDto
+@{
+    ViewData["Title"] = "Yorumu Yanıtla";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- BEGIN PAGE HEADER -->
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <h1 class="page-title">Yorumu Yanıtla</h1>
+        <div class="text-secondary mt-1">Yanıt, haber sayfasında "Yönetici" etiketiyle görünür.</div>
+      </div>
+      <div class="col-auto ms-auto d-print-none">
+        <a asp-action="Index" class="btn">@Html.Icon("arrow-left")Listeye Dön</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE HEADER -->
+
+<!-- BEGIN PAGE BODY -->
+<div class="page-body">
+  <div class="container-xl">
+    <form method="post">
+      <input type="hidden" asp-for="ParentCommentId" />
+      <input type="hidden" asp-for="ParentName" />
+      <input type="hidden" asp-for="ParentMessage" />
+      <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="space-y">
+            <div>
+              <div class="form-label">Yanıtlanan yorum</div>
+              <div class="border rounded p-3 bg-light">
+                <strong>@Model.ParentName</strong>
+                <div class="text-secondary mt-1">@Model.ParentMessage</div>
+              </div>
+            </div>
+            <div>
+              <label class="form-label required" asp-for="Message">Yanıtınız</label>
+              <textarea asp-for="Message" class="form-control" rows="5"></textarea>
+              <span class="text-danger" asp-validation-for="Message"></span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="text-end">
+            <a asp-action="Index" class="btn me-2">İptal</a>
+            <button type="submit" class="btn btn-primary">Yanıtla</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- END PAGE BODY -->

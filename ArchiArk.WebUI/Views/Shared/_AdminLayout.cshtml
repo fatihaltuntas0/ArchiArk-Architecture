@@ -278,6 +278,7 @@
                                     </svg>
                                 </span>
                                 <span class="nav-link-title">Yorumlar</span>
+                                @await Component.InvokeAsync("_AdminUnread", new { kind = "comments" })
                             </a>
                         </li>
                         }
@@ -292,6 +293,7 @@
                                     </svg>
                                 </span>
                                 <span class="nav-link-title">Mesajlar</span>
+                                @await Component.InvokeAsync("_AdminUnread", new { kind = "messages" })
                             </a>
                         </li>
                         }
