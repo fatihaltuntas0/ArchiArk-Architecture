@@ -73,6 +73,21 @@ namespace ArchiArk.Business.Services.ServiceServices
             return BaseResult<List<ResultServiceDto>>.Success(entities.Adapt<List<ResultServiceDto>>());
         }
 
+        // Public detail: inactive services are treated as missing
+        public async Task<BaseResult<ResultServiceDto>> GetActiveByIdAsync(Guid id)
+        {
+            var entity = await serviceRepository.GetQueryable()
+                .AsNoTracking()
+                .FirstOrDefaultAsync(x => x.Id == id && x.IsActive);
+
+            if (entity is null)
+            {
+                return BaseResult<ResultServiceDto>.Fail("Service not found.", ErrorType.NotFound);
+            }
+
+            return BaseResult<ResultServiceDto>.Success(entity.Adapt<ResultServiceDto>());
+        }
+
         public async Task<BaseResult<ResultServiceDto>> GetByIdAsync(Guid id)
         {
             var service = await serviceRepository.GetByIdAsync(id);

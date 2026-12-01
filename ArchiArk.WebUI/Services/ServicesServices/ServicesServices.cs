@@ -14,5 +14,11 @@ namespace ArchiArk.WebUI.Services.ServicesServices
             var response = await client.GetAsync("services/active");
             return await response.ReadBodyAsync<List<ResultServiceDto>>();
         }
+
+        public async Task<BaseResult<ResultServiceDto>> GetActiveByIdAsync(Guid id)
+        {
+            var response = await client.GetAsync("services/active/" + id);
+            return await response.ReadBodyAsync<ResultServiceDto>();
+        }
     }
 }

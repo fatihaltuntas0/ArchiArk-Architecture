@@ -29,6 +29,7 @@ namespace ArchiArk.WebUI.Services.ProjectServices
             var query = new List<string>();
             if (filter.ProjectCategoryId.HasValue) query.Add($"projectCategoryId={filter.ProjectCategoryId}");
             if (filter.ExcludeId.HasValue) query.Add($"excludeId={filter.ExcludeId}");
+            if (filter.ServiceId.HasValue) query.Add($"serviceId={filter.ServiceId}");
             if (filter.Take.HasValue) query.Add($"take={filter.Take}");
 
             var url = "projects/filter" + (query.Count > 0 ? "?" + string.Join("&", query) : "");
@@ -41,6 +42,7 @@ namespace ArchiArk.WebUI.Services.ProjectServices
             var query = new List<string>();
             if (filter.ProjectCategoryId.HasValue) query.Add($"projectCategoryId={filter.ProjectCategoryId}");
             if (filter.ExcludeId.HasValue) query.Add($"excludeId={filter.ExcludeId}");
+            if (filter.ServiceId.HasValue) query.Add($"serviceId={filter.ServiceId}");
             if (filter.Page.HasValue) query.Add($"page={filter.Page}");
             if (filter.PageSize.HasValue) query.Add($"pageSize={filter.PageSize}");
 

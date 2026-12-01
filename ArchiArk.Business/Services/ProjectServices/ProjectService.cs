@@ -126,6 +126,11 @@ namespace ArchiArk.Business.Services.ProjectServices
                 query = query.Where(x => x.Id != excludeId);
             }
 
+            if (filter.ServiceId is { } serviceId)
+            {
+                query = query.Where(x => x.Services.Any(s => s.Id == serviceId));
+            }
+
             return query.OrderByDescending(x => x.StartDate).ThenBy(x => x.Id);
         }
 
