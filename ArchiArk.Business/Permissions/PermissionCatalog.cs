@@ -43,6 +43,9 @@ namespace ArchiArk.Business.Permissions
         // Default permissions of the Editor role (seeded once, the admin can change them afterwards).
         public static IReadOnlyList<string> EditorDefaults { get; } = BuildEditorDefaults();
 
+        // Read-only demo role: View of every module except the ones that expose people's data or account management.
+        public static IReadOnlyList<string> DemoDefaults { get; } = BuildDemoDefaults();
+
         public static string Name(string moduleKey, PermissionAction action) => $"{moduleKey}.{action}";
 
         public static bool IsValid(string permission) => All.Contains(permission);
@@ -73,6 +76,12 @@ namespace ArchiArk.Business.Permissions
             "DELETE" => PermissionAction.Delete,
             _ => null
         };
+
+        private static List<string> BuildDemoDefaults()
+        {
+            string[] hidden = ["Users", "Roles", "Comments", "ContactMessages"];
+            return Modules.Where(m => !hidden.Contains(m.Key)).Select(m => Name(m.Key, PermissionAction.View)).ToList();
+        }
 
         private static List<string> BuildEditorDefaults()
         {

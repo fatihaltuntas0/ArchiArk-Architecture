@@ -1,6 +1,7 @@
 ﻿
+@model SeoHeadViewModel
 @*
-    UI Layout Head
+    UI Layout Head (SEO tags come from _UILayoutHeadViewComponent)
 *@
 
 <head>
@@ -8,11 +9,26 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<meta name="author" content="Untree.co">
+	<meta name="author" content="Archiark">
 	<link rel="shortcut icon" href="~/archiark-main/favicon.png">
+	@if (!string.IsNullOrEmpty(Model.CanonicalUrl))
+	{
+		<link rel="canonical" href="@Model.CanonicalUrl">
+	}
 
-	<meta name="description" content="" />
-	<meta name="keywords" content="bootstrap, bootstrap5" />
+	<meta name="description" content="@Model.Description" />
+
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="Archiark" />
+	<meta property="og:locale" content="tr_TR" />
+	<meta property="og:title" content="@Model.Title" />
+	<meta property="og:description" content="@Model.Description" />
+	@if (!string.IsNullOrEmpty(Model.CanonicalUrl))
+	{
+		<meta property="og:url" content="@Model.CanonicalUrl" />
+	}
+	<meta property="og:image" content="@Model.ImageUrl" />
+	<meta name="twitter:card" content="summary_large_image" />
 
 	<link rel="preconnect" href="https://fonts.gstatic.com">
 	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto&display=swap" rel="stylesheet">
@@ -24,5 +40,5 @@
 	<link rel="stylesheet" href="~/archiark-main/css/glightbox.min.css">
 	<link rel="stylesheet" href="~/archiark-main/css/style.css">
 
-	<title>@ViewData["Title"] &mdash; Archiark</title>
+	<title>@Model.Title &mdash; Archiark</title>
 </head>

@@ -84,6 +84,15 @@ var app = builder.Build();
 // Must run first so every later middleware sees the original scheme and host
 app.UseForwardedHeaders();
 
+// The admin panel and the visitor account pages must never appear in search results (header covers every page under them)
+app.Use(async (context, next) =>
+{
+    var path = context.Request.Path;
+    if (path.StartsWithSegments("/Admin", StringComparison.OrdinalIgnoreCase) || path.StartsWithSegments("/hesap", StringComparison.OrdinalIgnoreCase))
+        context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+    await next();
+});
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

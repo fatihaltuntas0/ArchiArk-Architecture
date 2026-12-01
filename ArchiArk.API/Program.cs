@@ -45,6 +45,7 @@ var app = builder.Build();
 app.UseForwardedHeaders();
 
 await app.Services.SeedAdminAsync();
+await app.Services.SeedDemoAsync();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

@@ -10,9 +10,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ArchiArk.Business.Services.UserServices
 {
-    public class UserService(UserManager<AppUser> userManager, IJwtService jwtService, IValidator<LoginDto> loginValidator, IValidator<CreateUserDto> createUserValidator, IValidator<RegisterVisitorDto> registerVisitorValidator) : IUserService
+    public class UserService(UserManager<AppUser> userManager, IJwtService jwtService, IValidator<LoginDto> loginValidator, IValidator<CreateUserDto> createUserValidator, IValidator<RegisterVisitorDto> registerVisitorValidator, IValidator<ChangePasswordDto> changePasswordValidator) : IUserService
     {
         private const string VisitorRole = "User";
+        private const string DemoRole = "Demo";
 
         public async Task<BaseResult<object>> CreateUserAsync(CreateUserDto createUserDto)
         {
@@ -31,6 +32,40 @@ namespace ArchiArk.Business.Services.UserServices
             }
 
             return BaseResult<object>.Success(new { Message = "User Created." });
+        }
+
+        public async Task<BaseResult<object>> ChangePasswordAsync(Guid userId, ChangePasswordDto changePasswordDto)
+        {
+            var validationResult = await changePasswordValidator.ValidateAsync(changePasswordDto);
+            if (!validationResult.IsValid)
+            {
+                return BaseResult<object>.Fail(validationResult.Errors);
+            }
+
+            var user = await userManager.FindByIdAsync(userId.ToString());
+            if (user is null)
+            {
+                return BaseResult<object>.Fail("Oturum geçersiz.", ErrorType.Unauthorized);
+            }
+
+            // The shared demo account must not be locked out by a visitor changing its password
+            if (await userManager.IsInRoleAsync(user, DemoRole))
+            {
+                return BaseResult<object>.Fail("Demo hesabının şifresi değiştirilemez.");
+            }
+
+            var result = await userManager.ChangePasswordAsync(user, changePasswordDto.CurrentPassword, changePasswordDto.NewPassword);
+            if (!result.Succeeded)
+            {
+                // Identity codes are flattened into one readable message (the WebUI error reader only knows ErrorMessage)
+                var message = result.Errors.Any(e => e.Code == "PasswordMismatch")
+                    ? "Mevcut şifre hatalı."
+                    : string.Join(" ", result.Errors.Select(e => e.Description));
+
+                return BaseResult<object>.Fail(message);
+            }
+
+            return BaseResult<object>.Success(new { Message = "Password changed." });
         }
 
         public async Task<BaseResult<object>> RegisterVisitorAsync(RegisterVisitorDto registerVisitorDto)

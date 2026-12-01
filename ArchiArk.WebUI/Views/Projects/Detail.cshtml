@@ -4,6 +4,8 @@
     var project = Model.Project;
     var culture = CultureInfo.GetCultureInfo("tr-TR");
     ViewData["Title"] = project.Title;
+    ViewData["Description"] = string.IsNullOrWhiteSpace(project.ShortDescription) ? project.Description : project.ShortDescription;
+    ViewData["OgImage"] = project.ImageUrl;
     Layout = "~/Views/Shared/_UILayout.cshtml";
 
     // Only absolute http(s) URLs get a button

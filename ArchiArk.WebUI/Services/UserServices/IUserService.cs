@@ -12,5 +12,7 @@ namespace ArchiArk.WebUI.Services.UserServices
         Task<BaseResult<object>> AssignRoleAsync(List<AssignRoleDto> assignRoleDtos);
         Task<BaseResult<TokenResponseDto>> LoginAsync(LoginDto loginDto, LoginTarget target);
         Task RegisterVisitorAsync(RegisterVisitorDto dto);
+        // Throws ApiValidationException when the API refuses (wrong current password, weak new password)
+        Task ChangePasswordAsync(ChangePasswordDto dto);
     }
 }

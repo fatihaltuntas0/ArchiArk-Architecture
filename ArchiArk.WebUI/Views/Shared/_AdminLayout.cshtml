@@ -58,11 +58,11 @@
                                 <span class="avatar avatar-sm">A</span>
                                 <div class="nav-link-title">
                                     @(User.FindFirst("fullName")?.Value ?? "Admin")
-                                    <div class="small text-secondary">Yönetici</div>
+                                    <div class="small text-secondary">@User.PanelRoleLabel()</div>
                                 </div>
                             </a>
                             <div class="dropdown-menu">
-                                <a class="dropdown-item" href="#">Profil</a>
+                                <a class="dropdown-item" href="/Admin/Profile">Profil</a>
                                 <div class="dropdown-divider"></div>
                                 <form asp-area="Admin" asp-controller="Auth" asp-action="Logout" method="post">
                                     <button type="submit" class="dropdown-item">Çıkış Yap</button>
@@ -382,11 +382,11 @@
                             <span class="avatar avatar-sm">A</span>
                             <div class="d-none d-xl-block ps-2">
                                 <div>@(User.FindFirst("fullName")?.Value ?? "Admin")</div>
-                                <div class="mt-1 small text-secondary">Yönetici</div>
+                                <div class="mt-1 small text-secondary">@User.PanelRoleLabel()</div>
                             </div>
                         </a>
                         <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
-                            <a class="dropdown-item" href="#">Profil</a>
+                            <a class="dropdown-item" href="/Admin/Profile">Profil</a>
                             <div class="dropdown-divider"></div>
                             <form asp-area="Admin" asp-controller="Auth" asp-action="Logout" method="post">
                                 <button type="submit" class="dropdown-item">Çıkış Yap</button>

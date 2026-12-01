@@ -3,6 +3,7 @@
 @inject ArchiArk.WebUI.Services.SiteInfoServices.ISiteInfoProvider SiteInfoProvider
 @{
     ViewData["Title"] = "İletişim";
+    ViewData["Description"] = "Projeniz veya sorularınız için bizimle iletişime geçin.";
     Layout = "~/Views/Shared/_UILayout.cshtml";
     var contact = (await SiteInfoProvider.GetAsync()).Contact;
 }

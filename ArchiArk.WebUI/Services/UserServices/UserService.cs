@@ -31,6 +31,12 @@ namespace ArchiArk.WebUI.Services.UserServices
             return await response.ReadBodyAsync<List<AssignRoleDto>>();
         }
 
+        public async Task ChangePasswordAsync(ChangePasswordDto dto)
+        {
+            var response = await client.PostAsJsonAsync("users/change-password", dto);
+            await response.ReadResultAsync();
+        }
+
         // Throws ApiValidationException when the API refuses (validation, duplicate email)
         public async Task RegisterVisitorAsync(RegisterVisitorDto dto)
         {

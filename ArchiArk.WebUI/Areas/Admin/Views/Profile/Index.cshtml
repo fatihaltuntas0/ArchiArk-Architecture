@@ -1,0 +1,57 @@
+@model ChangePasswordViewModel
+@{
+    ViewData["Title"] = "Profil";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- BEGIN PAGE HEADER -->
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-2 align-items-center">
+      <div class="col">
+        <h1 class="page-title">Profil</h1>
+        <div class="text-secondary mt-1">@(User.FindFirst("fullName")?.Value) · @(User.FindFirst("email")?.Value ?? User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value)</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END PAGE HEADER -->
+
+<!-- BEGIN PAGE BODY -->
+<div class="page-body">
+  <div class="container-xl">
+    <form method="post">
+      <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Şifre Değiştir</h3></div>
+        <div class="card-body">
+          <div class="space-y">
+            <div>
+              <label class="form-label required" asp-for="CurrentPassword">Mevcut şifre</label>
+              <input type="password" asp-for="CurrentPassword" class="form-control" autocomplete="current-password" />
+              <span class="text-danger" asp-validation-for="CurrentPassword"></span>
+            </div>
+            <div>
+              <label class="form-label required" asp-for="NewPassword">Yeni şifre</label>
+              <input type="password" asp-for="NewPassword" class="form-control" autocomplete="new-password" />
+              <div class="form-hint">En az 8 karakter; büyük harf, küçük harf, rakam ve sembol içermelidir.</div>
+              <span class="text-danger" asp-validation-for="NewPassword"></span>
+            </div>
+            <div>
+              <label class="form-label required" asp-for="ConfirmPassword">Yeni şifre (tekrar)</label>
+              <input type="password" asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+              <span class="text-danger" asp-validation-for="ConfirmPassword"></span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="text-end">
+            <button type="submit" class="btn btn-primary">Şifreyi Değiştir</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- END PAGE BODY -->

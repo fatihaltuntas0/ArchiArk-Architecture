@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /Admin
+Disallow: /admin
+Disallow: /hesap/
+
+Sitemap: https://archiark.fatihaltuntas.com/sitemap.xml

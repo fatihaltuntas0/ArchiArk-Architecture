@@ -19,6 +19,17 @@ namespace ArchiArk.API.Controllers
         [HttpPost("register-visitor")]
         public async Task<ActionResult<BaseResult<object>>> RegisterVisitor(RegisterVisitorDto dto) => ToActionResult(await userService.RegisterVisitorAsync(dto));
 
+        // Any logged-in user changes their OWN password (the id comes from the token); no panel permission needed
+        [AuthenticatedOnly]
+        [HttpPost("change-password")]
+        public async Task<ActionResult<BaseResult<object>>> ChangePassword(ChangePasswordDto dto)
+        {
+            if (!User.TryGetIdentity(out var userId, out _, out _))
+                return ToActionResult(BaseResult<object>.Fail("Oturum bilgileri okunamadı.", ErrorType.Unauthorized));
+
+            return ToActionResult(await userService.ChangePasswordAsync(userId, dto));
+        }
+
         [AllowAnonymous]
         [HttpPost("login")]
         public async Task<ActionResult<BaseResult<TokenResponseDto>>> Login(LoginDto loginDto) => ToActionResult(await userService.LoginAsync(loginDto));

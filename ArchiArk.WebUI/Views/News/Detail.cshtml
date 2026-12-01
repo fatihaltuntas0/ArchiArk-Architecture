@@ -4,6 +4,8 @@
     var news = Model.News;
     var tr = CultureInfo.GetCultureInfo("tr-TR");
     ViewData["Title"] = news.Title;
+    ViewData["Description"] = string.IsNullOrWhiteSpace(news.ShortDescription) ? news.Description : news.ShortDescription;
+    ViewData["OgImage"] = news.ImageUrl;
     Layout = "~/Views/Shared/_UILayout.cshtml";
     var heroImage = string.IsNullOrWhiteSpace(news.ImageUrl) ? "/archiark-main/images/img_7.jpg" : news.ImageUrl;
     ViewData["NewsId"] = news.Id; // used by the comment partial for absolute reply links

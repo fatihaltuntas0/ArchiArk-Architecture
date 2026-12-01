@@ -97,7 +97,7 @@ namespace ArchiArk.Business.Services.RoleServices
             return BaseResult<object>.Success(new { Message = "Role Deleted." });
         }
 
-        private static bool IsSystemRole(string? name) => name is "Admin" or "User";
+        private static bool IsSystemRole(string? name) => name is "Admin" or "User" or "Demo";
 
         // Identity errors have a { Code, Description } shape that the WebUI error reader does not know,
         // so they are turned into plain messages (duplicate name gets a Turkish Conflict message).

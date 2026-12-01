@@ -2,6 +2,8 @@
 @{
     var service = Model.Service;
     ViewData["Title"] = service.Title;
+    ViewData["Description"] = service.Description;
+    ViewData["OgImage"] = service.ImageUrl;
     Layout = "~/Views/Shared/_UILayout.cshtml";
     var hasImage = !string.IsNullOrWhiteSpace(service.ImageUrl);
 }
