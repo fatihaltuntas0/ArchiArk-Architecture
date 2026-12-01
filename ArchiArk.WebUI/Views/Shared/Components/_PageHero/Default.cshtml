@@ -16,6 +16,11 @@
                         <p>@Model.Description</p>
                     </div>
                 }
+                @* Video link entered in the admin banner form; GLightbox is started by the template's custom.js *@
+                @if (Model.VideoUrl.IsHttpUrl())
+                {
+                    <p class="text-center mt-4"><a href="@Model.VideoUrl" class="btn btn-outline-light glightbox"><span class="icon-play me-2"></span>Videoyu izle</a></p>
+                }
             </div>
         </div>
     </div>

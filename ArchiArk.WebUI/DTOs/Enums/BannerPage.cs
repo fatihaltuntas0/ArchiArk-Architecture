@@ -14,6 +14,8 @@ namespace ArchiArk.WebUI.DTOs.Enums
         [Display(Name = "Projeler")]
         Projects,
         [Display(Name = "İletişim")]
-        Contact
+        Contact,
+        [Display(Name = "Haberler")]
+        News
     }
 }

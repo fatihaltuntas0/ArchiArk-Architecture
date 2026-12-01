@@ -24,7 +24,7 @@
                     <div class="col-lg-4 col-md-6 mb-4">
                         <div class="post-entry-1 h-100">
                             <a href="/haber/@news.Id">
-                                <img src="@news.ImageUrl" alt="@news.Title" class="img-fluid">
+                                <img src="@news.ImageUrl.OrFallback("/archiark-main/images/img_7.jpg")" alt="@news.Title" class="img-fluid">
                             </a>
                             <div class="post-entry-1-contents">
                                 <span class="meta d-inline-block mb-0">

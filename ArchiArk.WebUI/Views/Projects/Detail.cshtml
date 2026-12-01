@@ -7,8 +7,8 @@
     Layout = "~/Views/Shared/_UILayout.cshtml";
 
     // Only absolute http(s) URLs get a button
-    var showWebsite = Uri.TryCreate(project.WebsiteUrl, UriKind.Absolute, out var websiteUri)
-        && (websiteUri.Scheme == Uri.UriSchemeHttp || websiteUri.Scheme == Uri.UriSchemeHttps);
+    var showWebsite = project.WebsiteUrl.IsHttpUrl();
+    var websiteUri = showWebsite ? new Uri(project.WebsiteUrl) : null;
     var heroImage = string.IsNullOrWhiteSpace(project.ImageUrl) ? "/archiark-main/images/img_3.jpg" : project.ImageUrl;
 }
 
@@ -35,7 +35,7 @@
     <div class="container">
         <div class="row mb-5 justify-content-between">
             <div class="col-lg-6 mb-lg-0 mb-4">
-                <img src="@project.ImageUrl" alt="@project.Title" class="img-fluid">
+                <img src="@heroImage" alt="@project.Title" class="img-fluid">
             </div>
             <div class="col-lg-5">
                 <div class="heading">Açıklama</div>
@@ -47,9 +47,10 @@
                 }
             </div>
         </div>
-        <div class="row">
+        <div class="row g-3">
             <div class="col-sm-3 border-left">
-                <span class="text-black-50 d-block">Yıl:</span> @project.StartDate.Year
+                <span class="text-black-50 d-block">Kategori:</span>
+                <a href="/projeler?kategori=@project.ProjectCategoryId">@project.ProjectCategoryName</a>
             </div>
             <div class="col-sm-3 border-left">
                 <span class="text-black-50 d-block">Müşteri:</span> @project.ClientName
@@ -61,6 +62,18 @@
                 <span class="text-black-50 d-block">Bitiş:</span> @(project.EndDate.HasValue ? project.EndDate.Value.ToString("d MMM yyyy", culture) : "Devam ediyor")
             </div>
         </div>
+        @if (project.ServiceIds.Count > 0)
+        {
+            <div class="row mt-4">
+                <div class="col-12">
+                    <span class="text-black-50 d-block mb-2">Sunulan hizmetler:</span>
+                    @for (var i = 0; i < project.ServiceIds.Count && i < project.ServiceTitles.Count; i++)
+                    {
+                        <a href="/hizmet/@project.ServiceIds[i]" class="btn btn-sm btn-outline-secondary me-2 mb-2">@project.ServiceTitles[i]</a>
+                    }
+                </div>
+            </div>
+        }
     </div>
 </div>
 

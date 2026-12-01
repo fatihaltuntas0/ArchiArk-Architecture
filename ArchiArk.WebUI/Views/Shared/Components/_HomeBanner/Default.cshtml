@@ -21,6 +21,10 @@
                                     <div class="line"></div>
                                     <p>@banner.Description</p>
                                 </div>
+                                @if (banner.VideoUrl.IsHttpUrl())
+                                {
+                                    <p class="mt-4"><a href="@banner.VideoUrl" class="btn btn-outline-light glightbox"><span class="icon-play me-2"></span>Videoyu izle</a></p>
+                                }
                             </div>
                         </div>
                     </div>

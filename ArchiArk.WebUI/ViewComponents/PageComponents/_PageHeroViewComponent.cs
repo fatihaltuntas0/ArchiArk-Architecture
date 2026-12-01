@@ -20,7 +20,8 @@ namespace ArchiArk.WebUI.ViewComponents.PageComponents
                 {
                     Title = string.IsNullOrWhiteSpace(banner?.Title) ? fallbackTitle : banner.Title,
                     Description = banner?.Description ?? string.Empty,
-                    ImageUrl = string.IsNullOrWhiteSpace(banner?.ImageUrl) ? fallbackImage : banner.ImageUrl
+                    ImageUrl = string.IsNullOrWhiteSpace(banner?.ImageUrl) ? fallbackImage : banner.ImageUrl,
+                    VideoUrl = banner?.VideoUrl
                 };
             }, new PageHeroViewModel { Title = fallbackTitle, Description = string.Empty, ImageUrl = fallbackImage });
         }

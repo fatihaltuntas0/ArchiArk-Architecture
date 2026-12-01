@@ -6,6 +6,7 @@
         About,
         Services,
         Projects,
-        Contact
+        Contact,
+        News
     }
 }
